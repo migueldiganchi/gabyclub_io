@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mis Puntos | Club10</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="loader" aria-hidden="true"><div class="lw"><div class="lw-wheel"></div></div></div>
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full h-full flex items-center justify-between gap-3 sm:gap-4">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+        <div id="h-logo" class="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11"></div>
+        <span id="h-brand" class="header-brand"></span>
+      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/compras" class="header-btn btn-spin text-white font-black shrink-0 pulse-ring shadow-lg" title="Club de Compras y Tarjeta VIP" aria-label="Club de Compras">
+          <span class="ico">💳</span>
+          <span class="btn-text hidden sm:inline">Club de Compras</span>
+        </a>
+        <a href="/" class="header-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold shrink-0 transition" title="Volver al Inicio" aria-label="Inicio">
+          <span class="ico">🏠</span>
+          <span class="btn-text hidden sm:inline">Inicio</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-24 pb-10 space-y-4">
+    <div class="text-center">
+      <h1 class="text-3xl sm:text-4xl font-black text-glow">MIS PUNTOS</h1>
+    </div>
+
+    <div class="neon-border rounded-3xl p-6 text-center space-y-3">
+      <p class="text-lg font-black">CÓMO FUNCIONA</p>
+      <p class="text-white/80 text-sm leading-relaxed">1. Comprás en el local<br>2. Te registran la compra con este mismo celular<br>3. Se suman puntos a este dispositivo<br>4. Los puntos quedan guardados solo en este celular</p>
+      <p class="text-cyan-300 text-xs">El sistema identifica tu cuenta únicamente por este dispositivo. No hace falta registrarte.</p>
+    </div>
+
+    <div id="no-customer" class="neon-border rounded-3xl p-6 text-center space-y-2 hidden">
+      <p class="text-5xl sm:text-6xl font-black text-glow leading-none">0</p>
+      <p class="text-white/80 font-bold">PUNTOS</p>
+      <p class="text-white/60 text-sm">Aún no hay puntos en este dispositivo</p>
+      <p class="text-white/50 text-xs">Pedile al local que te registre tu compra para sumar puntos</p>
+    </div>
+
+    <div id="customer-card" class="neon-border rounded-3xl p-6 text-center space-y-2 hidden">
+      <p class="text-sm text-white/60">PUNTOS EN ESTE DISPOSITIVO</p>
+      <p id="cust-points" class="text-6xl sm:text-7xl font-black text-glow leading-none">0</p>
+      <p id="cust-tier" class="text-sm text-cyan-300"></p>
+      <p id="cust-name" class="text-xs text-white/40"></p>
+    </div>
+
+    <div id="history-sec" class="neon-border rounded-3xl p-5 space-y-3 hidden">
+      <p class="font-black text-center">MOVIMIENTOS EN ESTE DISPOSITIVO</p>
+      <div id="history-list" class="space-y-2 text-sm"></div>
+    </div>
+  </main>
+
+  <script src="/common.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let config = null;
+
+    function renderHeader(){
+      if(!config) return;
+      const c = config, b = c.business;
+      applyTheme(c);
+      document.title = 'Mis Puntos | ' + b.name;
+      document.getElementById('h-logo').className = `w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 ${LOGO_BOX}`;
+      document.getElementById('h-logo').innerHTML = logoInner(c, 'text-lg');
+      document.getElementById('h-brand').innerHTML = brandHTML(b.name);
+    }
+
+    async function init(){
+      try { config = await loadConfig(); renderHeader(); } catch(e){}
+      try{
+        const d = await getJSON('/api/accumulation/customer');
+        if(!d.enabled){ $('no-customer').innerHTML = '<p>Programa no habilitado</p>'; $('no-customer').classList.remove('hidden'); hideLoader(); return; }
+        if(!d.customer){ $('no-customer').classList.remove('hidden'); hideLoader(); loadHistory(); return; }
+        const c = d.customer;
+        $('customer-card').classList.remove('hidden');
+        $('cust-points').textContent = c.points || 0;
+        if(c.name) $('cust-name').textContent = c.name;
+        if(c.tier) $('cust-tier').textContent = (c.tier.icon||'') + ' ' + (c.tier.name||'');
+        loadHistory();
+      }catch(e){ $('no-customer').classList.remove('hidden'); }
+      hideLoader();
+    }
+
+    async function loadHistory(){
+      try{
+        const d = await getJSON('/api/accumulation/history');
+        if(!(d.purchases?.length||d.redemptions?.length)) return;
+        $('history-sec').classList.remove('hidden');
+        const el = $('history-list');
+        let items = [];
+        (d.purchases||[]).forEach(p => items.push({t:new Date(p.createdAt), txt:`+${p.pointsEarned} pts`} ));
+        (d.redemptions||[]).forEach(r => items.push({t:new Date(r.createdAt), txt:`-${r.points} pts`} ));
+        items.sort((a,b)=>b.t-a.t);
+        el.innerHTML = items.slice(0,10).map(i=>`<div class="flex justify-between p-2 rounded bg-white/5"><span>${esc(i.txt)}</span><span class="text-white/40">${i.t.toLocaleDateString('es-AR')}</span></div>`).join('');
+      }catch(e){}
+    }
+
+    init();
+  </script>
+</body>
+</html>

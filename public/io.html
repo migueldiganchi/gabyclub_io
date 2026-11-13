@@ -1,0 +1,3789 @@
+<!DOCTYPE html>
+<html lang="es" class="theme-light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EEE5"/>
+<title>Administración | Gaby Club</title>
+<link rel="icon" type="image/png" href="/assets/logo-ga.png"/>
+<link rel="apple-touch-icon" href="/assets/logo-ga.png"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
+<link rel="stylesheet" href="/style.css">
+<script>
+try{
+  var _s=JSON.parse(localStorage.getItem('club10_style_cache')||'{}');
+  var _r=document.documentElement.style;
+  if(_s.primary){_r.setProperty('--pink',_s.primary);_r.setProperty('--primary',_s.primary);_r.setProperty('--btn-aura',_s.primary);}
+  if(_s.secondary){_r.setProperty('--orange',_s.secondary);_r.setProperty('--secondary',_s.secondary);_r.setProperty('--btn-aura-secondary',_s.secondary);}
+  if(_s.accent){_r.setProperty('--blue',_s.accent);_r.setProperty('--accent',_s.accent);}
+  if(_s.bg){_r.setProperty('--dark',_s.bg);}
+  if(_s.bgAlt){_r.setProperty('--dark-alt',_s.bgAlt);}
+  var _bgLum = _s.bg ? parseInt(_s.bg.replace('#','').slice(0,2),16) : null;
+  var _isDark = _s.themeMode==='dark' || (_s.themeMode!=='light' && _bgLum!==null && _bgLum<=160);
+  document.documentElement.classList.toggle('theme-light', !_isDark);
+  document.documentElement.classList.toggle('theme-dark', _isDark);
+}catch(e){}
+</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="lw">
+    <div class="lw-wheel">
+      <svg viewBox="0 0 100 100" class="lw-spokes" aria-hidden="true">
+        <line x1="50" y1="50" x2="50" y2="0" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="85.355" y2="14.645" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="100" y2="50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="85.355" y2="85.355" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="50" y2="100" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="14.645" y2="85.355" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="0" y2="50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="50" x2="14.645" y2="14.645" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-view" class="min-h-screen flex items-center justify-center p-4">
+  <div class="portal-card p-6 sm:p-8 max-w-sm w-full">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: color-mix(in srgb, var(--accent, #00D9FF) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #00D9FF) 30%, transparent); color: var(--accent, #00D9FF);">
+      <span>🔐</span> Acceso privado
+    </div>
+    <h1 class="text-2xl font-black text-glow">Acceso administrador</h1>
+    <p class="text-xs mb-6" data-brand style="color: var(--accent, #00D9FF)">Gaby Club</p>
+    <label class="text-xs block mb-2" style="color: var(--accent, #00D9FF)">Contraseña</label>
+    <div class="relative">
+      <input id="login-pass" type="password" autocomplete="current-password" class="segment-input w-full px-4 pr-10 rounded-xl text-white font-bold" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <button type="button" id="toggle-pass" onclick="togglePass()" aria-label="Mostrar contraseña" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white">👁</button>
+    </div>
+    <p id="login-error" class="text-sm mt-3 hidden" style="color: var(--primary, #FF006E)"></p>
+    <button id="login-btn" onclick="doLogin()" class="mt-4 w-full h-12 rounded-full btn-spin font-black text-white">Ingresar</button>
+    <a href="/" class="mt-3 w-full h-10 rounded-full transition flex items-center justify-center gap-2 text-sm text-white font-bold">← Ir al Inicio</a>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="admin-view" class="hidden min-h-screen flex flex-col">
+  <header class="site-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 w-full h-full flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="menu-btn" onclick="openSidebar()" aria-label="Abrir menú" class="menu-btn"><span></span></button>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base md:text-xl font-black leading-tight truncate">
+            <span>Panel de Control</span>
+          </h1>
+          <p class="hidden sm:block text-[11px] text-cyan-300">Todo lo que cambies se ve en la web al guardar</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <button id="admin-notify-badge" onclick="switchTab('accum-customers')" class="hidden header-btn bg-pink-500/25 hover:bg-pink-500/35 border border-pink-500/60 text-pink-300 font-black text-xs rounded-full animate-pulse transition" title="Solicitudes pendientes de alta" aria-label="Solicitudes pendientes">
+          <span class="ico text-sm relative flex items-center justify-center">
+            🔔
+            <span id="notify-count" class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 bg-pink-500 text-white text-[9px] font-black rounded-full flex items-center justify-center border border-white/60 leading-none">0</span>
+          </span>
+          <span class="btn-text hidden sm:inline ml-1 font-bold">esperando alta</span>
+        </button>
+        <button id="admin-reward-badge" onclick="openRewardAlerts()" class="hidden header-btn bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/60 text-emerald-300 font-black text-xs rounded-full animate-pulse transition" title="Premios por compras alcanzados" aria-label="Premios por compras alcanzados">
+          <span class="ico text-sm relative flex items-center justify-center">
+            🏆
+            <span id="reward-badge-count" class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 bg-emerald-500 text-white text-[9px] font-black rounded-full flex items-center justify-center border border-white/60 leading-none">0</span>
+          </span>
+          <span class="btn-text hidden sm:inline ml-1 font-bold">premios</span>
+        </button>
+        <a href="/" target="_blank" rel="noopener" class="hidden sm:inline-flex header-btn bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-white/70 hover:text-white transition rounded-full" title="Ver web" aria-label="Ver web">
+          <span class="ico text-sm">🌐</span>
+          <span class="btn-text hidden sm:inline">Ver web</span>
+        </a>
+        <button onclick="openLogoutModal()" title="Cerrar sesión" aria-label="Cerrar sesión" class="header-btn group bg-white/5 hover:bg-pink-500/20 border border-white/15 hover:border-pink-500/50 transition-all text-white font-bold rounded-full">
+          <span class="ico flex items-center justify-center">
+            <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </span>
+          <span class="btn-text hidden sm:inline">Salir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar (mobile) -->
+  <div id="sb-backdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+  <aside id="sidebar" class="sidebar flex flex-col" aria-label="Menú de navegación">
+    <div class="flex items-center justify-between px-1">
+      <div class="min-w-0">
+        <p class="font-black text-lg leading-tight">Panel de Control</p>
+        <p class="text-[11px] text-cyan-300">Administración</p>
+      </div>
+      <button onclick="closeSidebar()" aria-label="Cerrar menú" class="side-close">✕</button>
+    </div>
+    <nav class="flex flex-col gap-1.5 mt-6" id="side-nav">
+      <p class="text-[10px] uppercase tracking-widest text-white/40 px-1 mt-1">Configuración</p>
+      <button onclick="switchTab('roulette')" data-tab="roulette" class="side-link"><span class="ico">🎯</span>Ruleta</button>
+      <button onclick="switchTab('segments')" data-tab="segments" class="side-link"><span class="ico">🎁</span>Premios de Ruleta</button>
+      <button onclick="switchTab('accumulation')" data-tab="accumulation" class="side-link"><span class="ico">⭐</span>Fidelización</button>
+      <button onclick="switchTab('site')" data-tab="site" class="side-link"><span class="ico">🌐</span>Web & Negocio</button>
+    </nav>
+    <div class="mt-auto flex flex-col gap-1.5 mb-2">
+      <p class="text-[10px] uppercase tracking-widest text-white/40 px-1">Gestión Unificada</p>
+      <button onclick="switchTab('accum-customers')" data-tab="accum-customers" class="side-link flex items-center justify-between">
+        <span class="flex items-center gap-2"><span class="ico">💳</span>Compras & Canjes</span>
+        <span id="side-badge-pending" class="hidden px-2 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-black animate-pulse">0</span>
+      </button>
+    </div>
+    <div class="pt-1 mt-1 border-t border-white/10 flex flex-col gap-1.5">
+      <a href="/" target="_blank" rel="noopener" class="side-link"><span class="ico">🌐</span>Ver la web</a>
+      <a href="/ruleta" target="_blank" rel="noopener" class="side-link"><span class="ico">🎯</span>Ver la ruleta</a>
+    </div>
+  </aside>
+
+  <div id="storage-warning" class="hidden max-w-5xl mx-auto w-full mt-3 px-4 sm:px-6 text-xs font-bold text-pink-300"></div>
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-28 sm:pb-32">
+    <div class="slider-wrap tabs-wrap neon-border rounded-2xl mb-6 hidden md:block">
+      <button class="slider-arrow l" id="tab-arr-l" aria-label="Anterior"></button>
+      <div class="slider-track tabs-track flex md:flex-nowrap md:justify-start" id="tabs-track">
+        <button onclick="switchTab('roulette')" data-tab="roulette" class="tab-btn active">🎯 Ruleta</button>
+        <button onclick="switchTab('segments')" data-tab="segments" class="tab-btn">🎁 Premios de Ruleta</button>
+        <button onclick="switchTab('accumulation')" data-tab="accumulation" class="tab-btn">⭐ Fidelización</button>
+        <button onclick="switchTab('site')" data-tab="site" class="tab-btn">🌐 Web & Negocio</button>
+        <button onclick="switchTab('accum-customers')" data-tab="accum-customers" class="tab-btn ml-auto flex items-center gap-1.5">
+          <span>💳 Compras & Canjes</span>
+          <span id="tab-badge-pending" class="hidden px-1.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-black">0</span>
+        </button>
+      </div>
+      <button class="slider-arrow r" id="tab-arr-r" aria-label="Siguiente"></button>
+    </div>
+
+    <!-- RULETA -->
+    <div id="tab-roulette" class="tab-content hidden space-y-4">
+      <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-5">
+        <div>
+          <h3 class="font-black text-xl">¿Cuándo está activa la ruleta?</h3>
+          <p class="text-xs text-cyan-300">Elegí cómo querés manejarla</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button id="mode-manual" onclick="setMode('manual')" class="tab-btn px-4 py-4 rounded-2xl text-left bg-white/5">
+            <p class="font-black text-sm sm:text-base">⏱ Por tiempo</p>
+            <p class="text-xs text-white/70 mt-1">La activo yo y se apaga sola por minutos</p>
+          </button>
+          <button id="mode-single" onclick="setMode('single')" class="tab-btn px-4 py-4 rounded-2xl text-left bg-white/5">
+            <p class="font-black text-sm sm:text-base">🎯 1 solo tiro</p>
+            <p class="text-xs text-white/70 mt-1">Se activa para 1 giro y se apaga al jugar</p>
+          </button>
+          <button id="mode-always" onclick="setMode('always')" class="tab-btn px-4 py-4 rounded-2xl text-left bg-white/5">
+            <p class="font-black text-sm sm:text-base">♾ Siempre activa</p>
+            <p class="text-xs text-white/70 mt-1">Los clientes juegan cuando quieran</p>
+          </button>
+        </div>
+
+        <!-- Modo Por Tiempo -->
+        <div id="manual-box" class="grid sm:grid-cols-2 gap-4 items-end">
+          <div class="w-full">
+            <label class="text-xs text-cyan-300 block mb-2 font-bold">Duración (minutos)</label>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('Duración (minutos)','Tiempo que permanecerá activa la ruleta al activarla manualmente desde el panel. Al finalizar, se desactiva automáticamente.')" class="integrated-info-btn w-12" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="promo-duration" type="number" min="1" max="1440" class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" onchange="updateConfig()"/>
+            </div>
+          </div>
+          <div id="box-toggle-promo" class="flex items-center justify-between neon-border rounded-xl px-4 h-12 transition-opacity" onclick="if(!editing)showToast('⚠️ Presioná «Editar» para cambiar el estado')">
+            <span id="promo-state" class="text-sm font-bold">INACTIVA</span>
+            <div id="toggle-promo" class="toggle-switch" onclick="event.stopPropagation();togglePromo()"></div>
+          </div>
+        </div>
+
+        <!-- Modo 1 Solo Tiro -->
+        <div id="single-box" class="grid sm:grid-cols-2 gap-4 items-end hidden">
+          <div class="w-full">
+            <label class="text-xs text-cyan-300 block mb-2 font-bold">Tiro Único Autorizado</label>
+            <div class="integrated-info-box flex items-center px-2">
+              <button type="button" onclick="showFieldInfo('Activar 1 solo tiro','Habilita la ruleta para exactamente 1 giro. Apenas un cliente gira la ruleta y recibe su premio, la ruleta se desactiva sola automáticamente en tiempo real.')" class="integrated-info-btn w-11 border-r-0" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <span class="text-xs text-white/85 font-medium pl-1 truncate">1 tiro · Se apaga al completarse</span>
+            </div>
+          </div>
+          <div id="box-toggle-single-promo" class="flex items-center justify-between neon-border rounded-xl px-4 h-12 transition-opacity" onclick="if(!editing)showToast('⚠️ Presioná «Editar» para cambiar el estado')">
+            <span id="single-promo-state" class="text-sm font-bold">INACTIVA</span>
+            <div id="toggle-single-promo" class="toggle-switch" onclick="event.stopPropagation();togglePromo()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h3 class="font-black text-xl">Tiros por persona</h3>
+          <p class="text-xs text-cyan-300">Límite de giros por dispositivo, ventana de tiempo y días de validez del premio</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="w-full">
+            <label class="text-xs text-cyan-300 block mb-2 font-bold">Cantidad de tiros</label>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('Cantidad de tiros','Número máximo de giros permitidos por dispositivo en el período configurado.')" class="integrated-info-btn w-12" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="promo-spins" type="number" min="1" max="50" class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" onchange="updateConfig()"/>
+            </div>
+          </div>
+          <div class="w-full">
+            <label class="text-xs text-cyan-300 block mb-2 font-bold">Cada cuántas horas (24 = día)</label>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('Cada cuántas horas','Ventana de tiempo para contar los tiros. Ej: 24 = 1 giro cada 24 hs por dispositivo.')" class="integrated-info-btn w-12" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="promo-period" type="number" min="1" max="720" class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" onchange="updateConfig()"/>
+            </div>
+          </div>
+          <div class="w-full">
+            <label class="text-xs text-cyan-300 block mb-2 font-bold">Días de validez</label>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('Días de validez','Días que el código de premio queda válido desde el momento en que se reclama.')" class="integrated-info-btn w-12" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="promo-redeem" type="number" min="1" max="365" class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" onchange="updateConfig()"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neon-border rounded-2xl p-4 sm:p-6 flex items-center justify-between gap-4">
+        <div>
+          <h3 class="font-black text-lg sm:text-xl">🔊 Sonidos</h3>
+          <p class="text-xs text-cyan-300">Efectos en el giro y al ganar</p>
+        </div>
+        <div id="toggle-sound" class="toggle-switch" onclick="toggleSound()"></div>
+      </div>
+    </div>
+
+    <!-- OFERTAS -->
+    <div id="tab-segments" class="tab-content hidden space-y-4">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="min-w-0">
+          <h3 class="font-black text-xl">Ofertas de la ruleta</h3>
+          <p class="text-xs text-cyan-300">Mínimo 3, máximo 9. También aparecen en el slider de la página</p>
+        </div>
+        <button id="seg-add-btn" onclick="addSegment()" class="btn-dyn-add px-4 py-2 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition flex-shrink-0" style="background:var(--gradient-hero); color:#fff;">+ Agregar</button>
+      </div>
+      <div id="segments-list" class="space-y-3"></div>
+    </div>
+
+    <!-- PREMIOS Y CANJES (Unificado en Compras & Canjes) -->
+    <div id="tab-claims" class="tab-content hidden"></div>
+
+    <!-- WEB & NEGOCIO -->
+    <div id="tab-site" class="tab-content hidden space-y-6">
+
+      <!-- ESTILO VISUAL: COLORES Y GRADIENTES -->
+      <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-5" id="style-admin-box">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="min-w-0">
+            <h3 class="font-black text-xl text-glow flex items-center gap-2">
+              <span>🎨</span> Colores & Gradientes de la Web
+            </h3>
+            <p class="text-xs text-cyan-300">Modificá libremente la paleta de colores, acentos cálidos y gradientes principales</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="showFieldInfo('Colores y Gradientes de la Web','Personalizá libremente los colores y gradientes del sitio.\\n\\n• Paletas con 1 clic: combinaciones armónicas listas para aplicar.\\n• Color Primario: Títulos, botones principales y contraste de marca.\\n• Color Secundario: Acentos cálidos y segundo tono de gradientes.\\n• Color de Acento: Detalles, etiquetas e íconos.\\n• Fondo Base & Secundario: Tonalidades cálidas para el fondo y las tarjetas.\\n• Gradiente: Dirección y tipo de degradado dinámico.\\n\\nTodo viene configurado por defecto con la identidad Ga.Audaz (cálida y clara) y se puede modificar cuando estés en modo «Editar».')" class="integrated-info-btn w-9 h-9 rounded-full bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 flex items-center justify-center transition" title="Ver explicación de colores" aria-label="Ver explicación">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
+            <button type="button" id="btn-reset-theme" onclick="resetDefaultTheme()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">↺ Por defecto</button>
+          </div>
+        </div>
+
+        <!-- Paletas Sugeridas: Fondos Oscuros vs Fondos Claros -->
+        <div class="space-y-4">
+          <!-- 1. FONDOS OSCUROS -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] space-y-2.5 transition border" style="border-color: color-mix(in srgb, var(--primary, #FF006E) 35%, transparent);">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">🌙</span>
+                <span class="text-xs font-black uppercase tracking-wider dyn-field-label-primary">Fondos Oscuros (Contraste & noche)</span>
+              </div>
+              <button type="button" onclick="showFieldInfo('Fondos Oscuros (Recomendados para fidelización y noche)', 'Los fondos oscuros dan una estética nocturna, intensa y prémium.\n\n• Recomendados para: Clubes de fidelización, ruletas de premios, bares, cervecerías y marcas jóvenes.\n• Tienen contraste máximo con los acentos y la tarjeta virtual VIP.')" class="integrated-info-btn w-7 h-7 rounded-full flex items-center justify-center transition border" style="background: color-mix(in srgb, var(--primary, #FF006E) 12%, transparent); border-color: color-mix(in srgb, var(--primary, #FF006E) 35%, transparent); color: color-mix(in srgb, var(--primary, #FF006E) 85%, white);" title="Ver explicación de fondos oscuros" aria-label="Ver explicación de fondos oscuros">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+            </div>
+            <!-- Slider de Fondos Oscuros con Efecto Difuso y Flechas -->
+            <div class="preset-slider-wrapper">
+              <button type="button" class="preset-arrow preset-arrow-left" onclick="scrollPresetTrack('preset-track-dark', -240)" aria-label="Desplazar a la izquierda" title="Ver anteriores">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              
+              <div class="preset-track" id="preset-track-dark" onscroll="updatePresetArrows('preset-track-dark')">
+                <button type="button" onclick="applyPresetTheme('neon')" data-preset="neon" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#FF006E,#FF6B35,#00D9FF)"></span>
+                  <span>Neón Original (Defecto)</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('cyberpunk')" data-preset="cyberpunk" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#E0218A,#7B2CBF,#2563EB)"></span>
+                  <span>Cyberpunk Violeta</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('emerald')" data-preset="emerald" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#059669,#06D6A0,#F59E0B)"></span>
+                  <span>Esmeralda & Oro VIP</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('sunset')" data-preset="sunset" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#EF4444,#F97316,#EAB308)"></span>
+                  <span>Fuego & Ocaso</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('ocean')" data-preset="ocean" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#1D4ED8,#06B6D4,#10B981)"></span>
+                  <span>Océano Profundo</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('midnight')" data-preset="midnight" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#A855F7,#EC4899,#38BDF8)"></span>
+                  <span>Medianoche Minimal</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('ruby')" data-preset="ruby" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#E11D48,#FB7185,#F43F5E)"></span>
+                  <span>Obsidiana & Rubí Imperial</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('cosmic')" data-preset="cosmic" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4,#EC4899)"></span>
+                  <span>Galaxia & Neón Violeta</span>
+                </button>
+              </div>
+
+              <button type="button" class="preset-arrow preset-arrow-right" onclick="scrollPresetTrack('preset-track-dark', 240)" aria-label="Desplazar a la derecha" title="Ver más">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. FONDOS CLAROS -->
+          <div class="p-3.5 rounded-xl bg-white/[0.03] space-y-2.5 transition border" style="border-color: color-mix(in srgb, var(--accent, #00D9FF) 35%, transparent);">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">☀️</span>
+                <span class="text-xs font-black uppercase tracking-wider dyn-field-label-accent">Fondos Claros (Identidad cálida Ga.Audaz)</span>
+              </div>
+              <button type="button" onclick="showFieldInfo('Fondos Claros (Recomendados para marcas y creadores)', 'Los fondos claros transmiten calidez, cercanía y frescura.\n\n• Recomendados para: Marcas personales, creadores de contenido, estudios, cafeterías y tiendas de diseño.\n• Adaptan automáticamente el texto a tonos oscuros de alta legibilidad, preservando el contraste de la tarjeta VIP y los botones de acción.')" class="integrated-info-btn w-7 h-7 rounded-full flex items-center justify-center transition border" style="background: color-mix(in srgb, var(--accent, #00D9FF) 12%, transparent); border-color: color-mix(in srgb, var(--accent, #00D9FF) 35%, transparent); color: color-mix(in srgb, var(--accent, #00D9FF) 85%, white);" title="Ver explicación de fondos claros" aria-label="Ver explicación de fondos claros">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+            </div>
+            <!-- Slider de Fondos Claros con Efecto Difuso y Flechas -->
+            <div class="preset-slider-wrapper">
+              <button type="button" class="preset-arrow preset-arrow-left" onclick="scrollPresetTrack('preset-track-light', -240)" aria-label="Desplazar a la izquierda" title="Ver anteriores">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              
+              <div class="preset-track" id="preset-track-light" onscroll="updatePresetArrows('preset-track-light')">
+                <button type="button" onclick="applyPresetTheme('audaz')" data-preset="audaz" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#94BCE2,#8E7CC3,#B07AC8,#D9B5A6,#CB8A6B,#D8B36A)"></span>
+                  <span>Ga.Audaz Cálido (Defecto)</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('pharmacy')" data-preset="pharmacy" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#0284C7,#0D9488,#06B6D4)"></span>
+                  <span>Farmacia & Salud</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('dietetic')" data-preset="dietetic" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#15803D,#65A30D,#D97706)"></span>
+                  <span>Dietética & Natural</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('pastel')" data-preset="pastel" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#DB2777,#F43F5E,#8B5CF6)"></span>
+                  <span>Boutique Pastel</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('citrus')" data-preset="citrus" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#EA580C,#F59E0B,#84CC16)"></span>
+                  <span>Citrus & Frutería</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('nordic')" data-preset="nordic" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#334155,#475569,#0284C7)"></span>
+                  <span>Nórdico Minimal</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('lavender')" data-preset="lavender" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#7C3AED,#A855F7,#EC4899)"></span>
+                  <span>Lavanda & Spa Relax</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('cafe')" data-preset="cafe" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#B45309,#D97706,#78350F)"></span>
+                  <span>Cafetería & Panadería</span>
+                </button>
+                <button type="button" onclick="applyPresetTheme('mint')" data-preset="mint" class="theme-preset-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 border border-white/10 flex items-center gap-1.5 transition">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm" style="background:linear-gradient(135deg,#0D9488,#10B981,#06B6D4)"></span>
+                  <span>Menta Fresca & Helados</span>
+                </button>
+              </div>
+
+              <button type="button" class="preset-arrow preset-arrow-right" onclick="scrollPresetTrack('preset-track-light', 240)" aria-label="Desplazar a la derecha" title="Ver más">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selectores individuales de color -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Primario -->
+          <div class="space-y-1.5">
+            <label class="text-xs text-cyan-300 font-bold flex items-center justify-between">
+              <span>Color Primario (Botón de Acción, Aura & Resplandor)</span>
+              <span id="preview-hex-primary" class="font-mono text-white/60 text-[11px]">#FF006E</span>
+            </label>
+            <div class="integrated-info-box flex items-center p-1.5 gap-2">
+              <input type="color" id="theme-color-primary-picker" class="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" onchange="syncColorInput('primary', this.value)"/>
+              <input type="text" id="theme-color-primary" maxlength="7" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold text-sm" oninput="syncColorPicker('primary', this.value)"/>
+            </div>
+          </div>
+
+          <!-- Secundario -->
+          <div class="space-y-1.5">
+            <label class="text-xs text-cyan-300 font-bold flex items-center justify-between">
+              <span>Color Secundario (2da Palabra del Nombre & Gradientes)</span>
+              <span id="preview-hex-secondary" class="font-mono text-white/60 text-[11px]">#FF6B35</span>
+            </label>
+            <div class="integrated-info-box flex items-center p-1.5 gap-2">
+              <input type="color" id="theme-color-secondary-picker" class="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" onchange="syncColorInput('secondary', this.value)"/>
+              <input type="text" id="theme-color-secondary" maxlength="7" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold text-sm" oninput="syncColorPicker('secondary', this.value)"/>
+            </div>
+          </div>
+
+          <!-- Acento -->
+          <div class="space-y-1.5">
+            <label class="text-xs text-cyan-300 font-bold flex items-center justify-between">
+              <span>Color de Acento (Detalles Neón & Destellos)</span>
+              <span id="preview-hex-accent" class="font-mono text-white/60 text-[11px]">#00D9FF</span>
+            </label>
+            <div class="integrated-info-box flex items-center p-1.5 gap-2">
+              <input type="color" id="theme-color-accent-picker" class="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" onchange="syncColorInput('accent', this.value)"/>
+              <input type="text" id="theme-color-accent" maxlength="7" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold text-sm" oninput="syncColorPicker('accent', this.value)"/>
+            </div>
+          </div>
+
+          <!-- Fondo Base -->
+          <div class="space-y-1.5">
+            <label class="text-xs text-cyan-300 font-bold flex items-center justify-between">
+              <span>Fondo Base Principal</span>
+              <span id="preview-hex-bg" class="font-mono text-white/60 text-[11px]">#0A0118</span>
+            </label>
+            <div class="integrated-info-box flex items-center p-1.5 gap-2">
+              <input type="color" id="theme-color-bg-picker" class="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" onchange="syncColorInput('bg', this.value)"/>
+              <input type="text" id="theme-color-bg" maxlength="7" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold text-sm" oninput="syncColorPicker('bg', this.value)"/>
+            </div>
+          </div>
+
+          <!-- Fondo Secundario -->
+          <div class="space-y-1.5">
+            <label class="text-xs text-cyan-300 font-bold flex items-center justify-between">
+              <span>Fondo Secundario (Paneles)</span>
+              <span id="preview-hex-bgalt" class="font-mono text-white/60 text-[11px]">#1A0B2E</span>
+            </label>
+            <div class="integrated-info-box flex items-center p-1.5 gap-2">
+              <input type="color" id="theme-color-bgalt-picker" class="w-9 h-9 rounded-lg cursor-pointer bg-transparent border-0 shrink-0" onchange="syncColorInput('bgAlt', this.value)"/>
+              <input type="text" id="theme-color-bgalt" maxlength="7" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold text-sm" oninput="syncColorPicker('bgAlt', this.value)"/>
+            </div>
+          </div>
+
+          <!-- Estilo de Gradiente -->
+          <div class="space-y-1.5">
+            <label class="text-xs text-cyan-300 font-bold block">Estilo de Gradiente</label>
+            <select id="theme-gradient-type" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="onGradientTypeChange(this.value)">
+              <option value="linear-135">Diagonal Neón (135° · Primario → Secundario → Acento)</option>
+              <option value="linear-90">Horizontal Suave (90° · Primario → Secundario)</option>
+              <option value="sunset">Atardecer Ocaso (160° · Secundario → Primario → Acento)</option>
+              <option value="radial">Resplandor Radial Central</option>
+              <option value="custom">Personalizado (CSS libre)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Gradiente Personalizado (condicional) -->
+        <div id="theme-custom-grad-box" class="space-y-1.5 hidden">
+          <label class="text-xs text-cyan-300 font-bold block">Gradiente CSS Personalizado</label>
+          <div class="integrated-info-box flex items-center">
+            <button type="button" onclick="showFieldInfo('Gradiente Personalizado', 'Ingresá cualquier función CSS de gradiente válida, por ejemplo:\\nlinear-gradient(135deg, #FF006E 0%, #FF6B35 50%, #00D9FF 100%)\\no\\nradial-gradient(circle, #E0218A 0%, #070414 100%)')" class="integrated-info-btn w-12" title="Ver explicación" aria-label="Ver explicación">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
+            <input id="theme-custom-gradient" type="text" placeholder="linear-gradient(135deg, #FF006E, #FF6B35, #00D9FF)" class="flex-1 bg-transparent border-0 outline-none text-white font-mono px-3.5 h-full w-full text-xs sm:text-sm" oninput="onCustomGradientInput(this.value)"/>
+          </div>
+        </div>
+
+        <!-- Adaptación del Logo y Modo de Fondo -->
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">✨</span>
+              <h4 class="font-black text-sm text-white uppercase tracking-wider">Adaptación del Logo & Modo de Pantalla</h4>
+            </div>
+            <button type="button" onclick="showFieldInfo('Adaptación del Logo & Pantalla', '• Forma del Logo: Redondeado con bordes suaves, Circular 100% o Cuadrado minimal.\\n• Fondo del Logo: Gradiente con los colores de tu marca, fondo oscuro con borde de acento, color primario sólido, o transparente si tu imagen ya tiene fondo.\\n• Modo de Pantalla: Automático detecta si el fondo es claro u oscuro y adapta la tipografía a negro o blanco con alto contraste de legibilidad.')" class="integrated-info-btn w-7 h-7 rounded-full bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 flex items-center justify-center transition" title="Ver explicación" aria-label="Ver explicación">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs text-cyan-300 font-bold block mb-1.5">Forma del Logo</label>
+              <select id="theme-logo-shape" class="segment-input w-full px-3.5 rounded-xl text-white font-bold text-xs sm:text-sm" onchange="onLogoShapeChange(this.value)">
+                <option value="rounded">Redondeado (defecto)</option>
+                <option value="circle">Circular (100% redondo)</option>
+                <option value="square">Cuadrado pulido</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-cyan-300 font-bold block mb-1.5">Fondo del Logo</label>
+              <select id="theme-logo-bg-type" class="segment-input w-full px-3.5 rounded-xl text-white font-bold text-xs sm:text-sm" onchange="onLogoBgTypeChange(this.value)">
+                <option value="gradient">Gradiente dinámico de marca</option>
+                <option value="dark">Fondo oscuro + borde de acento</option>
+                <option value="solid">Color primario sólido</option>
+                <option value="transparent">Transparente (para PNG)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-cyan-300 font-bold block mb-1.5">Modo de Fondo (Tema)</label>
+              <select id="theme-mode-select" class="segment-input w-full px-3.5 rounded-xl text-white font-bold text-xs sm:text-sm" onchange="onThemeModeChange(this.value)">
+                <option value="auto">Automático (según brillo)</option>
+                <option value="dark">Oscuro (Dark Mode)</option>
+                <option value="light">Claro (Light Mode)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Muestra / Vista Previa en Vivo -->
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+          <p class="text-[11px] font-bold text-white/50 uppercase tracking-wider">Vista previa en vivo (Logo, Marca, Botón con Aura & Neón)</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <!-- Logo Preview -->
+            <div id="preview-sample-logo" class="w-12 h-12 site-logo-box text-white font-black text-sm flex items-center justify-center shadow-lg shrink-0 overflow-hidden">
+              C10
+            </div>
+            <!-- Favicon Browser Tab Preview -->
+            <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 shrink-0" title="Simulación de pestaña del navegador con favicon dinámico">
+              <span class="text-[10px] text-white/50 uppercase font-bold tracking-wider">Favicon:</span>
+              <div id="preview-sample-favicon" class="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-black text-white shadow-sm shrink-0" style="background:var(--gradient-hero);">
+                FC
+              </div>
+              <span id="preview-sample-tab-title" class="text-xs text-white/80 font-bold max-w-[90px] truncate">Gaby Club</span>
+            </div>
+            <!-- Brand Name Preview (1st word + 2nd word matching secondary color) -->
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 shrink-0">
+              <span class="text-[10px] text-white/50 uppercase font-bold tracking-wider">Nombre:</span>
+              <span id="preview-sample-brand" class="header-brand font-black text-sm sm:text-base"></span>
+            </div>
+            <!-- Botón con Aura Neón Coordinada -->
+            <div class="relative inline-flex items-center justify-center py-2 px-3">
+              <button type="button" id="preview-sample-btn" class="header-btn btn-spin pulse-ring text-white font-black px-5 py-2.5 rounded-full text-xs shadow-lg pointer-events-none relative flex items-center gap-2">
+                <span>💳</span> Botón con Aura Neón
+              </button>
+            </div>
+            <div id="preview-sample-badge" class="px-4 py-2 rounded-full border text-xs font-bold" style="border-color:var(--pink); color:var(--pink); background:color-mix(in srgb, var(--pink) 15%, transparent);">
+              Insignia Neón
+            </div>
+            <div id="preview-sample-gradient-bar" class="h-8 flex-1 min-w-[140px] rounded-xl border border-white/20 shadow-md" style="background:var(--gradient-hero);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="font-black text-xl">Secciones de la web</h3>
+          <p class="text-xs text-cyan-300">Activá, ocultá y editá cada sección del inicio</p>
+        </div>
+        <div id="sections-admin" class="space-y-4"></div>
+      </div>
+      <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h3 class="font-black text-xl">Datos del Negocio</h3>
+          <p class="text-xs text-cyan-300">Nombre, contacto, dirección, logo y prefijo de tarjeta</p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="text-xs text-cyan-300 block mb-2">Nombre</label><input id="tenant-name" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" oninput="updateConfig(); updateStylePreview();" onchange="updateConfig(); updateStylePreview();"/></div>
+          <div><label class="text-xs text-cyan-300 block mb-2">Slogan</label><input id="tenant-slogan" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig()"/></div>
+          <div class="sm:col-span-2">
+            <div class="flex items-center justify-between mb-1.5 flex-wrap gap-2">
+              <label class="text-xs text-cyan-300 font-bold block flex items-center gap-1.5">
+                <span>📱 WhatsApp oficial del Negocio</span>
+                <span class="text-[10px] text-white/50 font-normal">(Recepción de reclamos de ruleta y formulario de contacto)</span>
+              </label>
+              <span id="tenant-phone-badge" class="text-[10px] px-2 py-0.5 rounded font-bold transition"></span>
+            </div>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('WhatsApp oficial del Negocio', 'Este es el número al que tus clientes enviarán los mensajes cuando reclamen premios ganados en la ruleta o envíen consultas desde el formulario de contacto.\\n\\nFormatos aceptados:\\n• Con código de área (ej: 11 3607-7622 o 385 689-2331)\\n• Con código de país (ej: 5491136077622 o +54 9 11 3607-7622)\\n• Con o sin guiones y espacios\\n\\nEl sistema lo valida y normaliza automáticamente al formato internacional oficial de WhatsApp para garantizar que los mensajes lleguen siempre directo a tu chat.')" class="integrated-info-btn w-11" title="Ver explicación y formatos" aria-label="Ver explicación">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="tenant-phone" type="tel" placeholder="Ej: 11 3607-7622 o 385 689-2331 o +54 9..." class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" oninput="onTenantPhoneInput(this.value)" onchange="onTenantPhoneChange(this.value)"/>
+            </div>
+            <!-- Live Validator Feedback Box -->
+            <div id="tenant-phone-feedback" class="mt-1.5 text-[11px] leading-tight"></div>
+          </div>
+          <div><label class="text-xs text-cyan-300 block mb-2">Dirección</label><input id="tenant-address" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig()"/></div>
+          <div><label class="text-xs text-cyan-300 block mb-2">Aclaración de dirección (ej: "A 2 cuadras de Av. Lugones")</label><input id="tenant-address-note" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig()"/></div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs text-cyan-300 font-bold block">Prefijo de Tarjeta Gaby (ej: GABY, CLUB, AUDAZ)</label>
+            </div>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('Prefijo de Tarjeta Gaby', 'Es el prefijo identificador de 2 a 8 caracteres que aparece grabado en la Tarjeta de cada cliente (ej: GABY-0001, CLUB-0002, AUDAZ-0003).\\n\\nSi lo dejás vacío, el sistema usará por defecto «GABY».')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="tenant-card-prefix" type="text" maxlength="8" placeholder="GABY" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold px-3.5 h-full w-full text-sm uppercase" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); updateConfig();"/>
+            </div>
+            <p class="text-[10px] text-white/50 mt-1">Por defecto: <strong>GABY</strong>. Podés personalizarlo según tu marca.</p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs text-cyan-300 font-bold block">Texto de Favicon (pestaña del navegador)</label>
+            </div>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('Texto de Favicon', 'El favicon es el icono visible en la pestaña del navegador.\\n\\n• Por defecto se usa el logo oficial de Ga.Audaz (/assets/logo-ga.png).\\n• Podés escribir tus propias iniciales o sigla de hasta 4 caracteres (ej: GC, GABY, AUDAZ).\\n• Si subís una URL personalizada, se usa esa imagen; si no, el logo del club.')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="tenant-favicon-text" type="text" maxlength="4" placeholder="Auto (ej: FC)" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold px-3.5 h-full w-full text-sm uppercase" oninput="this.value = this.value.toUpperCase(); updateConfig(); updateStylePreview();"/>
+            </div>
+            <p class="text-[10px] text-white/50 mt-1">Si está vacío, se calcula automáticamente según el nombre del negocio.</p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs text-cyan-300 font-bold block">URL Favicon personalizada (opcional)</label>
+            </div>
+            <div class="integrated-info-box flex items-center">
+              <button type="button" onclick="showFieldInfo('URL Favicon personalizada', 'Opcional: Si ya tenés un icono .png, .ico o .svg propio alojado en internet o en /assets, pegá aquí su link directo para usarlo en lugar del favicon generado con iniciales.')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </button>
+              <input id="tenant-favicon-url" type="text" placeholder="https://... o vacío para dinámico" class="flex-1 bg-transparent border-0 outline-none text-white font-mono px-3.5 h-full w-full text-xs" onchange="updateConfig(); updateStylePreview();"/>
+            </div>
+            <p class="text-[10px] text-white/50 mt-1">Dejá vacío para que el favicon se genere automáticamente con tus colores y estilo.</p>
+          </div>
+          <div class="sm:col-span-2"><label class="text-xs text-cyan-300 block mb-2">Logo (link https://... de una imagen, o texto corto como "C10")</label><input id="tenant-logo" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig(); updateStylePreview();"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA (legacy, redirigido a Web & Negocio) -->
+    <div id="tab-page" class="tab-content hidden space-y-4">
+      <div>
+        <h3 class="font-black text-xl">Secciones de la página</h3>
+        <p class="text-xs text-cyan-300">Activá, ocultá y editá cada sección del inicio</p>
+      </div>
+      <div id="sections-admin" class="space-y-4"></div>
+    </div>
+
+    <!-- ACUMULACIÓN -->
+    <div id="tab-accumulation" class="tab-content hidden space-y-4">
+      <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <h3 class="font-black text-xl">🎯 Fidelización por cantidad de compras</h3>
+            <p class="text-xs text-cyan-300">Simple: cantidad de compras + premio para esa cantidad</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold">Activado</span>
+            <div id="toggle-accum" class="toggle-switch" onclick="toggleAccum()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h3 class="font-black text-lg">Premios por cantidad de compras</h3>
+            <p class="text-xs text-cyan-300">Cuando el cliente cumpla esa cantidad de compras, le corresponde ese premio</p>
+          </div>
+          <button id="accum-add-btn" onclick="addAccumSimpleRule()" class="btn-dyn-add px-4 py-2 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition" style="background:var(--gradient-hero); color:#fff;">+ Agregar regla</button>
+        </div>
+        <div id="accum-simple-rules" class="space-y-2"></div>
+        <p class="text-[11px] text-white/40">Podés agregar todas las reglas que quieras. Cuanto más simple, mejor.</p>
+      </div>
+    </div>
+
+    <!-- GESTIÓN UNIFICADA: COMPRAS, CANJES Y REFERIDOS -->
+    <div id="tab-accum-customers" class="tab-content hidden space-y-6">
+      <!-- Subnavegación Unificada -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div>
+          <h2 class="font-black text-xl sm:text-2xl text-glow flex items-center gap-2">
+            <span>💳</span> Compras & Canjes
+          </h2>
+          <p class="text-xs text-cyan-300">Gestión unificada de compras, clientes, canjes de ruleta y referidos</p>
+        </div>
+        <!-- Píldoras de navegación rápida -->
+        <div class="flex items-center gap-1.5 p-1 bg-white/5 border border-white/10 rounded-2xl overflow-x-auto text-xs shrink-0 self-start sm:self-auto">
+          <button type="button" id="subtab-btn-compras" onclick="switchOpsSubtab('compras')" class="ops-subtab-btn px-3.5 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5 bg-white/20 text-white">
+            <span>👥</span> <span>Clientes & Compras</span>
+            <span id="subtab-badge-pending" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-pink-500 text-white font-black">0</span>
+          </button>
+          <button type="button" id="subtab-btn-claims" onclick="switchOpsSubtab('claims')" class="ops-subtab-btn px-3.5 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5 text-white/70 hover:text-white">
+            <span>🎯</span> <span>Canjes Ruleta</span>
+            <span id="subtab-badge-claims" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-black">0</span>
+          </button>
+          <button type="button" id="subtab-btn-rewards" onclick="switchOpsSubtab('rewards')" class="ops-subtab-btn px-3.5 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5 text-white/70 hover:text-white">
+            <span>🏆</span> <span>Premios Compras</span>
+            <span id="subtab-badge-rewards" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-300 font-black">0</span>
+          </button>
+          <button type="button" id="subtab-btn-referrals" onclick="switchOpsSubtab('referrals')" class="ops-subtab-btn px-3.5 py-1.5 rounded-xl font-bold transition flex items-center gap-1.5 text-white/70 hover:text-white">
+            <span>🤝</span> <span>Referidos</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 1: CLIENTES & COMPRAS -->
+      <div id="ops-subpanel-compras" class="ops-subpanel space-y-6">
+        <!-- NOTIFICACIÓN EN TIEMPO REAL: SOLICITUDES PENDIENTES DE ALTA -->
+        <div id="admin-pending-box" class="dyn-pending-box neon-border rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xl sm:text-2xl shrink-0">🔔</span>
+              <h3 class="font-black text-base sm:text-lg text-white leading-tight">
+                Solicitudes de Registro Pendientes
+              </h3>
+            </div>
+            <span id="pending-badge-text" class="text-xs px-3 py-1 rounded-full font-bold shrink-0" style="background: color-mix(in srgb, var(--accent, #00D9FF) 18%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #00D9FF) 45%, transparent); color: var(--accent, #00D9FF);">
+              0 en espera
+            </span>
+          </div>
+          <p class="text-xs text-white/70">
+            Personas que acaban de solicitar registro. Hacé clic en <strong>"✔ Dar de alta"</strong> para activar su cuenta al instante y pasar a registrar su compra.
+          </p>
+          <div id="pending-requests-list" class="space-y-3">
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-white/10 text-center text-xs text-white/60">
+              ✓ No hay solicitudes pendientes en este momento.
+            </div>
+          </div>
+          <div id="pending-pagination" class="pt-1"></div>
+        </div>
+
+        <!-- BARRA DE ACCIÓN Y GESTIÓN DE CLIENTES -->
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div>
+            <h3 class="font-black text-xl text-glow">👥 Clientes & Compras Registradas</h3>
+            <p class="text-xs text-cyan-300">Consultá clientes, activá altas y registrá compras con código</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openNewPurchaseModal()" class="px-4 py-2.5 rounded-full btn-spin font-black text-sm text-white shadow-lg hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
+              <span class="text-white">+</span> <span>Registrar Compra</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buscador y Filtro -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 text-sm">🔍</span>
+            <input
+              id="accum-cust-q"
+              type="text"
+              placeholder="Buscar por nombre, WhatsApp o código de tarjeta..."
+              oninput="onCustSearch()"
+              class="segment-input w-full pl-10 pr-4 rounded-xl text-white text-sm font-bold"
+            />
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto text-xs shrink-0">
+            <button onclick="setCustFilter('all')" id="flt-all" class="px-3 py-1.5 rounded-lg font-bold bg-white/20 text-white transition">Todos</button>
+            <button onclick="setCustFilter('active')" id="flt-active" class="px-3 py-1.5 rounded-lg font-bold bg-white/5 text-white/70 hover:text-white transition">Activos</button>
+            <button onclick="setCustFilter('pending')" id="flt-pending" class="px-3 py-1.5 rounded-lg font-bold bg-white/5 text-white/70 hover:text-white transition">Pendientes</button>
+          </div>
+        </div>
+
+        <!-- Tabla desktop -->
+        <div class="hidden md:block neon-border rounded-2xl overflow-x-auto bg-[#1A0B2E]/40">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-cyan-300 border-b border-white/10 bg-white/[0.02]">
+              <tr>
+                <th class="p-3.5">Cliente & Tarjeta</th>
+                <th class="p-3.5">WhatsApp</th>
+                <th class="p-3.5">Estado</th>
+                <th class="p-3.5">Compras</th>
+                <th class="p-3.5">Total ($)</th>
+                <th class="p-3.5 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="accum-cust-body"></tbody>
+          </table>
+        </div>
+        <!-- Cards mobile -->
+        <div id="accum-cust-cards" class="md:hidden space-y-3"></div>
+        <div id="accum-cust-pagination" class="pt-1"></div>
+
+        <!-- ÚLTIMAS COMPRAS REGISTRADAS EN EL LOCAL -->
+        <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-3 bg-[#1A0B2E]/30">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="font-black text-base text-glow">🧾 Últimas Compras Registradas en Sistema</h4>
+              <p class="text-xs text-cyan-300">Cada compra genera un código único de respaldo</p>
+            </div>
+            <button onclick="loadAdminPurchases()" class="text-xs text-cyan-300 hover:text-white transition">Actualizar</button>
+          </div>
+          <div id="recent-purchases-list" class="space-y-2"></div>
+          <div id="recent-purchases-pagination" class="pt-1"></div>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 2: CANJES RULETA -->
+      <div id="ops-subpanel-claims" class="ops-subpanel hidden space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div class="min-w-0">
+            <h3 class="font-black text-xl text-glow">🎯 Canjes Ganados en Ruleta</h3>
+            <p id="claims-count" class="text-xs text-cyan-300"></p>
+          </div>
+          <div class="flex gap-2 w-full sm:w-auto">
+            <input id="claims-q" type="text" placeholder="Buscar código, nombre o WhatsApp" oninput="onClaimsSearch()" class="segment-input flex-1 sm:w-72 min-w-0 px-4 rounded-xl text-white text-sm"/>
+          </div>
+        </div>
+        <div class="hidden md:block neon-border rounded-2xl overflow-x-auto bg-[#1A0B2E]/40">
+          <table class="w-full text-sm">
+            <thead class="text-left text-xs text-cyan-300">
+              <tr><th class="p-3">Código</th><th class="p-3">Nombre</th><th class="p-3">WhatsApp</th><th class="p-3">Premio</th><th class="p-3">Ganó</th><th class="p-3">Vence</th><th class="p-3">Estado</th><th class="p-3"></th></tr>
+            </thead>
+            <tbody id="claims-body"></tbody>
+          </table>
+        </div>
+        <div id="claims-cards" class="md:hidden space-y-2.5"></div>
+        <div id="claims-pagination" class="pt-1"></div>
+      </div>
+
+      <!-- SUBPANEL 3: PREMIOS X COMPRAS ALCANZADOS -->
+      <div id="ops-subpanel-rewards" class="ops-subpanel hidden space-y-4">
+        <div class="neon-border rounded-2xl p-4 sm:p-6 bg-gradient-to-r from-emerald-500/15 via-cyan-500/10 to-[#0A0118] space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xl sm:text-2xl shrink-0">🏆</span>
+              <div>
+                <h3 class="font-black text-lg text-glow text-emerald-300 leading-tight">Premios por Compras Alcanzados</h3>
+                <p class="text-xs text-white/70">Avisos automáticos cuando los clientes alcanzan los umbrales de compras</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="reward-alert-count" class="text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">0 nuevos</span>
+              <button onclick="ackAllAdminRewards()" class="text-xs text-emerald-300 hover:text-white transition font-bold">Marcar todos vistos</button>
+            </div>
+          </div>
+          <div id="admin-reward-box" class="space-y-3">
+            <div id="reward-alerts-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 4: SISTEMA DE REFERIDOS -->
+      <div id="ops-subpanel-referrals" class="ops-subpanel hidden space-y-5">
+        <!-- Control Card del Programa de Referidos -->
+        <div class="neon-border rounded-2xl p-5 sm:p-6 space-y-4" style="background: color-mix(in srgb, var(--dark-alt, #1A0B2E) 85%, var(--dark, #0A0118)); border-color: color-mix(in srgb, var(--accent, #00D9FF) 25%, rgba(255,255,255,0.12));">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-lg shrink-0" style="background:var(--gradient-hero);">🤝</span>
+              <div>
+                <h3 class="font-black text-lg sm:text-xl text-glow text-white">Programa de Referidos del Club</h3>
+                <p class="text-xs" style="color: var(--accent, #00D9FF);">Premiá a tus clientes por traer amigos y hacé crecer la comunidad</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+              <span class="text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5" style="background: color-mix(in srgb, var(--accent, #00D9FF) 18%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #00D9FF) 45%, transparent); color: var(--accent, #00D9FF);">
+                <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent, #00D9FF);"></span> Sistema Activo
+              </span>
+            </div>
+          </div>
+
+          <!-- Métricas y Reglas Claras Adaptativas -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-4 rounded-xl" style="background: color-mix(in srgb, var(--dark, #0A0118) 55%, rgba(255,255,255,0.03)); border: 1px solid color-mix(in srgb, var(--primary, #FF006E) 35%, rgba(255,255,255,0.1));">
+              <p class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--primary, #FF006E);">Premio para el Referente</p>
+              <p class="text-sm font-black text-white mt-1">🎁 +1 Compra bonificada</p>
+              <p class="text-[11px] text-white/60 mt-0.5">Cuando su amigo se activa, suma 1 compra automáticamente a su tarjeta Gaby.</p>
+            </div>
+            <div class="p-4 rounded-xl" style="background: color-mix(in srgb, var(--dark, #0A0118) 55%, rgba(255,255,255,0.03)); border: 1px solid color-mix(in srgb, var(--secondary, #FF6B35) 35%, rgba(255,255,255,0.1));">
+              <p class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--secondary, #FF6B35);">Beneficio para el Amigo</p>
+              <p class="text-sm font-black mt-1" style="color: var(--secondary, #FF6B35);">🎯 Ruleta Bonificada</p>
+              <p class="text-[11px] text-white/60 mt-0.5">Tiro bonificado de bienvenida para probar la ruleta creativa.</p>
+            </div>
+            <div class="p-4 rounded-xl" style="background: color-mix(in srgb, var(--dark, #0A0118) 55%, rgba(255,255,255,0.03)); border: 1px solid color-mix(in srgb, var(--accent, #00D9FF) 35%, rgba(255,255,255,0.1));">
+              <p class="text-[11px] uppercase tracking-wider font-bold" style="color: var(--accent, #00D9FF);">Invitados & Activados</p>
+              <p id="ref-kpi-counts" class="text-xl font-black mt-1" style="color: var(--accent, #00D9FF);">0 activos / 0 total</p>
+              <p class="text-[11px] text-white/60 mt-0.5">Total de altas impulsadas por recomendaciones de clientes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de Auditoría de Referidos -->
+        <div class="neon-border rounded-2xl p-4 sm:p-6 space-y-3" style="background: color-mix(in srgb, var(--dark-alt, #1A0B2E) 60%, var(--dark, #0A0118)); border-color: color-mix(in srgb, var(--accent, #00D9FF) 20%, rgba(255,255,255,0.1));">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h4 class="font-black text-base text-glow text-white">👥 Historial de Referidos & Bonificaciones</h4>
+              <p class="text-xs" style="color: var(--accent, #00D9FF);">Controlá quién invitó a cada nuevo cliente y el estado del beneficio</p>
+            </div>
+            <button onclick="loadAdminReferrals()" class="text-xs hover:text-white transition font-bold" style="color: var(--accent, #00D9FF);">↻ Actualizar</button>
+          </div>
+          <div class="hidden md:block rounded-xl overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs border-b border-white/10 bg-white/[0.02]" style="color: var(--accent, #00D9FF);">
+                <tr>
+                  <th class="p-3">Cliente Referente (Quien invitó)</th>
+                  <th class="p-3">Amigo Invitado</th>
+                  <th class="p-3">Estado de Alta</th>
+                  <th class="p-3">Premio Otorgado</th>
+                  <th class="p-3">Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="referrals-body"></tbody>
+            </table>
+          </div>
+          <div id="referrals-cards" class="md:hidden space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEGOCIO (legacy, redirigido a Web & Negocio) -->
+    <div id="tab-tenant" class="tab-content hidden"></div>
+  </main>
+
+  <div id="edit-bar" class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+      <button id="btn-reset" onclick="resetConfig()" class="edit-bar-reset text-xs sm:text-sm transition whitespace-nowrap">↺ Resetear todo</button>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btn-cancel" onclick="cancelEdit()" class="edit-bar-cancel hidden px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm md:text-base transition">Cancelar</button>
+        <button id="btn-edit-save" onclick="editing ? save() : enterEdit()" class="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full btn-spin font-black text-white text-xs sm:text-sm md:text-base flex items-center gap-1.5 shadow-lg">✏️ Editar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast warning"></div>
+<div id="field-info-modal" class="fixed inset-0 z-[999] hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/70" onclick="closeFieldInfo()"></div>
+  <div class="relative w-full max-w-sm portal-card rounded-3xl p-6">
+    <button onclick="closeFieldInfo()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background: color-mix(in srgb, var(--accent, #00D9FF) 20%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #00D9FF) 50%, transparent); color: var(--accent, #00D9FF);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </div>
+      <h4 id="field-info-title" class="font-black text-lg"></h4>
+    </div>
+    <p id="field-info-text" class="text-sm text-white/80 leading-relaxed"></p>
+  </div>
+</div>
+
+<!-- MODAL: EXPLICACIÓN DE PREMIO / BENEFICIO -->
+<div id="modal-benefit-desc" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeBenefitDescModal()"></div>
+  <div class="relative w-full max-w-lg portal-card rounded-3xl p-6 sm:p-7 space-y-4 border border-white/15 shadow-2xl">
+    <button type="button" onclick="closeBenefitDescModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-sm" aria-label="Cerrar">✕</button>
+    
+    <!-- Encabezado con icono dinámico y badges -->
+    <div class="flex items-start gap-3 pr-8">
+      <div id="modal-benefit-icon-badge" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background: color-mix(in srgb, var(--accent, #00D9FF) 18%, transparent); border: 1.5px solid color-mix(in srgb, var(--accent, #00D9FF) 45%, transparent); color: var(--accent, #00D9FF);">
+        📝
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modal-benefit-scope-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-cyan-300">Premio</span>
+          <span id="modal-benefit-status-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+        </div>
+        <h3 id="modal-benefit-title" class="font-black text-xl text-white mt-1 truncate">Detalle del Premio</h3>
+      </div>
+    </div>
+
+    <!-- Mensaje explicativo y de valor -->
+    <p class="text-xs text-white/70 leading-relaxed bg-white/[0.03] p-3 rounded-xl border border-white/10">
+      💡 <strong>¿Para qué sirve?</strong> Escribí una explicación clara de este beneficio (condiciones, qué incluye o cómo se entrega). Tus clientes podrán leerlo al ver sus premios o en la ruleta.
+    </p>
+
+    <!-- Editor de texto / Textarea -->
+    <div class="space-y-1.5">
+      <div class="flex items-center justify-between text-xs">
+        <label for="modal-benefit-textarea" class="font-bold text-white/90">Explicación o Condiciones del Beneficio:</label>
+        <span id="modal-benefit-char-count" class="text-white/50 font-mono text-[11px]">0 / 500</span>
+      </div>
+      <textarea id="modal-benefit-textarea" rows="4" maxlength="500" placeholder="Ej: Válido de lunes a viernes. Mostrá tu código o WhatsApp para coordinar la entrega de tu premio..." class="segment-input w-full p-3.5 rounded-xl text-white text-sm leading-relaxed resize-none font-medium focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400" oninput="onBenefitDescInput(this.value)"></textarea>
+    </div>
+
+    <!-- Chips de sugerencias rápidas -->
+    <div id="modal-benefit-chips-wrap" class="space-y-1.5">
+      <p class="text-[11px] font-bold text-white/50 uppercase tracking-wider">Ideas rápidas para insertar con 1 clic:</p>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button type="button" onclick="insertBenefitChip('Válido para consumo en el local o para llevar.')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 transition text-xs">☕ En local o para llevar</button>
+        <button type="button" onclick="insertBenefitChip('Presentá tu código o WhatsApp para validar el canje.')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 transition text-xs">📱 Presentá tu código</button>
+        <button type="button" onclick="insertBenefitChip('Válido en tu próxima compra sobre productos seleccionados.')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 transition text-xs">🛒 Próxima compra</button>
+        <button type="button" onclick="insertBenefitChip('No acumulable con otros descuentos o promociones vigentes.')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 transition text-xs">🏷️ No acumulable</button>
+      </div>
+    </div>
+
+    <!-- Banner aviso en modo lectura -->
+    <div id="modal-benefit-readonly-banner" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-center justify-between gap-3">
+      <span>🔒 Estás en modo lectura. Habilitá la edición para modificar esta explicación.</span>
+      <button type="button" onclick="enableEditFromBenefitModal()" class="px-3 py-1.5 rounded-lg bg-amber-500/30 hover:bg-amber-500/40 text-amber-100 font-bold text-xs shrink-0 transition">✏️ Editar ahora</button>
+    </div>
+
+    <!-- Botones de acción inferiores -->
+    <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+      <button type="button" id="modal-benefit-clear-btn" onclick="clearBenefitDesc()" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-bold transition flex items-center gap-1.5">
+        🗑 Quitar explicación
+      </button>
+      <div class="flex items-center gap-2 ml-auto">
+        <button type="button" onclick="closeBenefitDescModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
+          Cerrar
+        </button>
+        <button type="button" id="modal-benefit-save-btn" onclick="saveBenefitDescFromModal()" class="px-5 py-2.5 rounded-xl btn-spin font-black text-white text-xs shadow-lg flex items-center gap-1.5">
+          💾 Guardar explicación
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: REGISTRAR COMPRA -->
+<div id="modal-register-purchase" class="fixed inset-0 z-[999] hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeRegisterPurchaseModal()"></div>
+  <div class="relative w-full max-w-md portal-card rounded-3xl p-6 sm:p-7 space-y-4">
+    <button onclick="closeRegisterPurchaseModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
+    
+    <div>
+      <h3 class="font-black text-xl text-glow flex items-center gap-2">
+        <span>🛒</span> Registrar Compra
+      </h3>
+      <p class="text-xs dyn-text-accent">Genera un código único de compra para el cliente</p>
+    </div>
+
+    <!-- Info del cliente seleccionado -->
+    <div id="modal-pur-client-info" class="dyn-surface p-3.5 rounded-xl text-xs">
+      <div class="flex items-center justify-between">
+        <span id="modal-pur-name" class="font-bold text-white text-sm">Cliente</span>
+        <span id="modal-pur-status" class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-300 font-bold">Activo</span>
+      </div>
+      <p id="modal-pur-wp" class="dyn-text-accent font-mono mt-0.5">WhatsApp: </p>
+    </div>
+
+    <!-- Si no hay cliente seleccionado, selector o entrada manual -->
+    <div id="modal-pur-client-select-wrap" class="hidden space-y-1.5">
+      <label class="block text-xs font-bold dyn-text-accent uppercase">Seleccionar o ingresar cliente</label>
+      <input id="modal-pur-wp-input" type="tel" placeholder="WhatsApp del cliente (ej: 3856892331)" class="segment-input w-full px-4 rounded-xl text-white font-bold"/>
+      <input id="modal-pur-name-input" type="text" placeholder="Nombre (opcional si es nuevo)" class="segment-input w-full px-4 rounded-xl text-white font-bold mt-1.5"/>
+    </div>
+
+    <form onsubmit="submitAdminPurchase(event)" class="space-y-3.5">
+      <!-- Fecha (Obligatoria) -->
+      <div>
+        <label class="block text-xs font-bold dyn-text-accent uppercase mb-1">
+          Fecha de la compra <span class="dyn-text-primary">*</span>
+        </label>
+        <input
+          id="modal-pur-date"
+          type="text"
+          required
+          placeholder="YYYY-MM-DD HH:mm"
+          class="segment-input w-full px-4 rounded-xl text-white font-bold"
+        />
+        <p class="text-[10px] text-white/50 mt-1">Obligatoria. Por defecto se asigna la fecha y hora actual.</p>
+      </div>
+
+      <!-- Detalle (Opcional) -->
+      <div>
+        <label class="block text-xs font-bold dyn-text-accent uppercase mb-1">
+          Detalle de la compra <span class="text-white/40 lowercase">(opcional)</span>
+        </label>
+        <input
+          id="modal-pur-detail"
+          type="text"
+          maxlength="100"
+          placeholder="Ej: Gaseosa + fiambre + pan"
+          class="segment-input w-full px-4 rounded-xl text-white"
+        />
+      </div>
+
+      <!-- Monto (Opcional) -->
+      <div>
+        <label class="block text-xs font-bold dyn-text-accent uppercase mb-1">
+          Monto abonado ($) <span class="text-white/40 lowercase">(opcional)</span>
+        </label>
+        <input
+          id="modal-pur-amount"
+          type="number"
+          step="any"
+          min="0"
+          placeholder="Ej: 4500"
+          class="segment-input w-full px-4 rounded-xl text-white font-bold text-base"
+        />
+      </div>
+
+      <div class="pt-2 flex gap-2">
+        <button
+          type="button"
+          onclick="closeRegisterPurchaseModal()"
+          class="dyn-btn-neutral flex-1 h-11 rounded-full text-xs font-bold transition"
+        >
+          Cancelar
+        </button>
+        <button
+          id="modal-pur-submit-btn"
+          type="submit"
+          class="flex-1 h-11 rounded-full btn-spin font-black text-white text-xs sm:text-sm shadow-lg hover:scale-105 transition"
+        >
+          💾 Guardar Compra
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: VER COMPRAS DE UN CLIENTE -->
+<div id="modal-customer-purchases" class="fixed inset-0 z-[999] hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCustomerPurchasesModal()"></div>
+  <div class="relative w-full max-w-xl portal-card rounded-3xl p-6 sm:p-7 space-y-4 max-h-[90vh] flex flex-col">
+    <button onclick="closeCustomerPurchasesModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">✕</button>
+
+    <div>
+      <h3 id="cust-pur-modal-title" class="font-black text-xl text-glow">Compras del Cliente</h3>
+      <p id="cust-pur-modal-sub" class="text-xs dyn-text-accent"></p>
+    </div>
+
+    <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="cust-pur-modal-list">
+      <!-- List -->
+    </div>
+
+    <div class="pt-2 border-t border-white/10 flex justify-between items-center">
+      <span id="cust-pur-modal-total" class="text-xs font-bold text-white/80"></span>
+      <button onclick="closeCustomerPurchasesModal()" class="dyn-btn-neutral px-5 py-2 rounded-full text-xs font-bold transition">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONFIRMACIÓN DE CIERRE DE SESIÓN (ADMIN) -->
+<div id="modal-logout-confirm" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeLogoutModal()"></div>
+  <div class="relative w-full max-w-sm sm:max-w-md portal-card rounded-3xl p-6 sm:p-8 space-y-5 text-center shadow-2xl">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto" style="background: color-mix(in srgb, var(--primary, #FF006E) 20%, transparent); border: 2px solid color-mix(in srgb, var(--primary, #FF006E) 50%, transparent); color: var(--primary, #FF006E); box-shadow: 0 0 25px color-mix(in srgb, var(--primary, #FF006E) 35%, transparent);">
+      <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+    </div>
+
+    <div>
+      <h3 class="font-black text-xl sm:text-2xl text-white text-glow">¿Cerrar sesión de administrador?</h3>
+      <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: color-mix(in srgb, var(--accent, #00D9FF) 80%, transparent);">
+        <span data-brand-template="Estás a punto de salir del Panel de Control de {brand}. Para volver a ingresar deberás escribir nuevamente tu contraseña.">Estás a punto de salir del Panel de Control de Gaby Club. Para volver a ingresar deberás escribir nuevamente tu contraseña.</span>
+      </p>
+    </div>
+
+    <!-- DOS ACCIONES DISTINTAS Y ELOCUENTES -->
+    <div class="space-y-3 pt-2">
+      <button type="button" onclick="confirmLogoutAdmin()" class="dyn-btn-danger w-full h-12 rounded-full text-white font-black text-sm sm:text-base flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>🚪 Sí, cerrar sesión y salir</span>
+      </button>
+
+      <button type="button" onclick="closeLogoutModal()" class="dyn-btn-neutral w-full h-11 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition hover:scale-[1.01]">
+        <span>🛡️ Cancelar y permanecer en el panel</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="/common.js"></script>
+<script>
+const SEGMENT_PALETTE = ['#FF006E','#FF6B35','#00D9FF','#9D4EDD','#06D6A0','#FFD166','#EF476F','#118AB2','#F72585'];
+const MAX_SEGMENTS = 9;
+const EMOJI_CATEGORIES = [
+  {
+    name: '💰 Descuentos, Dinero & Compras',
+    items: [
+      { char: '💰', label: 'Bolsa de dinero' },
+      { char: '🏷️', label: 'Etiqueta descuento' },
+      { char: '🛒', label: 'Carrito de compras' },
+      { char: '🛍️', label: 'Bolsas de compras' },
+      { char: '💳', label: 'Tarjeta de crédito / VIP' },
+      { char: '💵', label: 'Billetes / Efectivo' },
+      { char: '🪙', label: 'Moneda / Ahorro' },
+      { char: '🧾', label: 'Ticket / Comprobante' },
+      { char: '💎', label: 'Diamante / Premio mayor' },
+      { char: '🔥', label: 'Súper oferta / Fuego' },
+      { char: '⚡', label: 'Promo relámpago' }
+    ]
+  },
+  {
+    name: '🎁 Premios, Regalos & Sorteos',
+    items: [
+      { char: '🎁', label: 'Regalo sorpresa' },
+      { char: '🎯', label: 'Tiro al blanco / Ruleta' },
+      { char: '🏆', label: 'Trofeo ganador' },
+      { char: '🥇', label: 'Medalla de oro' },
+      { char: '🎖️', label: 'Distinción de honor' },
+      { char: '👑', label: 'Corona VIP' },
+      { char: '⭐', label: 'Estrella dorada' },
+      { char: '🌟', label: 'Estrella brillante' },
+      { char: '✨', label: 'Chispas de suerte' },
+      { char: '🎉', label: 'Fiesta / Confeti' },
+      { char: '🎈', label: 'Globo festivo' },
+      { char: '🎊', label: 'Cotillón' },
+      { char: '🎫', label: 'Pase / Ticket gratis' },
+      { char: '🎀', label: 'Moño de regalo' },
+      { char: '🎪', label: 'Diversión / Circo' }
+    ]
+  },
+  {
+    name: '🥤 Bebidas, Cafetería & Bar',
+    items: [
+      { char: '🥤', label: 'Vaso con sorbete / Gaseosa' },
+      { char: '☕', label: 'Café caliente' },
+      { char: '🧃', label: 'Jugo / Brik' },
+      { char: '💧', label: 'Agua mineral' },
+      { char: '🧊', label: 'Hielo / Bebida fría' },
+      { char: '🥛', label: 'Vaso de leche' },
+      { char: '🧉', label: 'Mate tradicional' },
+      { char: '🍵', label: 'Té caliente' },
+      { char: '🍾', label: 'Champaña / Brindis' },
+      { char: '🍺', label: 'Cerveza' },
+      { char: '🍻', label: 'Chopp cervecero' },
+      { char: '🍷', label: 'Copa de vino' },
+      { char: '🍸', label: 'Trago / Coctel' },
+      { char: '🍹', label: 'Trago frutal' },
+      { char: '🥃', label: 'Vaso de whisky' },
+      { char: '🫗', label: 'Bebida servida' }
+    ]
+  },
+  {
+    name: '🍫 Chocolates, Golosinas & Helados',
+    items: [
+      { char: '🍫', label: 'Barra de chocolate' },
+      { char: '🍬', label: 'Caramelo' },
+      { char: '🍭', label: 'Chupetín' },
+      { char: '🍩', label: 'Dona glaseada' },
+      { char: '🍪', label: 'Galletita dulce' },
+      { char: '🧁', label: 'Cupcake' },
+      { char: '🍰', label: 'Porción de torta' },
+      { char: '🎂', label: 'Torta de cumpleaños' },
+      { char: '🍦', label: 'Helado cucurucho' },
+      { char: '🍧', label: 'Copa de helado' },
+      { char: '🍿', label: 'Pochoclos / Popcorn' },
+      { char: '🍯', label: 'Frasco de miel' }
+    ]
+  },
+  {
+    name: '🥐 Panadería, Fiambres & Comidas',
+    items: [
+      { char: '🍞', label: 'Pan de molde' },
+      { char: '🥖', label: 'Baguette / Pan francés' },
+      { char: '🥐', label: 'Medialuna / Croissant' },
+      { char: '🧀', label: 'Queso / Fiambrería' },
+      { char: '🥪', label: 'Sándwich' },
+      { char: '🍕', label: 'Porción de pizza' },
+      { char: '🍔', label: 'Hamburguesa' },
+      { char: '🌭', label: 'Pancho / Hot dog' },
+      { char: '🌮', label: 'Taco' },
+      { char: '🌯', label: 'Burrito / Wrap' },
+      { char: '🥓', label: 'Panceta / Fiambre' },
+      { char: '🥚', label: 'Huevos' },
+      { char: '🍝', label: 'Pastas / Fideos' },
+      { char: '🥫', label: 'Lata / Conserva' },
+      { char: '🍚', label: 'Arroz / Almacén' },
+      { char: '🍎', label: 'Manzana' },
+      { char: '🍌', label: 'Banana' },
+      { char: '🍓', label: 'Frutilla' },
+      { char: '🍊', label: 'Naranja / Cítricos' },
+      { char: '🥑', label: 'Palta / Verdulería' }
+    ]
+  },
+  {
+    name: '💊 Farmacia, Salud & Cuidado Personal',
+    items: [
+      { char: '💊', label: 'Cápsula / Medicamento' },
+      { char: '🩹', label: 'Curitas / Primeros auxilios' },
+      { char: '🩺', label: 'Salud / Estetoscopio' },
+      { char: '🧴', label: 'Loción / Crema / Shampoo' },
+      { char: '🪥', label: 'Cepillo de dientes' },
+      { char: '🧻', label: 'Papel higiénico' },
+      { char: '🧼', label: 'Jabón / Higiene' },
+      { char: '💄', label: 'Labial / Cosmética' },
+      { char: '💅', label: 'Esmalte / Belleza' },
+      { char: '🌸', label: 'Perfume / Esencia' },
+      { char: '🫧', label: 'Burbujas / Limpieza' },
+      { char: '☀️', label: 'Protector solar' }
+    ]
+  },
+  {
+    name: '🎧 Kiosco, Electrónica & Librería',
+    items: [
+      { char: '🎧', label: 'Auriculares' },
+      { char: '📱', label: 'Celular / Accesorios' },
+      { char: '🔋', label: 'Pilas / Batería' },
+      { char: '🔌', label: 'Cargador / Cable' },
+      { char: '⌚', label: 'Reloj de pulsera' },
+      { char: '🕶️', label: 'Lentes de sol' },
+      { char: '🔑', label: 'Llavero' },
+      { char: '🖊️', label: 'Lapicera / Bolígrafo' },
+      { char: '📒', label: 'Cuaderno / Anotador' },
+      { char: '🎮', label: 'Joystick / Gaming' },
+      { char: '🧸', label: 'Peluche / Regalería' }
+    ]
+  },
+  {
+    name: '👕 Moda, Ropa & Accesorios',
+    items: [
+      { char: '👕', label: 'Remera / Ropa' },
+      { char: '🧢', label: 'Gorra' },
+      { char: '🧦', label: 'Medias' },
+      { char: '🎒', label: 'Mochila' },
+      { char: '👜', label: 'Bolso / Cartera' },
+      { char: '☕', label: 'Taza / Vaso térmico' }
+    ]
+  },
+  {
+    name: '🐾 Mascotas',
+    items: [
+      { char: '🐾', label: 'Huellas de mascota' },
+      { char: '🐶', label: 'Perro / Alimento canino' },
+      { char: '🐱', label: 'Gato / Alimento felino' },
+      { char: '🦴', label: 'Huesito / Snack mascota' }
+    ]
+  }
+];
+const AVAILABLE_EMOJIS = EMOJI_CATEGORIES.flatMap(cat => cat.items.map(it => it.char));
+const $ = id => document.getElementById(id);
+const LIST_PAGE_SIZE = 30;
+let config = null, claims = [], toastTimer = null;
+let editing = false, editSnapshot = null;
+
+function paginationHTML(page, total, fnName){
+  if(!total) return '';
+  const totalPages = Math.max(1, Math.ceil(total / LIST_PAGE_SIZE));
+  const from = (page - 1) * LIST_PAGE_SIZE + 1;
+  const to = Math.min(total, page * LIST_PAGE_SIZE);
+  return `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2">
+    <p class="text-[11px] text-white/50">Mostrando ${from}–${to} de ${total}</p>
+    <div class="flex items-center gap-1.5">
+      <button onclick="${fnName}(${page - 1})" ${page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none text-xs font-bold text-white/80 transition">‹ Anterior</button>
+      <span class="text-xs font-bold text-white/70 px-2">${page} / ${totalPages}</span>
+      <button onclick="${fnName}(${page + 1})" ${page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none text-xs font-bold text-white/80 transition">Siguiente ›</button>
+    </div>
+  </div>`;
+}
+
+function showToast(m, type='warning', ms=2800){
+  const t = $('toast');
+  t.textContent = m; t.className = 'toast ' + type;
+  void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), ms);
+}
+function showFieldInfo(title, text){
+  $('field-info-title').textContent = title;
+  $('field-info-text').textContent = text;
+  const m = $('field-info-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeFieldInfo(){
+  const m = $('field-info-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+/* ---------- Sesión ---------- */
+async function init(){
+  let admin = false;
+  let storage = 'mongo';
+  try{ const ss = await getJSON('/api/session'); admin = ss.admin; storage = ss.storage || 'mongo'; }catch(e){}
+  try{ config = await loadConfig(); applyTheme(config); applyBranding(config); document.title = 'Administración | ' + brandName(config); }catch(e){}
+  try{ if(admin){ await enter(); showStorageWarning(storage); } else $('login-pass').focus(); } finally { hideLoader(); }
+  setInterval(renderPromoState, 1000);
+}
+function showStorageWarning(storage){
+  if(storage === 'mongo') return;
+  const el = $('storage-warning');
+  if(!el) return;
+  el.textContent = storage === 'memory'
+    ? '⚠️ Base de datos no conectada: lo que guardes se pierde al reiniciar. Configurá MONGODB_URI.'
+    : '⚠️ No se pudo conectar a la base de datos. Revisá MONGODB_URI y MONGODB_DB.';
+  el.classList.remove('hidden');
+}
+async function enter(){
+  config = await loadConfig();
+  $('login-view').classList.add('hidden');
+  $('admin-view').classList.remove('hidden');
+  renderAll();
+  initTabs();
+  loadClaims();
+  loadPendingRegistrations();
+  clearInterval(pendingPollTimer);
+  pendingPollTimer = setInterval(loadPendingRegistrations, 3500);
+  // Always open on Página (then Negocio); a #hash can pick another tab
+  let first = 'roulette';
+  try {
+    const h = location.hash.replace('#','');
+    if(h && $('tab-' + h)) first = h;
+    else if(h === 'page' || h === 'tenant') first = 'site';
+  } catch(e){}
+  switchTab(first);
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+async function doLogin(){
+  const btn = $('login-btn'), err = $('login-error');
+  btn.disabled = true;
+  try{
+    const res = await getJSON('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password: $('login-pass').value})});
+    if(res.token){
+      try { localStorage.setItem('club10_admin_token', res.token); } catch(e){}
+    }
+    $('login-pass').value = '';
+    err.classList.add('hidden');
+    await enter();
+  }catch(e){ err.textContent = e.message; err.classList.remove('hidden'); }
+  btn.disabled = false;
+}
+function togglePass(){
+  const i = $('login-pass'), b = $('toggle-pass');
+  if(i.type === 'password'){ i.type = 'text'; b.textContent = '🙈'; b.setAttribute('aria-label','Ocultar contraseña'); }
+  else { i.type = 'password'; b.textContent = '👁'; b.setAttribute('aria-label','Mostrar contraseña'); }
+}
+function openLogoutModal(){
+  const m = $('modal-logout-confirm');
+  if(m){
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+}
+
+function closeLogoutModal(){
+  const m = $('modal-logout-confirm');
+  if(m){
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+}
+
+async function confirmLogoutAdmin(){
+  closeLogoutModal();
+  await logoutNow();
+}
+
+async function doLogout(){
+  openLogoutModal();
+}
+
+async function logoutNow(){
+  const token = localStorage.getItem('club10_admin_token') || '';
+  try { localStorage.removeItem('club10_admin_token'); } catch(e){}
+  try { sessionStorage.clear(); } catch(e){}
+  try {
+    document.cookie = 'club10_session=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie = 'admin=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie = 'session=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie = 'token=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  } catch(e){}
+
+  try {
+    await fetch('/api/logout', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+  } catch(e){}
+
+  try { localStorage.removeItem('club10_admin_token'); } catch(e){}
+
+  try {
+    const admin = $('admin-view');
+    const login = $('login-view');
+    if (admin) admin.classList.add('hidden');
+    if (login) login.classList.remove('hidden');
+    const pass = $('login-pass');
+    if (pass) {
+      pass.value = '';
+      pass.focus();
+    }
+    showToast('👋 Sesión cerrada correctamente', 'success');
+  } catch(e){}
+}
+
+function sessionExpired(){
+  try { localStorage.removeItem('club10_admin_token'); } catch(e){}
+  if($('admin-view').classList.contains('hidden')) return;
+  $('admin-view').classList.add('hidden');
+  $('login-view').classList.remove('hidden');
+  showToast('⚠️ Sesión vencida. Ingresá de nuevo.');
+}
+
+/* ---------- Guardado / edición ---------- */
+function enterEdit(){
+  editing = true;
+  if(window.openAdminFaqs) openAdminFaqs.clear();
+  editSnapshot = JSON.parse(JSON.stringify(config));
+  renderAll();
+}
+function cancelEdit(){
+  if(!editing) return;
+  if(JSON.stringify(config) !== JSON.stringify(editSnapshot) && !confirm('Hay cambios sin guardar. Si cancelás, no se guardarán. ¿Continuar?')) return;
+  config = editSnapshot;
+  editSnapshot = null;
+  editing = false;
+  if(window.openAdminFaqs) openAdminFaqs.clear();
+  renderAll();
+}
+function renderActionBar(){
+  $('btn-edit-save').innerHTML = editing
+    ? '💾 <span class="sm:hidden">Guardar</span><span class="hidden sm:inline">Guardar cambios</span>'
+    : '✏️ Editar';
+  $('btn-cancel').classList.toggle('hidden', !editing);
+  const reset = $('btn-reset');
+  if(reset){
+    reset.disabled = !editing;
+    reset.classList.toggle('opacity-40', !editing);
+    reset.classList.toggle('pointer-events-none', !editing);
+  }
+}
+async function save(){
+  try{
+    updateConfig();
+    const d = await getJSON('/api/config', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(config)});
+    delete d._now; config = d;
+    editing = false; editSnapshot = null;
+    if(window.openAdminFaqs) openAdminFaqs.clear();
+    renderAll();
+    showToast('✅ Cambios guardados', 'success');
+    return true;
+  }catch(e){
+    if(e.status === 401) sessionExpired(); else showToast('⚠️ ' + e.message);
+    return false;
+  }
+}
+async function resetConfig(){
+  if(!confirm('¿Resetear toda la configuración a los valores iniciales?')) return;
+  try{
+    const d = await getJSON('/api/config', {method:'DELETE'});
+    delete d._now; config = d; renderAll();
+    showToast('✅ Configuración reseteada', 'success');
+  }catch(e){ if(e.status === 401) sessionExpired(); else showToast('⚠️ ' + e.message); }
+}
+
+/* ---------- Tabs ---------- */
+function switchTab(tab){
+  if(tab === 'page') tab = 'site';
+  if(tab === 'tenant') tab = 'site';
+  if(tab === 'claims'){
+    switchTab('accum-customers');
+    switchOpsSubtab('claims');
+    return;
+  }
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
+  const target = $('tab-' + tab);
+  if(target) target.classList.remove('hidden');
+  scrollTabIntoView(document.querySelector(`.tab-btn[data-tab="${tab}"]`));
+  closeSidebar();
+  const eb = $('edit-bar');
+  if(eb) {
+    const hide = (tab === 'claims' || tab === 'accum-customers');
+    eb.classList.toggle('hidden', hide);
+  }
+  if(tab === 'accum-customers') {
+    refreshClubData();
+    loadClaims();
+  }
+  if(tab === 'accumulation' && typeof renderAccumAdmin === 'function') renderAccumAdmin();
+  try { history.replaceState(null, '', '#'+tab); } catch(e){}
+  // Scroll to top smoothly on mobile when switching tabs
+  const main = document.querySelector('main');
+  if(main){
+    const y = main.getBoundingClientRect().top + window.scrollY - 60;
+    window.scrollTo({ top: y > 0 ? y : 0, behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+let currentOpsSubtab = 'compras';
+function switchOpsSubtab(sub){
+  currentOpsSubtab = sub;
+  document.querySelectorAll('.ops-subpanel').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.ops-subtab-btn').forEach(btn => {
+    btn.classList.remove('bg-white/20', 'text-white');
+    btn.classList.add('text-white/70');
+  });
+  const panel = $('ops-subpanel-' + sub);
+  if(panel) panel.classList.remove('hidden');
+  const btn = $('subtab-btn-' + sub);
+  if(btn){
+    btn.classList.add('bg-white/20', 'text-white');
+    btn.classList.remove('text-white/70');
+  }
+  if(sub === 'claims') loadClaims();
+  if(sub === 'rewards') loadPendingRegistrations();
+  if(sub === 'referrals') loadAdminReferrals();
+  if(sub === 'compras') refreshClubData();
+}
+
+function scrollTabIntoView(btn){
+  const t = $('tabs-track');
+  if(!t || !btn || !t.clientWidth) return;
+  const bl = btn.offsetLeft - t.offsetLeft, br = bl + btn.offsetWidth;
+  const vl = t.scrollLeft, vr = vl + t.clientWidth;
+  if(bl < vl + 8) t.scrollTo({left: Math.max(0, bl - 52), behavior:'smooth'});
+  else if(br > vr - 8) t.scrollTo({left: br - t.clientWidth + 52, behavior:'smooth'});
+}
+
+function initTabs(){
+  const t = $('tabs-track'), l = $('tab-arr-l'), r = $('tab-arr-r');
+  if(!t || t._inited) return;
+  t._inited = true;
+  const step = () => Math.max(160, t.clientWidth * 0.6);
+  const upd = () => {
+    if(!t.clientWidth) return;
+    const atStart = t.scrollLeft <= 4, atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+    l.disabled = atStart; r.disabled = atEnd;
+    t.style.setProperty('--ml', atStart ? '0px' : '48px');
+    t.style.setProperty('--mr', atEnd ? '0px' : '48px');
+  };
+  l.onclick = () => t.scrollBy({left: -step(), behavior:'smooth'});
+  r.onclick = () => t.scrollBy({left: step(), behavior:'smooth'});
+  t.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  new ResizeObserver(upd).observe(t);
+  upd();
+}
+
+/* ---------- Sidebar (mobile) ---------- */
+function openSidebar(){
+  $('sidebar').classList.add('open');
+  $('sb-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar(){
+  $('sidebar').classList.remove('open');
+  $('sb-backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  closeSidebar();
+  const benefitModal = $('modal-benefit-desc');
+  if(benefitModal && !benefitModal.classList.contains('hidden')){ closeBenefitDescModal(); return; }
+  const fieldInfo = $('field-info-modal');
+  if(fieldInfo && !fieldInfo.classList.contains('hidden')){ closeFieldInfo(); return; }
+  const custPurchases = $('modal-customer-purchases');
+  if(custPurchases && !custPurchases.classList.contains('hidden')){ closeCustomerPurchasesModal(); return; }
+});
+
+/* ---------- Ruleta ---------- */
+const isPromoActive = () => {
+  if(!config || !config.promo) return false;
+  const p = config.promo;
+  if(p.mode === 'always') return true;
+  if(p.mode === 'single') return !!p.active;
+  return !!(p.active && p.activeUntil > now());
+};
+
+// Rule for the whole panel: settings change in edit mode and are stored with "Guardar".
+function setMode(m){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para cambiar el modo');
+    return;
+  }
+  config.promo.mode = m;
+  renderRoulette();
+}
+
+function togglePromo(){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para cambiar el estado');
+    return;
+  }
+  const on = !isPromoActive();
+  config.promo.active = on;
+  if(config.promo.mode === 'single'){
+    config.promo.activeUntil = on ? now() + 24 * 3600000 : null;
+  } else {
+    const mins = parseInt($('promo-duration')?.value) || config.promo.durationMinutes || 5;
+    config.promo.durationMinutes = mins;
+    config.promo.activeUntil = on ? now() + mins * 60000 : null;
+  }
+  renderRoulette();
+}
+
+function toggleSound(){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para cambiar los sonidos');
+    return;
+  }
+  config.soundEnabled = !config.soundEnabled;
+  renderRoulette();
+}
+
+function renderPromoState(){
+  if(!config) return;
+  const p = config.promo;
+  const active = isPromoActive();
+
+  const el = $('promo-state');
+  if(el){
+    if(!active){
+      el.textContent = 'INACTIVA';
+      el.className = 'text-sm font-bold text-pink-400';
+    } else {
+      const rem = Math.max(0, (p.activeUntil || 0) - now());
+      el.textContent = `ACTIVA · ${String(Math.floor(rem/60000)).padStart(2,'0')}:${String(Math.floor((rem%60000)/1000)).padStart(2,'0')}`;
+      el.className = 'text-sm font-bold text-green-400';
+    }
+  }
+
+  const elSingle = $('single-promo-state');
+  if(elSingle){
+    if(!active){
+      elSingle.textContent = 'INACTIVA';
+      elSingle.className = 'text-sm font-bold text-pink-400';
+    } else {
+      elSingle.innerHTML = '<span class="flex items-center gap-1.5 text-green-400"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> ACTIVA · 1 GIRO LISTO</span>';
+      elSingle.className = 'text-xs sm:text-sm font-bold text-green-400';
+    }
+  }
+}
+
+function renderRoulette(){
+  const p = config.promo;
+  $('mode-manual').classList.toggle('active', p.mode === 'manual');
+  $('mode-single').classList.toggle('active', p.mode === 'single');
+  $('mode-always').classList.toggle('active', p.mode === 'always');
+  $('manual-box').classList.toggle('hidden', p.mode !== 'manual');
+  $('single-box').classList.toggle('hidden', p.mode !== 'single');
+
+  $('toggle-promo').classList.toggle('active', isPromoActive());
+  const tSingle = $('toggle-single-promo');
+  if(tSingle) tSingle.classList.toggle('active', isPromoActive());
+
+  $('promo-duration').value = p.durationMinutes;
+  $('promo-spins').value = p.spins;
+  $('promo-period').value = p.periodHours;
+  $('promo-redeem').value = p.redeemDays;
+  $('toggle-sound').classList.toggle('active', config.soundEnabled);
+
+  const lock = !editing;
+  ['mode-manual','mode-single','mode-always','promo-duration','promo-spins','promo-period','promo-redeem'].forEach(id => {
+    const el = $(id);
+    if(el){
+      el.disabled = lock;
+      el.classList.toggle('opacity-50', lock);
+    }
+  });
+  ['toggle-promo', 'toggle-single-promo', 'toggle-sound'].forEach(id => {
+    const el = $(id);
+    if(el){
+      el.classList.toggle('pointer-events-none', lock);
+      el.classList.toggle('opacity-50', lock);
+    }
+  });
+  ['box-toggle-promo', 'box-toggle-single-promo'].forEach(id => {
+    const el = $(id);
+    if(el){
+      el.classList.toggle('cursor-not-allowed', lock);
+      el.classList.toggle('opacity-60', lock);
+    }
+  });
+  renderPromoState();
+}
+
+
+/* ---------- Explicación de Premios y Beneficios ---------- */
+let currentBenefitTarget = null; // { type: 'segment' | 'accum', index: number }
+
+function renderDescBtnHTML(type, i, desc){
+  const hasDesc = !!(desc && String(desc).trim().length > 0);
+  const snippet = hasDesc ? esc(String(desc).trim().slice(0, 45)) : '';
+  const tooltip = hasDesc
+    ? `Explicación activa: "${snippet}${String(desc).trim().length > 45 ? '...' : ''}" · Clic para ver o editar`
+    : 'Sin explicación configurada · Clic para agregar detalles o condiciones';
+
+  if(hasDesc){
+    return `<button type="button" onclick="openBenefitDescModal('${type}', ${i})"
+      class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl transition flex-shrink-0 flex items-center justify-center group"
+      style="background: color-mix(in srgb, var(--accent, #00D9FF) 16%, transparent); border: 1.5px solid color-mix(in srgb, var(--accent, #00D9FF) 60%, transparent); color: var(--accent, #00D9FF); box-shadow: 0 0 10px color-mix(in srgb, var(--accent, #00D9FF) 22%, transparent);"
+      title="${tooltip}" aria-label="${tooltip}">
+      <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#070414] shadow-[0_0_8px_#34D399] flex items-center justify-center" title="Explicación activa">
+        <span class="w-1 h-1 rounded-full bg-white"></span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <line x1="10" y1="9" x2="8" y2="9"/>
+      </svg>
+    </button>`;
+  } else {
+    return `<button type="button" onclick="openBenefitDescModal('${type}', ${i})"
+      class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl transition flex-shrink-0 flex items-center justify-center group bg-white/[0.04] border border-white/20 text-white/40 hover:text-white/80 hover:border-white/40 hover:bg-white/10"
+      title="${tooltip}" aria-label="${tooltip}">
+      <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-white/20 ring-2 ring-[#070414] border border-white/30 flex items-center justify-center text-[9px] font-bold text-white/60 leading-none" title="Sin explicación">+</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+    </button>`;
+  }
+}
+
+function openBenefitDescModal(type, index){
+  currentBenefitTarget = { type, index };
+  const modal = $('modal-benefit-desc');
+  if(!modal) return;
+  
+  let title = '', subtitle = '', icon = '📝', currentDesc = '';
+  
+  if(type === 'segment'){
+    const seg = (config.segments && config.segments[index]) ? config.segments[index] : {};
+    title = `${seg.label || 'Oferta'}${seg.sub ? ' · ' + seg.sub : ''}`;
+    subtitle = 'Ruleta creativa';
+    icon = seg.icon || '🎯';
+    currentDesc = seg.desc || '';
+  } else if(type === 'accum'){
+    const a = ensureAccum();
+    const r = (a.simple || [])[index] || {};
+    title = r.reward || 'Premio de Fidelización';
+    subtitle = `Fidelización · ${r.count || 0} compras`;
+    icon = '🏆';
+    currentDesc = r.desc || '';
+  }
+  
+  $('modal-benefit-icon-badge').textContent = icon;
+  $('modal-benefit-title').textContent = title;
+  $('modal-benefit-scope-pill').textContent = subtitle;
+  
+  const textarea = $('modal-benefit-textarea');
+  textarea.value = currentDesc;
+  onBenefitDescInput(currentDesc);
+  updateBenefitModalState();
+  
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function updateBenefitModalState(){
+  const isTargetEditing = editing;
+  const textarea = $('modal-benefit-textarea');
+  const chipsWrap = $('modal-benefit-chips-wrap');
+  const readonlyBanner = $('modal-benefit-readonly-banner');
+  const saveBtn = $('modal-benefit-save-btn');
+  const clearBtn = $('modal-benefit-clear-btn');
+  
+  if(textarea){
+    textarea.disabled = !isTargetEditing;
+    textarea.classList.toggle('opacity-60', !isTargetEditing);
+    textarea.classList.toggle('cursor-not-allowed', !isTargetEditing);
+  }
+  if(chipsWrap) chipsWrap.classList.toggle('hidden', !isTargetEditing);
+  if(readonlyBanner) readonlyBanner.classList.toggle('hidden', isTargetEditing);
+  if(saveBtn) saveBtn.classList.toggle('hidden', !isTargetEditing);
+  if(clearBtn) clearBtn.classList.toggle('hidden', !isTargetEditing || !(textarea && textarea.value.trim()));
+}
+
+function onBenefitDescInput(val){
+  const len = (val || '').length;
+  const countEl = $('modal-benefit-char-count');
+  if(countEl) countEl.textContent = `${len} / 500`;
+  const statusPill = $('modal-benefit-status-pill');
+  if(statusPill){
+    if(val && val.trim()){
+      statusPill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      statusPill.textContent = '✓ Explicación seteada';
+    } else {
+      statusPill.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-white/50 border border-white/20';
+      statusPill.textContent = 'Sin explicación';
+    }
+  }
+  const clearBtn = $('modal-benefit-clear-btn');
+  if(clearBtn && editing){
+    clearBtn.classList.toggle('hidden', !val.trim());
+  }
+}
+
+function insertBenefitChip(text){
+  if(!editing) return;
+  const ta = $('modal-benefit-textarea');
+  if(!ta) return;
+  const cur = ta.value.trim();
+  ta.value = cur ? cur + ' ' + text : text;
+  onBenefitDescInput(ta.value);
+  ta.focus();
+}
+
+function clearBenefitDesc(){
+  if(!editing) return;
+  const ta = $('modal-benefit-textarea');
+  if(!ta) return;
+  ta.value = '';
+  onBenefitDescInput('');
+  saveBenefitDescFromModal();
+}
+
+function enableEditFromBenefitModal(){
+  enterEdit();
+  updateBenefitModalState();
+  const ta = $('modal-benefit-textarea');
+  if(ta){
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = ta.value.length;
+  }
+}
+
+function saveBenefitDescFromModal(){
+  if(!currentBenefitTarget) return;
+  const text = ($('modal-benefit-textarea')?.value || '').trim();
+  const { type, index } = currentBenefitTarget;
+  
+  if(type === 'segment'){
+    if(config.segments && config.segments[index]){
+      config.segments[index].desc = text;
+      renderSegments();
+    }
+  } else if(type === 'accum'){
+    const a = ensureAccum();
+    if(a.simple && a.simple[index]){
+      a.simple[index].desc = text;
+      renderAccumAdmin();
+    }
+  }
+  
+  closeBenefitDescModal();
+  showToast(text ? '✓ Explicación guardada' : 'Explicación quitada', 'success');
+}
+
+function closeBenefitDescModal(){
+  const modal = $('modal-benefit-desc');
+  if(!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  currentBenefitTarget = null;
+}
+
+
+/* ---------- Ofertas ---------- */
+function renderSegments(){
+  const list = $('segments-list');
+  list.innerHTML = '';
+  const dis = editing ? '' : ' disabled';
+  const disCls = editing ? '' : ' opacity-40 pointer-events-none';
+  config.segments.forEach((seg, i) => {
+    let emojiOptions = `<option value="" ${seg.icon ? '' : 'selected'}>— Sin icono —</option>`;
+    if(seg.icon && !AVAILABLE_EMOJIS.includes(seg.icon)){
+      emojiOptions += `<option value="${esc(seg.icon)}" selected>${esc(seg.icon)} Icono actual</option>`;
+    }
+    EMOJI_CATEGORIES.forEach(cat => {
+      emojiOptions += `<optgroup label="${esc(cat.name)}">`;
+      cat.items.forEach(it => {
+        const isSel = it.char === seg.icon ? ' selected' : '';
+        emojiOptions += `<option value="${esc(it.char)}"${isSel}>${it.char} ${esc(it.label)}</option>`;
+      });
+      emojiOptions += `</optgroup>`;
+    });
+
+    const div = document.createElement('div');
+    div.className = 'neon-border rounded-xl p-4';
+    div.innerHTML = `
+      <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+        <div class="color-picker-wrapper"><input type="color" value="${esc(seg.color)}"${dis} onchange="updateSegment(${i},'color',this.value)"/></div>
+        <input type="text" value="${esc(seg.label)}" placeholder="Label" class="segment-input basis-full sm:basis-auto sm:flex-1 min-w-0 px-3 rounded-lg text-white font-bold text-sm"${dis} onchange="updateSegment(${i},'label',this.value)"/>
+        <input type="text" value="${esc(seg.sub)}" placeholder="Subtítulo" class="segment-input basis-full sm:basis-auto sm:flex-1 min-w-0 px-3 rounded-lg text-white/80 text-sm"${dis} onchange="updateSegment(${i},'sub',this.value)"/>
+        <select class="emoji-select basis-full sm:basis-auto sm:flex-1 min-w-0"${dis} onchange="updateSegment(${i},'icon',this.value)">
+          ${emojiOptions}
+        </select>
+        <div class="flex items-center gap-2 ml-auto sm:ml-0 flex-shrink-0">
+          ${renderDescBtnHTML('segment', i, seg.desc)}
+          <button onclick="removeSegment(${i})" title="Eliminar oferta" aria-label="Eliminar oferta" class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg btn-dyn-del transition flex items-center justify-center text-xl${disCls}"${dis}>🗑</button>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+  const ab = $('seg-add-btn');
+  if(ab){ ab.disabled = !editing; ab.classList.toggle('opacity-40', !editing); ab.classList.toggle('pointer-events-none', !editing); }
+}
+function updateSegment(i, f, v){ config.segments[i][f] = v; }
+function addSegment(){
+  if(config.segments.length >= MAX_SEGMENTS){ alert('Máximo 9 ofertas'); return; }
+  config.segments.push({label:'NUEVO', sub:'Oferta', color: SEGMENT_PALETTE[config.segments.length % SEGMENT_PALETTE.length], icon:'🎯'});
+  renderSegments();
+}
+function removeSegment(i){
+  if(config.segments.length <= 3){ alert('Mínimo 3 ofertas'); return; }
+  if(!confirm('¿Eliminar esta oferta?')) return;
+  config.segments.splice(i, 1);
+  renderSegments();
+}
+
+/* ---------- Premios ---------- */
+async function loadClaims(){
+  try{
+    const q = ($('claims-q')?.value || '').trim();
+    const params = new URLSearchParams({ page: String(claimsPage), pageSize: String(LIST_PAGE_SIZE) });
+    if(q) params.set('q', q);
+    const res = await getJSON('/api/claims?' + params.toString());
+    claims = res.items || [];
+    claimsTotal = res.total || 0;
+    claimsPending = res.pendingCount || 0;
+    claimsRedeemed = res.redeemedCount || 0;
+    if(res.totalPages && claimsPage > res.totalPages){ claimsPage = Math.max(1, res.totalPages); return loadClaims(); }
+    renderClaims();
+  }
+  catch(e){ if(e.status === 401) sessionExpired(); else showToast('⚠️ ' + e.message); }
+}
+function onClaimsSearch(){
+  clearTimeout(claimsSearchTimer);
+  claimsSearchTimer = setTimeout(() => { claimsPage = 1; loadClaims(); }, 300);
+}
+function goClaimsPage(p){
+  const totalPages = Math.max(1, Math.ceil(claimsTotal / LIST_PAGE_SIZE));
+  const next = Math.min(totalPages, Math.max(1, p));
+  if(next === claimsPage) return;
+  claimsPage = next;
+  loadClaims();
+}
+function renderClaimsPagination(){
+  const el = $('claims-pagination');
+  if(!el) return;
+  el.innerHTML = paginationHTML(claimsPage, claimsTotal, 'goClaimsPage');
+}
+function renderClaims(){
+  const rows = claims;
+  const countEl = $('claims-count');
+  if(countEl) countEl.textContent = `${claimsTotal} en total · ${claimsPending} pendientes · ${claimsRedeemed} canjeados`;
+  const subtabClaims = $('subtab-badge-claims');
+  if(subtabClaims){
+    subtabClaims.classList.toggle('hidden', claimsPending === 0);
+    subtabClaims.textContent = claimsPending;
+  }
+  const bodyEl = $('claims-body');
+  const cardsEl = $('claims-cards');
+  if(!bodyEl && !cardsEl) return;
+
+  if(!rows.length){
+    const q = ($('claims-q')?.value || '').trim();
+    const msg = q ? 'No se encontraron canjes con esa búsqueda' : 'Todavía no hay premios reclamados';
+    if(bodyEl) bodyEl.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-white/50">${msg}</td></tr>`;
+    if(cardsEl) cardsEl.innerHTML = `<div class="neon-border rounded-2xl p-6 text-center text-white/50 text-sm">${msg}</div>`;
+    renderClaimsPagination();
+    return;
+  }
+
+  if(bodyEl) bodyEl.innerHTML = rows.map(c => {
+    const expired = c.status === 'pendiente' && new Date(c.expiresAt) < new Date();
+    const badge = c.status === 'canjeado' ? '<span class="badge ok">Canjeado</span>' : expired ? '<span class="badge exp">Vencido</span>' : '<span class="badge pend">Pendiente</span>';
+    const next = c.status === 'canjeado' ? 'pendiente' : 'canjeado';
+    return `<tr class="border-t border-white/10">
+      <td class="p-3 font-black tracking-widest">${esc(c.code)}</td>
+      <td class="p-3">${esc(c.name)}</td>
+      <td class="p-3"><a class="text-cyan-300 hover:underline" target="_blank" rel="noopener" href="https://wa.me/${esc(c.whatsapp)}">${esc(c.whatsapp)}</a></td>
+      <td class="p-3 whitespace-nowrap">${esc(c.prize.icon || '')} ${esc(c.prize.label)} · ${esc(c.prize.sub)}</td>
+      <td class="p-3 whitespace-nowrap">${fmtDate(c.createdAt)}</td>
+      <td class="p-3 whitespace-nowrap">${fmtDate(c.expiresAt)}</td>
+      <td class="p-3">${badge}</td>
+      <td class="p-3"><button onclick="setClaim('${esc(c._id)}','${next}')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold whitespace-nowrap">${c.status === 'canjeado' ? 'Revertir' : '✔ Canjear'}</button></td></tr>`;
+  }).join('');
+
+  if(cardsEl) cardsEl.innerHTML = rows.map(c => {
+    const expired = c.status === 'pendiente' && new Date(c.expiresAt) < new Date();
+    const badge = c.status === 'canjeado' ? '<span class="badge ok">Canjeado</span>' : expired ? '<span class="badge exp">Vencido</span>' : '<span class="badge pend">Pendiente</span>';
+    const action = c.status === 'canjeado'
+      ? `<button onclick="setClaim('${esc(c._id)}','pendiente')" class="w-full h-9 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white/70">↩ Revertir</button>`
+      : `<button onclick="setClaim('${esc(c._id)}','canjeado')" class="w-full h-10 rounded-full btn-spin font-black text-white text-sm">✔ Canjear</button>`;
+    return `<div class="neon-border rounded-2xl px-3 py-2.5 ${c.status === 'canjeado' ? 'opacity-60' : ''}">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-black tracking-widest text-lg">${esc(c.code)}</span>
+        ${badge}
+      </div>
+      <div class="flex items-baseline gap-2 mt-1 min-w-0">
+        <span class="font-bold text-sm truncate">${esc(c.name)}</span>
+        <a class="text-cyan-300 text-xs hover:underline whitespace-nowrap" target="_blank" rel="noopener" href="https://wa.me/${esc(c.whatsapp)}">💬 ${esc(c.whatsapp)}</a>
+      </div>
+      <div class="text-sm mt-0.5">${esc(c.prize.icon || '')} ${esc(c.prize.label)} · ${esc(c.prize.sub)}</div>
+      <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-white/50 mt-1">
+        <span>Ganó: ${fmtDate(c.createdAt)}</span>
+        <span>Vence: ${fmtDate(c.expiresAt)}</span>
+      </div>
+      <div class="mt-2">${action}</div>
+    </div>`;
+  }).join('');
+  renderClaimsPagination();
+}
+async function setClaim(id, status){
+  try{ await getJSON('/api/claims', {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id, status})}); loadClaims(); }
+  catch(e){ if(e.status === 401) sessionExpired(); else showToast('⚠️ ' + e.message); }
+}
+
+/* ---------- Página ---------- */
+const ITEM_TEMPLATES = { faq: {q:'Nueva pregunta', a:'Respuesta'}, social: {name:'Instagram', url:'https://'} };
+const ITEM_MAX = { faq: 15, social: 8 };
+
+function setPath(path, value){
+  const k = path.split('.'); let o = config;
+  for(let i = 0; i < k.length - 1; i++) o = o[k[i]];
+  o[k[k.length - 1]] = value;
+  if(path === 'sections.contact.number'){
+    const norm = normalizeWhatsAppNumber(value);
+    if(norm && config.business){
+      config.business.phone = norm;
+      if($('tenant-phone')) {
+        $('tenant-phone').value = norm;
+        if(typeof validateBusinessPhone === 'function') validateBusinessPhone(norm);
+      }
+    }
+  }
+}
+let openAdminFaqs = new Set();
+
+function toggleAdminFaq(i){
+  if(!editing){
+    showToast('⚠️ Presioná «✏️ Editar» para desplegar y modificar preguntas');
+    return;
+  }
+  const itemEl = document.getElementById(`faq-admin-item-${i}`);
+  const badgeEl = document.getElementById(`faq-status-badge-${i}`);
+  if(!itemEl) return;
+
+  const isOpen = itemEl.classList.contains('is-open');
+  if(isOpen){
+    itemEl.classList.remove('is-open');
+    openAdminFaqs.delete(i);
+    if(badgeEl){
+      badgeEl.textContent = 'Contraído';
+      badgeEl.className = 'faq-status-badge px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-white/60 transition-colors';
+    }
+  } else {
+    itemEl.classList.add('is-open');
+    openAdminFaqs.add(i);
+    if(badgeEl){
+      badgeEl.textContent = 'Desplegado';
+      badgeEl.className = 'faq-status-badge px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 transition-colors';
+    }
+    const txtArea = itemEl.querySelector('.faq-answer-input');
+    if(txtArea) setTimeout(() => growFaq(txtArea), 50);
+  }
+}
+
+function growFaq(t){ t.style.height = 'auto'; t.style.height = Math.max(120, t.scrollHeight + 2) + 'px'; }
+function sizeFaqAnswers(){ document.querySelectorAll('#sections-admin .faq-answer-input').forEach(growFaq); }
+function toggleSection(key){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para activar u ocultar secciones');
+    return;
+  }
+  config.sections[key].enabled = !config.sections[key].enabled;
+  renderSectionsAdmin();
+}
+function addItem(key){
+  const a = config.sections[key].items;
+  if(a.length >= ITEM_MAX[key]){ alert('Máximo ' + ITEM_MAX[key]); return; }
+  a.push({...ITEM_TEMPLATES[key]});
+  if(key === 'faq'){
+    openAdminFaqs.add(a.length - 1);
+  }
+  renderSectionsAdmin();
+}
+function removeItem(key, i){
+  const label = key === 'faq' ? 'esta pregunta frecuente' : 'esta red social';
+  if(!confirm('¿Eliminar ' + label + '?')) return;
+  config.sections[key].items.splice(i, 1);
+  if(key === 'faq'){
+    const nextSet = new Set();
+    openAdminFaqs.forEach(idx => {
+      if(idx < i) nextSet.add(idx);
+      else if(idx > i) nextSet.add(idx - 1);
+    });
+    openAdminFaqs = nextSet;
+  }
+  renderSectionsAdmin();
+}
+
+function renderSectionsAdmin(){
+  const s = config.sections || {};
+  const dis = editing ? '' : ' disabled';
+  const disCls = editing ? '' : ' opacity-40 pointer-events-none';
+  const inp = (label, path, val) => `<div><label class="text-xs text-cyan-300 block mb-2">${label}</label>
+    <input type="text" value="${esc(val)}" class="segment-input w-full px-4 rounded-xl text-white font-bold"${dis} onchange="setPath('${path}', this.value)"/></div>`;
+  const area = (label, path, val) => `<div><label class="text-xs text-cyan-300 block mb-2">${label}</label>
+    <textarea class="segment-input w-full px-4 py-3 rounded-xl text-white" style="height:90px"${dis} onchange="setPath('${path}', this.value)">${esc(val)}</textarea></div>`;
+  const headRow = (key, title) => `<div class="flex items-center justify-between mb-4"><h3 class="font-black text-xl">${title}</h3>
+    <div class="toggle-switch ${s[key].enabled ? 'active' : ''}${disCls}" onclick="toggleSection('${key}')"></div></div>`;
+  const del = (key, i) => `<button onclick="removeItem('${key}',${i})" title="Eliminar" aria-label="Eliminar" class="ml-auto sm:ml-0 w-10 h-10 sm:w-12 sm:h-12 rounded-lg btn-dyn-del transition flex-shrink-0 flex items-center justify-center text-xl${disCls}"${dis}>🗑</button>`;
+  const add = key => `<button onclick="addItem('${key}')" class="btn-dyn-add px-4 py-2 rounded-full font-bold text-sm hover:scale-105 active:scale-95 transition flex-shrink-0${disCls}"${dis} style="background:var(--gradient-hero); color:#fff; box-shadow:0 4px 14px color-mix(in srgb, var(--btn-aura, var(--primary, #FF006E)) 40%, transparent);">+ Agregar</button>`;
+  const card = c => `<div class="neon-border rounded-2xl p-4 sm:p-6 space-y-4">${c}</div>`;
+  const rows = (key, a, b, la, lb) => s[key].items.map((it, i) => `<div class="flex flex-wrap sm:flex-nowrap items-end gap-3">
+    <div class="basis-full sm:basis-auto sm:flex-1">${inp(la, `sections.${key}.items.${i}.${a}`, it[a])}</div>
+    <div class="basis-full sm:basis-auto sm:flex-1">${inp(lb, `sections.${key}.items.${i}.${b}`, it[b])}</div>${del(key, i)}</div>`).join('');
+  const faqArea = (label, path, val) => `<div><label class="text-xs text-cyan-300 block mb-2">${label}</label>
+    <textarea class="faq-answer-input segment-input w-full px-4 py-3 rounded-xl text-white leading-relaxed whitespace-pre-wrap" style="min-height:120px" oninput="growFaq(this)"${dis} onchange="setPath('${path}', this.value)">${esc(val)}</textarea></div>`;
+  
+  const faqRows = () => {
+    const items = s.faq.items || [];
+    if(!items.length) {
+      return `<p class="text-xs text-white/50 italic py-2">No hay preguntas frecuentes cargadas. Presioná «+ Agregar» para crear una.</p>`;
+    }
+    return items.map((it, i) => {
+      const isOpen = editing && openAdminFaqs.has(i);
+      const qText = it.q ? esc(it.q) : '<span class="text-white/40 italic">Nueva pregunta sin título...</span>';
+      const cursorCls = editing 
+        ? 'cursor-pointer hover:bg-white/10' 
+        : 'cursor-not-allowed opacity-75';
+
+      return `
+      <div id="faq-admin-item-${i}" class="faq-admin-item mb-2.5 ${isOpen ? 'is-open' : ''}">
+        <!-- Header del Accordion -->
+        <div onclick="toggleAdminFaq(${i})" class="flex items-center justify-between gap-3 p-3.5 select-none ${cursorCls}" title="${editing ? 'Click para desplegar o contraer' : 'Presioná «✏️ Editar» para desplegar y modificar'}">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0" style="background: color-mix(in srgb, var(--accent, #00D9FF) 20%, transparent); color: var(--accent, #00D9FF); border: 1px solid color-mix(in srgb, var(--accent, #00D9FF) 40%, transparent);">${i + 1}</span>
+            <span id="faq-hdr-title-${i}" class="font-bold text-sm sm:text-base text-white truncate">${qText}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${editing 
+              ? `<span id="faq-status-badge-${i}" class="faq-status-badge px-2 py-0.5 rounded text-[10px] font-bold ${isOpen ? 'bg-cyan-500/25 text-cyan-300 border border-cyan-500/40' : 'bg-white/10 text-white/60'} transition-colors">${isOpen ? 'Desplegado' : 'Contraído'}</span>
+                 <span id="faq-arrow-${i}" class="faq-admin-arrow">▼</span>`
+              : `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white/5 text-white/40 border border-white/5 flex items-center gap-1">🔒 Bloqueado</span>`
+            }
+          </div>
+        </div>
+
+        <!-- Contenido Desplegable Animado -->
+        <div class="faq-admin-body">
+          <div class="faq-admin-body-inner">
+            <div class="p-3.5 sm:p-4 pt-1 border-t border-white/10 space-y-3 bg-black/20">
+              <div class="flex flex-wrap sm:flex-nowrap items-end gap-3">
+                <div class="basis-full sm:basis-auto sm:flex-1">
+                  <div>
+                    <label class="text-xs text-cyan-300 block mb-1 font-semibold">Pregunta</label>
+                    <input type="text" value="${esc(it.q)}" class="segment-input w-full px-4 rounded-xl text-white font-bold"${dis} oninput="if(config.sections.faq.items[${i}]) config.sections.faq.items[${i}].q = this.value; const th = $('faq-hdr-title-${i}'); if(th) th.textContent = this.value || 'Pregunta sin texto...';" onchange="setPath('sections.faq.items.${i}.q', this.value)"/>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${del('faq', i)}
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-cyan-300 block mb-1 font-semibold">Respuesta</label>
+                <textarea class="faq-answer-input segment-input w-full px-4 py-3 rounded-xl text-white leading-relaxed whitespace-pre-wrap" style="min-height:110px"${dis} oninput="growFaq(this)" onchange="setPath('sections.faq.items.${i}.a', this.value)">${esc(it.a)}</textarea>
+              </div>
+              <div class="flex justify-end pt-1">
+                <button type="button" onclick="toggleAdminFaq(${i})" class="text-xs text-white/50 hover:text-cyan-300 font-semibold transition flex items-center gap-1">▲ Contraer pregunta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  const curMapUrl = s.contact.mapUrl !== undefined ? s.contact.mapUrl : 'https://www.google.com/maps?q=Calle%20Posadas%2C%20B%C2%B0%20Smata%2C%20Santiago%20del%20Estero%2C%20Argentina&output=embed';
+  const testHref = safeUrl(curMapUrl) !== '#' ? curMapUrl : ('https://www.google.com/maps?q=' + encodeURIComponent(s.contact.query || ''));
+  const mapUrlField = `<div>
+    <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+      <label class="text-xs text-cyan-300 font-bold block">URL o Enlace de Google Maps</label>
+      <div class="flex items-center gap-2">
+        <a id="map-test-btn" href="${esc(testHref)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-cyan-300 hover:text-white transition font-bold" title="Abrir ubicación en Google Maps">🗺️ Probar mapa ↗</a>
+        <button type="button" onclick="resetDefaultMapUrl()" class="text-[11px] text-white/50 hover:text-cyan-300 transition font-bold${disCls}"${dis}>↺ Por defecto</button>
+      </div>
+    </div>
+    <div class="integrated-info-box flex items-center">
+      <button type="button" onclick="showFieldInfo('URL o Enlace de Google Maps','Podés ingresar aquí el enlace o código embed de Google Maps para tu local.\\n\\n1. En Google Maps, buscá tu local y presioná «Compartir».\\n2. Podés pegar el enlace directo («Copiar enlace») o el código iframe de «Incorporar un mapa».\\n3. También podés pegar coordenadas (ej: -27.8012, -64.2614).\\n\\nViene configurado por defecto con el mapa de Ga.Audaz en Santiago del Estero. Si lo modificás, la web cargará el nuevo mapa de inmediato al guardar.')" class="integrated-info-btn w-12" title="Ver explicación y ejemplos" aria-label="Ver explicación">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+      <input id="contact-map-url" type="text" value="${esc(curMapUrl)}" placeholder="https://www.google.com/maps?q=...&output=embed" class="flex-1 bg-transparent border-0 outline-none text-white font-medium px-3.5 h-full w-full text-xs sm:text-sm"${dis} onchange="onMapUrlChange(this.value)"/>
+    </div>
+    <p class="text-[10px] text-white/50 mt-1">Configurado por defecto. Podés pegar cualquier URL o iframe embed de Google Maps para cambiarlo libremente.</p>
+  </div>`;
+
+  $('sections-admin').innerHTML = [
+    card(headRow('hero', '🏠 Presentación oficial') + inp('Título', 'sections.hero.title', s.hero.title) + area('Texto', 'sections.hero.text', s.hero.text)),
+    card(headRow('slider', '⭐ Slider de promociones') + inp('Título de la sección', 'sections.slider.title', s.slider.title) + '<p class="text-xs text-white/60">Muestra automáticamente las ofertas de la ruleta.</p>'),
+    card(headRow('faq', '❓ Preguntas frecuentes') + inp('Título de la sección', 'sections.faq.title', s.faq.title) + faqRows() + add('faq')),
+    card(headRow('contact', '📍 Mapa y contacto') + inp('Título', 'sections.contact.title', s.contact.title) + inp('Texto', 'sections.contact.text', s.contact.text) +
+      inp('WhatsApp del negocio (con código de país, ej: 5493856892331)', 'sections.contact.number', s.contact.number) +
+      inp('Dirección para el mapa', 'sections.contact.query', s.contact.query) +
+      mapUrlField),
+    card(headRow('social', '🔗 Redes sociales') + inp('Título de la sección', 'sections.social.title', s.social.title) + rows('social', 'name', 'url', 'Red (Instagram, Facebook, TikTok...)', 'Link (https://...)') + add('social'))
+  ].join('');
+  sizeFaqAnswers();
+}
+
+function onMapUrlChange(val){
+  config.sections.contact.mapUrl = val;
+  const btn = $('map-test-btn');
+  if(btn && val) btn.href = val.match(/src=["'](.*?)["']/i)?.[1] || val;
+}
+
+function resetDefaultMapUrl(){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para cambiar el mapa');
+    return;
+  }
+  const def = 'https://www.google.com/maps?q=Santiago%20del%20Estero%2C%20Argentina&output=embed';
+  config.sections.contact.mapUrl = def;
+  const inp = $('contact-map-url');
+  if(inp) inp.value = def;
+  const btn = $('map-test-btn');
+  if(btn) btn.href = def;
+  showToast('↺ URL de mapa restablecida por defecto');
+}
+
+/* ---------- Estilo, Colores, Logo y Gradientes ---------- */
+const THEME_PRESETS = {
+  // --- IDENTIDAD GABY CLUB / GA.AUDAZ ---
+  audaz: {
+    name: 'Ga.Audaz Cálido (Defecto)',
+    primary: '#171513',
+    secondary: '#CB8A6B',
+    accent: '#A66C52',
+    bg: '#F3EEE5',
+    bgAlt: '#EEE5D9',
+    themeMode: 'light',
+    logoShape: 'rounded',
+    logoBgType: 'transparent',
+    gradientType: 'custom',
+    customGradient: 'linear-gradient(135deg, #94BCE2 0%, #8E7CC3 22%, #B07AC8 44%, #D9B5A6 64%, #CB8A6B 82%, #D8B36A 100%)'
+  },
+  // --- FONDOS OSCUROS / MODO NOCHE ---
+  neon: {
+    name: 'Neón Original',
+    primary: '#FF006E',
+    secondary: '#FF6B35',
+    accent: '#00D9FF',
+    bg: '#0A0118',
+    bgAlt: '#1A0B2E',
+    themeMode: 'dark',
+    logoShape: 'rounded',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  cyberpunk: {
+    name: 'Cyberpunk Violeta',
+    primary: '#E0218A',
+    secondary: '#7B2CBF',
+    accent: '#2563EB',
+    bg: '#070414',
+    bgAlt: '#150930',
+    themeMode: 'dark',
+    logoShape: 'rounded',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  emerald: {
+    name: 'Esmeralda & Oro VIP',
+    primary: '#059669',
+    secondary: '#06D6A0',
+    accent: '#F59E0B',
+    bg: '#03140C',
+    bgAlt: '#062A1A',
+    themeMode: 'dark',
+    logoShape: 'circle',
+    logoBgType: 'dark',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  sunset: {
+    name: 'Fuego & Ocaso',
+    primary: '#EF4444',
+    secondary: '#F97316',
+    accent: '#EAB308',
+    bg: '#140705',
+    bgAlt: '#2B0C06',
+    themeMode: 'dark',
+    logoShape: 'rounded',
+    logoBgType: 'gradient',
+    gradientType: 'sunset',
+    customGradient: ''
+  },
+  ocean: {
+    name: 'Océano Profundo',
+    primary: '#1D4ED8',
+    secondary: '#06B6D4',
+    accent: '#10B981',
+    bg: '#030B1C',
+    bgAlt: '#0A1D3D',
+    themeMode: 'dark',
+    logoShape: 'circle',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  midnight: {
+    name: 'Medianoche Minimal',
+    primary: '#A855F7',
+    secondary: '#EC4899',
+    accent: '#38BDF8',
+    bg: '#020617',
+    bgAlt: '#0F172A',
+    themeMode: 'dark',
+    logoShape: 'square',
+    logoBgType: 'dark',
+    gradientType: 'linear-90',
+    customGradient: ''
+  },
+  ruby: {
+    name: 'Obsidiana & Rubí Imperial',
+    primary: '#E11D48',
+    secondary: '#FB7185',
+    accent: '#F43F5E',
+    bg: '#0D0207',
+    bgAlt: '#200511',
+    themeMode: 'dark',
+    logoShape: 'rounded',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  cosmic: {
+    name: 'Galaxia & Neón Violeta',
+    primary: '#8B5CF6',
+    secondary: '#06B6D4',
+    accent: '#EC4899',
+    bg: '#060212',
+    bgAlt: '#14062B',
+    themeMode: 'dark',
+    logoShape: 'circle',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+
+  // --- FONDOS CLAROS / MODO DÍA (FARMACIAS, DIETÉTICAS, ETC) ---
+  pharmacy: {
+    name: 'Farmacia & Salud',
+    primary: '#0284C7',
+    secondary: '#0D9488',
+    accent: '#06B6D4',
+    bg: '#F0FDFA',
+    bgAlt: '#CCFBF1',
+    themeMode: 'light',
+    logoShape: 'rounded',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  dietetic: {
+    name: 'Dietética & Natural',
+    primary: '#15803D',
+    secondary: '#65A30D',
+    accent: '#D97706',
+    bg: '#F7FEE7',
+    bgAlt: '#ECFCCB',
+    themeMode: 'light',
+    logoShape: 'circle',
+    logoBgType: 'solid',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  pastel: {
+    name: 'Boutique Pastel',
+    primary: '#DB2777',
+    secondary: '#F43F5E',
+    accent: '#8B5CF6',
+    bg: '#FDF2F8',
+    bgAlt: '#FCE7F3',
+    themeMode: 'light',
+    logoShape: 'circle',
+    logoBgType: 'gradient',
+    gradientType: 'sunset',
+    customGradient: ''
+  },
+  citrus: {
+    name: 'Citrus & Frutería',
+    primary: '#EA580C',
+    secondary: '#F59E0B',
+    accent: '#84CC16',
+    bg: '#FFFBEB',
+    bgAlt: '#FEF3C7',
+    themeMode: 'light',
+    logoShape: 'rounded',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  nordic: {
+    name: 'Nórdico Minimal',
+    primary: '#334155',
+    secondary: '#475569',
+    accent: '#0284C7',
+    bg: '#F8FAFC',
+    bgAlt: '#E2E8F0',
+    themeMode: 'light',
+    logoShape: 'square',
+    logoBgType: 'solid',
+    gradientType: 'linear-90',
+    customGradient: ''
+  },
+  lavender: {
+    name: 'Lavanda & Spa Relax',
+    primary: '#7C3AED',
+    secondary: '#A855F7',
+    accent: '#EC4899',
+    bg: '#FAF5FF',
+    bgAlt: '#F3E8FF',
+    themeMode: 'light',
+    logoShape: 'circle',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  cafe: {
+    name: 'Cafetería & Panadería',
+    primary: '#B45309',
+    secondary: '#D97706',
+    accent: '#78350F',
+    bg: '#FFFDF7',
+    bgAlt: '#FEF3C7',
+    themeMode: 'light',
+    logoShape: 'rounded',
+    logoBgType: 'solid',
+    gradientType: 'linear-135',
+    customGradient: ''
+  },
+  mint: {
+    name: 'Menta Fresca & Helados',
+    primary: '#0D9488',
+    secondary: '#10B981',
+    accent: '#06B6D4',
+    bg: '#F0FDFA',
+    bgAlt: '#CCFBF1',
+    themeMode: 'light',
+    logoShape: 'circle',
+    logoBgType: 'gradient',
+    gradientType: 'linear-135',
+    customGradient: ''
+  }
+};
+
+function ensureStyleConfig(){
+  if(!config.style) config.style = {};
+  const s = config.style;
+  s.primary = s.primary || '#171513';
+  s.secondary = s.secondary || '#CB8A6B';
+  s.accent = s.accent || '#A66C52';
+  s.bg = s.bg || '#F3EEE5';
+  s.bgAlt = s.bgAlt || '#EEE5D9';
+  s.themeMode = s.themeMode || 'light';
+  s.gradientType = s.gradientType || 'custom';
+  s.customGradient = s.customGradient || 'linear-gradient(135deg, #94BCE2 0%, #8E7CC3 22%, #B07AC8 44%, #D9B5A6 64%, #CB8A6B 82%, #D8B36A 100%)';
+  s.logoShape = s.logoShape || 'rounded';
+  s.logoBgType = s.logoBgType || 'transparent';
+  return s;
+}
+
+function scrollPresetTrack(trackId, delta){
+  const el = $(trackId);
+  if(!el) return;
+  el.scrollBy({ left: delta, behavior: 'smooth' });
+  setTimeout(() => updatePresetArrows(trackId), 260);
+}
+
+function updatePresetArrows(trackId){
+  const el = $(trackId);
+  if(!el) return;
+  const wrapper = el.closest('.preset-slider-wrapper');
+  if(!wrapper) return;
+  const leftBtn = wrapper.querySelector('.preset-arrow-left');
+  const rightBtn = wrapper.querySelector('.preset-arrow-right');
+  const maxScroll = el.scrollWidth - el.clientWidth - 4;
+  if(leftBtn){
+    const atStart = el.scrollLeft <= 4;
+    leftBtn.disabled = atStart;
+    leftBtn.style.opacity = atStart ? '0' : '1';
+    leftBtn.style.pointerEvents = atStart ? 'none' : 'auto';
+  }
+  if(rightBtn){
+    const atEnd = el.scrollLeft >= maxScroll;
+    rightBtn.disabled = atEnd;
+    rightBtn.style.opacity = atEnd ? '0' : '1';
+    rightBtn.style.pointerEvents = atEnd ? 'none' : 'auto';
+  }
+}
+
+function initPresetTrackWheel(trackId){
+  const el = $(trackId);
+  if(!el || el._wheelInited) return;
+  el._wheelInited = true;
+  el.addEventListener('wheel', (e) => {
+    if(Math.abs(e.deltaX) < Math.abs(e.deltaY)){
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+      updatePresetArrows(trackId);
+    }
+  }, { passive: false });
+}
+
+function renderStyleAdmin(){
+  const s = ensureStyleConfig();
+  const lock = !editing;
+
+  if($('theme-color-primary-picker')) $('theme-color-primary-picker').value = s.primary;
+  if($('theme-color-primary')) $('theme-color-primary').value = s.primary;
+  if($('preview-hex-primary')) $('preview-hex-primary').textContent = s.primary;
+
+  if($('theme-color-secondary-picker')) $('theme-color-secondary-picker').value = s.secondary;
+  if($('theme-color-secondary')) $('theme-color-secondary').value = s.secondary;
+  if($('preview-hex-secondary')) $('preview-hex-secondary').textContent = s.secondary;
+
+  if($('theme-color-accent-picker')) $('theme-color-accent-picker').value = s.accent;
+  if($('theme-color-accent')) $('theme-color-accent').value = s.accent;
+  if($('preview-hex-accent')) $('preview-hex-accent').textContent = s.accent;
+
+  if($('theme-color-bg-picker')) $('theme-color-bg-picker').value = s.bg;
+  if($('theme-color-bg')) $('theme-color-bg').value = s.bg;
+  if($('preview-hex-bg')) $('preview-hex-bg').textContent = s.bg;
+
+  if($('theme-color-bgalt-picker')) $('theme-color-bgalt-picker').value = s.bgAlt;
+  if($('theme-color-bgalt')) $('theme-color-bgalt').value = s.bgAlt;
+  if($('preview-hex-bgalt')) $('preview-hex-bgalt').textContent = s.bgAlt;
+
+  if($('theme-gradient-type')) $('theme-gradient-type').value = s.gradientType || 'linear-135';
+  if($('theme-custom-gradient')) $('theme-custom-gradient').value = s.customGradient || '';
+  if($('theme-custom-grad-box')) $('theme-custom-grad-box').classList.toggle('hidden', s.gradientType !== 'custom');
+
+  if($('theme-logo-shape')) $('theme-logo-shape').value = s.logoShape || 'rounded';
+  if($('theme-logo-bg-type')) $('theme-logo-bg-type').value = s.logoBgType || 'gradient';
+  if($('theme-mode-select')) $('theme-mode-select').value = s.themeMode || 'auto';
+
+  const fieldIds = [
+    'theme-color-primary-picker', 'theme-color-primary',
+    'theme-color-secondary-picker', 'theme-color-secondary',
+    'theme-color-accent-picker', 'theme-color-accent',
+    'theme-color-bg-picker', 'theme-color-bg',
+    'theme-color-bgalt-picker', 'theme-color-bgalt',
+    'theme-gradient-type', 'theme-custom-gradient',
+    'theme-logo-shape', 'theme-logo-bg-type', 'theme-mode-select'
+  ];
+  fieldIds.forEach(id => {
+    const el = $(id);
+    if(el){
+      el.disabled = lock;
+      el.classList.toggle('opacity-50', lock);
+    }
+  });
+
+  const btnReset = $('btn-reset-theme');
+  if(btnReset){
+    btnReset.disabled = lock;
+    btnReset.classList.toggle('opacity-50', lock);
+    btnReset.classList.toggle('pointer-events-none', lock);
+  }
+
+  document.querySelectorAll('.theme-preset-btn').forEach(btn => {
+    btn.disabled = lock;
+    btn.classList.toggle('opacity-50', lock);
+    btn.classList.toggle('pointer-events-none', lock);
+    const key = btn.getAttribute('data-preset');
+    const p = key && THEME_PRESETS[key];
+    const isAct = p && s.primary?.toUpperCase() === p.primary.toUpperCase() && s.bg?.toUpperCase() === p.bg.toUpperCase();
+    btn.classList.toggle('active-preset', !!isAct);
+  });
+
+  updatePresetArrows('preset-track-dark');
+  updatePresetArrows('preset-track-light');
+  initPresetTrackWheel('preset-track-dark');
+  initPresetTrackWheel('preset-track-light');
+
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function updateStylePreview(){
+  const s = ensureStyleConfig();
+  const sampleBtn = $('preview-sample-btn');
+  const sampleBadge = $('preview-sample-badge');
+  const sampleBar = $('preview-sample-gradient-bar');
+  const sampleLogo = $('preview-sample-logo');
+
+  if(sampleBtn) sampleBtn.style.background = 'var(--gradient-hero)';
+  if(sampleBadge){
+    sampleBadge.style.borderColor = s.primary;
+    sampleBadge.style.color = s.primary;
+    sampleBadge.style.backgroundColor = `color-mix(in srgb, ${s.primary} 15%, transparent)`;
+  }
+  if(sampleBar) sampleBar.style.background = 'var(--gradient-hero)';
+
+  if(sampleLogo){
+    sampleLogo.style.background = 'var(--logo-bg, var(--gradient-hero))';
+    sampleLogo.style.borderRadius = 'var(--logo-radius, 1.25rem)';
+    sampleLogo.style.border = 'var(--logo-border, none)';
+    sampleLogo.innerHTML = logoInner(config, 'text-sm font-black');
+  }
+
+  const sampleBrand = $('preview-sample-brand');
+  if(sampleBrand){
+    const bName = brandName(config);
+    sampleBrand.innerHTML = brandHTML(bName);
+  }
+
+  const sampleFavicon = $('preview-sample-favicon');
+  const sampleTabTitle = $('preview-sample-tab-title');
+  if(sampleFavicon){
+    const bName = brandName(config);
+    const initials = (config?.business?.faviconText || '').trim().toUpperCase() || brandInitials(bName);
+    const shape = s.logoShape || 'rounded';
+    sampleFavicon.style.background = 'var(--gradient-hero)';
+    sampleFavicon.style.borderRadius = shape === 'circle' ? '50%' : (shape === 'square' ? '3px' : '7px');
+    sampleFavicon.textContent = initials;
+  }
+  if(sampleTabTitle){
+    sampleTabTitle.textContent = brandName(config);
+  }
+  if(typeof updateDynamicFavicon === 'function') updateDynamicFavicon(config);
+}
+
+function syncColorInput(field, hex){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  s[field] = hex;
+  const textInput = $('theme-color-' + field.toLowerCase());
+  if(textInput) textInput.value = hex;
+  const preview = $('preview-hex-' + field.toLowerCase());
+  if(preview) preview.textContent = hex;
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function syncColorPicker(field, hex){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  if(/^#[0-9a-fA-F]{6}$/.test(hex)){
+    s[field] = hex;
+    const picker = $('theme-color-' + field.toLowerCase() + '-picker');
+    if(picker) picker.value = hex;
+    const preview = $('preview-hex-' + field.toLowerCase());
+    if(preview) preview.textContent = hex;
+    applyTheme(config);
+    updateStylePreview();
+  }
+}
+
+function onGradientTypeChange(type){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  s.gradientType = type;
+  if($('theme-custom-grad-box')) $('theme-custom-grad-box').classList.toggle('hidden', type !== 'custom');
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function onCustomGradientInput(val){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  s.customGradient = val;
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function onLogoShapeChange(shape){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  s.logoShape = shape;
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function onLogoBgTypeChange(bgType){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  s.logoBgType = bgType;
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function onThemeModeChange(mode){
+  if(!editing) return;
+  const s = ensureStyleConfig();
+  s.themeMode = mode;
+  applyTheme(config);
+  updateStylePreview();
+}
+
+function applyPresetTheme(key){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para cambiar la paleta');
+    return;
+  }
+  const preset = THEME_PRESETS[key];
+  if(!preset) return;
+  const s = ensureStyleConfig();
+  s.primary = preset.primary;
+  s.secondary = preset.secondary;
+  s.accent = preset.accent;
+  s.bg = preset.bg;
+  s.bgAlt = preset.bgAlt;
+  s.themeMode = preset.themeMode || 'auto';
+  s.logoShape = preset.logoShape || 'rounded';
+  s.logoBgType = preset.logoBgType || 'gradient';
+  s.gradientType = preset.gradientType || 'linear-135';
+  s.customGradient = preset.customGradient || '';
+  renderStyleAdmin();
+  showToast(`🎨 Paleta «${preset.name}» aplicada`, 'success');
+}
+
+function resetDefaultTheme(){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para cambiar los colores');
+    return;
+  }
+  applyPresetTheme('audaz');
+  showToast('↺ Paleta por defecto «Ga.Audaz Cálido» restablecida', 'success');
+}
+
+function validateBusinessPhone(raw){
+  const el = $('tenant-phone');
+  const badge = $('tenant-phone-badge');
+  const fb = $('tenant-phone-feedback');
+  if(!fb) return null;
+
+  const val = (raw !== undefined ? raw : (el ? el.value : '')).trim();
+  if(!val){
+    if(badge){
+      badge.textContent = 'Sin configurar';
+      badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-white/10 text-white/50 border border-white/10';
+    }
+    fb.innerHTML = `<span class="text-white/40">Sin número configurado. Los clientes no podrán enviar mensajes de WhatsApp.</span>`;
+    return null;
+  }
+
+  const norm = normalizeWhatsAppNumber(val);
+  const cleanDigits = val.replace(/\D/g, '');
+
+  if(!norm || cleanDigits.length < 8){
+    if(badge){
+      badge.textContent = '⚠️ Incompleto';
+      badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+    }
+    fb.innerHTML = `<span class="text-amber-300 font-semibold">⚠️ Número incompleto. Ingresá código de área y número (ej: 385 6892331 o 11 3607-7622).</span>`;
+    return null;
+  }
+
+  const disp = formatWhatsAppDisplay(norm);
+  if(badge){
+    badge.textContent = '✔ WhatsApp Válido';
+    badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+  }
+  fb.innerHTML = `
+    <div class="flex items-center justify-between flex-wrap gap-2 text-emerald-300 bg-emerald-950/30 border border-emerald-500/30 rounded-lg px-2.5 py-1.5 mt-1">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span>✔</span>
+        <span class="truncate">Destino en BD: <strong class="font-mono text-white">${disp}</strong> <span class="text-white/50 text-[10px]">(${norm})</span></span>
+      </div>
+      <a href="https://wa.me/${norm}?text=${encodeURIComponent('Hola! Verificando WhatsApp de ' + brandName(config))}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-cyan-300 hover:text-white underline inline-flex items-center gap-1 shrink-0">
+        <span>💬 Probar chat</span> ↗
+      </a>
+    </div>
+  `;
+  return norm;
+}
+
+function onTenantPhoneInput(val){
+  validateBusinessPhone(val);
+  updateConfig();
+}
+
+function onTenantPhoneChange(val){
+  const norm = validateBusinessPhone(val);
+  updateConfig();
+  if(norm && config.sections && config.sections.contact){
+    config.sections.contact.number = norm;
+  }
+}
+
+/* ---------- General ---------- */
+function updateConfig(){
+  const p = config.promo;
+  if($('promo-duration')) p.durationMinutes = parseInt($('promo-duration').value) || 5;
+  if($('promo-spins')) p.spins = parseInt($('promo-spins').value) || 1;
+  if($('promo-period')) p.periodHours = parseInt($('promo-period').value) || 24;
+  if($('promo-redeem')) p.redeemDays = parseInt($('promo-redeem').value) || 7;
+  
+  const b = config.business;
+  if($('tenant-name')) b.name = $('tenant-name').value;
+  if($('tenant-slogan')) b.slogan = $('tenant-slogan').value;
+  if($('tenant-phone')) {
+    const rawP = $('tenant-phone').value.trim();
+    b.phone = rawP;
+    const norm = normalizeWhatsAppNumber(rawP);
+    if(norm){
+      if(!config.sections) config.sections = {};
+      if(!config.sections.contact) config.sections.contact = {};
+      config.sections.contact.number = norm;
+    }
+  }
+  if($('tenant-address')) b.address = $('tenant-address').value;
+  if($('tenant-address-note')) b.addressNote = $('tenant-address-note').value;
+  if($('tenant-logo')) b.logo = $('tenant-logo').value;
+  if($('tenant-card-prefix')) b.cardPrefix = ($('tenant-card-prefix').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8)) || 'GABY';
+  if($('tenant-favicon-text')) b.faviconText = $('tenant-favicon-text').value.trim().toUpperCase().slice(0, 4);
+  if($('tenant-favicon-url')) b.faviconUrl = $('tenant-favicon-url').value.trim();
+
+  const s = ensureStyleConfig();
+  if($('theme-color-primary')) s.primary = $('theme-color-primary').value;
+  if($('theme-color-secondary')) s.secondary = $('theme-color-secondary').value;
+  if($('theme-color-accent')) s.accent = $('theme-color-accent').value;
+  if($('theme-color-bg')) s.bg = $('theme-color-bg').value;
+  if($('theme-color-bgalt')) s.bgAlt = $('theme-color-bgalt').value;
+  if($('theme-gradient-type')) s.gradientType = $('theme-gradient-type').value;
+  if($('theme-custom-gradient')) s.customGradient = $('theme-custom-gradient').value;
+  if($('theme-logo-shape')) s.logoShape = $('theme-logo-shape').value;
+  if($('theme-logo-bg-type')) s.logoBgType = $('theme-logo-bg-type').value;
+  if($('theme-mode-select')) s.themeMode = $('theme-mode-select').value;
+  if($('contact-map-url')) config.sections.contact.mapUrl = $('contact-map-url').value;
+}
+
+/* ---------- Compras ---------- */
+function ensureAccum(){
+  if(!config.accumulation){
+    config.accumulation = {
+      enabled: false,
+      simple: [
+        { count: 5, reward: 'Premio por 5 compras' },
+        { count: 10, reward: 'Premio por 10 compras' }
+      ]
+    };
+  } else if(!Array.isArray(config.accumulation.simple)){
+    config.accumulation.simple = [
+      { count: 5, reward: 'Premio por 5 compras' },
+      { count: 10, reward: 'Premio por 10 compras' }
+    ];
+  }
+  return config.accumulation;
+}
+
+function toggleAccum(){
+  if(!editing){
+    showToast('⚠️ Presioná «Editar» para modificar la fidelización');
+    return;
+  }
+  const a = ensureAccum();
+  a.enabled = !a.enabled;
+  renderAccumAdmin();
+}
+
+function addAccumSimpleRule(){
+  const a = ensureAccum();
+  const last = a.simple[a.simple.length-1]?.count || 0;
+  a.simple.push({ count: last + 5 || 5, reward: 'Nuevo premio' });
+  renderAccumAdmin();
+}
+function removeAccumSimpleRule(i){
+  const a = ensureAccum();
+  if(a.simple.length <= 1){ showToast('⚠️ Debe haber al menos 1 regla'); return; }
+  a.simple.splice(i,1);
+  renderAccumAdmin();
+  showToast('Regla eliminada');
+}
+function updateAccumSimple(i,f,v){
+  const a = ensureAccum();
+  if(f === 'count') a.simple[i][f] = parseInt(v)||0;
+  else a.simple[i][f] = v;
+}
+
+function renderAccumAdmin(){
+  const a = ensureAccum();
+  const dis = editing?'':' disabled'; const disCls = editing?'':' opacity-40 pointer-events-none';
+  $('toggle-accum').classList.toggle('active', !!a.enabled);
+  $('toggle-accum').classList.toggle('pointer-events-none',!editing); 
+  $('toggle-accum').classList.toggle('opacity-50',!editing);
+  const addBtn = $('accum-add-btn');
+  if(addBtn){
+    addBtn.disabled = !editing;
+    addBtn.classList.toggle('opacity-40', !editing);
+    addBtn.classList.toggle('pointer-events-none', !editing);
+  }
+  
+  const list = $('accum-simple-rules');
+  if(list){
+    list.innerHTML = (a.simple||[]).map((r,i)=>`
+      <div class="flex flex-wrap items-center gap-3 neon-border rounded-xl p-3 bg-white/[0.02]">
+        <div class="flex-1 min-w-[170px] sm:max-w-[220px]">
+          <div class="integrated-info-box flex items-center">
+            <button type="button" onclick="showFieldInfo('Cantidad de compras','Cuando el cliente llegue a esta cantidad exacta de compras registradas, le corresponde este premio.')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </button>
+            <div class="flex items-center gap-1.5 flex-1 px-3 h-full">
+              <span class="text-xs dyn-field-label-accent font-bold shrink-0">Compras:</span>
+              <input type="number" min="1" value="${r.count||0}" class="flex-1 bg-transparent border-0 outline-none text-white font-bold h-full w-full text-sm" ${dis} onchange="updateAccumSimple(${i},'count',this.value)"/>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 min-w-[240px] flex items-center gap-2">
+          <div class="integrated-info-box flex items-center flex-1">
+            <div class="flex items-center gap-1.5 flex-1 px-3 h-full">
+              <span class="text-xs dyn-field-label-primary font-bold shrink-0">Premio:</span>
+              <input type="text" value="${esc(r.reward||'')}" placeholder="Ej: Café gratis, 10% OFF" class="flex-1 bg-transparent border-0 outline-none text-white h-full w-full text-sm font-medium" ${dis} onchange="updateAccumSimple(${i},'reward',this.value)"/>
+            </div>
+          </div>
+          ${renderDescBtnHTML('accum', i, r.desc)}
+          <button onclick="removeAccumSimpleRule(${i})" class="w-12 h-12 rounded-xl btn-dyn-del font-bold flex items-center justify-center transition shrink-0 ${disCls}" ${dis} title="Eliminar regla">🗑</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+/* ======================================================== */
+/* CLIENTES Y REGISTRO DE COMPRAS - ADMIN                   */
+/* ======================================================== */
+let adminCustomers = [], adminPending = [], adminRecentPurchases = [], adminRewardAlerts = [];
+let currentFilter = 'all';
+let selectedPurchaseCustomer = null;
+let pendingPollTimer = null;
+let custPage = 1, custTotal = 0;
+let purPage = 1, purTotal = 0;
+let pendingPage = 1, pendingTotal = 0;
+let claimsPage = 1, claimsTotal = 0, claimsPending = 0, claimsRedeemed = 0;
+let custSearchTimer = null, claimsSearchTimer = null;
+
+function setCustFilter(f){
+  currentFilter = f;
+  ['all','active','pending'].forEach(x => {
+    const el = $('flt-' + x);
+    if(el){
+      el.className = x === f 
+        ? 'px-3 py-1.5 rounded-lg font-bold bg-white/20 text-white transition' 
+        : 'px-3 py-1.5 rounded-lg font-bold bg-white/5 text-white/70 hover:text-white transition';
+    }
+  });
+  custPage = 1;
+  purPage = 1;
+  loadAccumCustomers();
+  loadAdminPurchases();
+}
+
+function onCustSearch(){
+  clearTimeout(custSearchTimer);
+  custSearchTimer = setTimeout(() => {
+    custPage = 1;
+    purPage = 1;
+    loadAccumCustomers();
+    loadAdminPurchases();
+  }, 300);
+}
+
+function goCustPage(p){
+  const totalPages = Math.max(1, Math.ceil(custTotal / LIST_PAGE_SIZE));
+  const next = Math.min(totalPages, Math.max(1, p));
+  if(next === custPage) return;
+  custPage = next;
+  loadAccumCustomers();
+}
+
+function renderCustPagination(){
+  const el = $('accum-cust-pagination');
+  if(!el) return;
+  el.innerHTML = paginationHTML(custPage, custTotal, 'goCustPage');
+}
+
+async function refreshClubData(){
+  await Promise.all([loadAccumCustomers(), loadPendingRegistrations(), loadAdminPurchases()]);
+}
+
+async function loadAccumCustomers(){
+  try {
+    const custBody = $('accum-cust-body');
+    const cards = $('accum-cust-cards');
+    if(custBody) custBody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-white/50">Cargando clientes...</td></tr>';
+    if(cards) cards.innerHTML = '<div class="text-center text-white/50 p-4">Cargando...</div>';
+
+    const q = ($('accum-cust-q')?.value || '').trim();
+    const params = new URLSearchParams({ action: 'admin-list-customers', page: String(custPage), pageSize: String(LIST_PAGE_SIZE) });
+    if(q) params.set('q', q);
+    if(currentFilter !== 'all') params.set('status', currentFilter);
+
+    const res = await getJSON('/api/compras?' + params.toString());
+    adminCustomers = res.items || [];
+    custTotal = res.total || 0;
+    if(res.totalPages && custPage > res.totalPages){ custPage = Math.max(1, res.totalPages); return loadAccumCustomers(); }
+    renderAccumCustomersList();
+    renderCustPagination();
+  } catch(e){
+    if(e.status === 401) sessionExpired();
+    else showToast('⚠️ ' + (e.message || 'Error al cargar clientes'));
+  }
+}
+
+async function loadPendingRegistrations(){
+  try {
+    const params = new URLSearchParams({ action: 'admin-summary', page: String(pendingPage), pageSize: String(LIST_PAGE_SIZE) });
+    const res = await getJSON('/api/compras?' + params.toString());
+    adminPending = res.pending || [];
+    pendingTotal = res.pendingCount || 0;
+    if(res.pendingPage) pendingPage = res.pendingPage;
+    adminRewardAlerts = res.rewardNotifications || [];
+    renderAdminRewardAlerts();
+    const count = res.pendingCount || 0;
+
+    // Update notification badges
+    const headerBadge = $('admin-notify-badge');
+    const notifyCount = $('notify-count');
+    const sideBadge = $('side-badge-pending');
+    const tabBadge = $('tab-badge-pending');
+    const pendingText = $('pending-badge-text');
+
+    if(headerBadge && notifyCount){
+      if(count > 0){
+        headerBadge.classList.remove('hidden');
+        notifyCount.textContent = count;
+      } else {
+        headerBadge.classList.add('hidden');
+      }
+    }
+    if(sideBadge){
+      sideBadge.classList.toggle('hidden', count === 0);
+      sideBadge.textContent = count;
+    }
+    if(tabBadge){
+      tabBadge.classList.toggle('hidden', count === 0);
+      tabBadge.textContent = count;
+    }
+    const subtabPending = $('subtab-badge-pending');
+    if(subtabPending){
+      subtabPending.classList.toggle('hidden', count === 0);
+      subtabPending.textContent = count;
+    }
+    if(pendingText){
+      pendingText.textContent = `${count} en espera`;
+    }
+
+    renderPendingRequestsList();
+    renderPendingPagination();
+  } catch(e){}
+}
+
+function renderAdminRewardAlerts(){
+  const box = $('admin-reward-box');
+  const list = $('reward-alerts-list');
+  const countEl = $('reward-alert-count');
+  const badge = $('admin-reward-badge');
+  const badgeCount = $('reward-badge-count');
+  if(!box || !list) return;
+
+  const count = adminRewardAlerts.length;
+  const subtabRewards = $('subtab-badge-rewards');
+  if(subtabRewards){
+    subtabRewards.classList.toggle('hidden', count === 0);
+    subtabRewards.textContent = count;
+  }
+  if(badge && badgeCount){
+    badge.classList.toggle('hidden', count === 0);
+    badgeCount.textContent = count;
+  }
+  if(countEl) countEl.textContent = `${count} nuevo${count === 1 ? '' : 's'}`;
+
+  if(!count){
+    box.classList.add('hidden');
+    list.innerHTML = '';
+    return;
+  }
+
+  box.classList.remove('hidden');
+  list.innerHTML = adminRewardAlerts.map(n => `
+    <div class="p-3.5 rounded-xl bg-white/[0.04] border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-black text-white text-sm">${esc(n.name || n.whatsapp || 'Cliente')}</span>
+          <span class="text-xs font-mono text-cyan-300">${esc(n.whatsapp || '')}</span>
+        </div>
+        <p class="text-sm font-bold text-emerald-300 mt-0.5">🏆 ${esc(n.reward || 'Premio')} · ${n.count} compras</p>
+        <p class="text-[11px] text-white/50 mt-0.5">Compra ${esc(n.purchaseCode || '')} · ${fmtDate(n.createdAt)}</p>
+      </div>
+      <button onclick="ackAdminReward('${esc(n._id)}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs border border-emerald-500/40 transition">
+        ✔ Visto
+      </button>
+    </div>
+  `).join('');
+}
+
+async function ackAdminReward(id){
+  try {
+    await getJSON('/api/compras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'admin-see-rewards', ids: [id] })
+    });
+    adminRewardAlerts = adminRewardAlerts.filter(n => String(n._id) !== String(id));
+    renderAdminRewardAlerts();
+  } catch(e){ showToast('⚠️ ' + (e.message || 'Error')); }
+}
+
+async function ackAllAdminRewards(){
+  if(!adminRewardAlerts.length) return;
+  try {
+    await getJSON('/api/compras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'admin-see-rewards' })
+    });
+    adminRewardAlerts = [];
+    renderAdminRewardAlerts();
+  } catch(e){ showToast('⚠️ ' + (e.message || 'Error')); }
+}
+
+function openRewardAlerts(){
+  switchTab('accum-customers');
+  switchOpsSubtab('rewards');
+}
+
+let adminReferrals = [];
+let adminReferralStats = { total: 0, activated: 0 };
+
+async function loadAdminReferrals(){
+  try {
+    const tbody = $('referrals-body');
+    const cards = $('referrals-cards');
+    if(tbody) tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-white/50">Cargando historial de referidos...</td></tr>';
+    if(cards) cards.innerHTML = '<div class="text-center text-white/50 p-4">Cargando...</div>';
+    const res = await getJSON('/api/compras?action=admin-list-referrals');
+    adminReferrals = res.items || [];
+    adminReferralStats = res.stats || { total: 0, activated: 0 };
+    const kpiEl = $('ref-kpi-counts');
+    if(kpiEl) kpiEl.textContent = `${adminReferralStats.activated} activos / ${adminReferralStats.total} total`;
+    renderAdminReferralsList();
+  } catch(e){
+    if(e.status === 401) sessionExpired();
+    else showToast('⚠️ ' + (e.message || 'Error al cargar referidos'));
+  }
+}
+
+function renderAdminReferralsList(){
+  const tbody = $('referrals-body');
+  const cards = $('referrals-cards');
+  if(!tbody || !cards) return;
+  if(!adminReferrals.length){
+    const emptyMsg = 'Todavía no hay invitaciones registradas. Los clientes pueden invitar amigos compartiendo su enlace desde "Mis Compras".';
+    tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-white/50">${emptyMsg}</td></tr>`;
+    cards.innerHTML = `<div class="p-6 rounded-2xl bg-white/[0.03] border border-white/10 text-center text-xs text-white/50">${emptyMsg}</div>`;
+    return;
+  }
+  tbody.innerHTML = adminReferrals.map(r => {
+    const isAct = r.status === 'active';
+    const statusBadge = isAct
+      ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-green-400 bg-green-500/10 px-2.5 py-0.5 rounded-full border border-green-500/30">✔ Activo en local</span>'
+      : '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">⏳ Pendiente de alta</span>';
+    const rewardBadge = r.referralProcessed
+      ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-300 bg-pink-500/15 px-2.5 py-0.5 rounded-full border border-pink-500/30">🎁 +1 Compra bonificada</span>'
+      : isAct
+        ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/30">✔ Procesado</span>'
+        : '<span class="text-xs text-white/40">Se otorga al dar de alta</span>';
+    return `<tr class="border-t border-white/10">
+      <td class="p-3.5">
+        <div class="font-bold text-white">${esc(r.referrerName || r.referrerWhatsapp)}</div>
+        <div class="text-xs font-mono text-cyan-300">${esc(r.referrerWhatsapp)}</div>
+      </td>
+      <td class="p-3.5">
+        <div class="font-bold text-white">${esc(r.referredName || r.referredWhatsapp)}</div>
+        <div class="text-xs font-mono text-cyan-300">${esc(r.referredWhatsapp)}</div>
+      </td>
+      <td class="p-3.5">${statusBadge}</td>
+      <td class="p-3.5">${rewardBadge}</td>
+      <td class="p-3.5 text-xs text-white/60 whitespace-nowrap">${fmtDate(r.createdAt)}</td>
+    </tr>`;
+  }).join('');
+
+  cards.innerHTML = adminReferrals.map(r => {
+    const isAct = r.status === 'active';
+    const statusBadge = isAct
+      ? '<span class="text-[10px] font-bold text-green-400 bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/30">✔ Activo</span>'
+      : '<span class="text-[10px] font-bold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">⏳ Pendiente</span>';
+    return `<div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-xs text-white/50">Referente:</p>
+          <p class="text-sm font-bold text-white truncate">${esc(r.referrerName || r.referrerWhatsapp)}</p>
+        </div>
+        ${statusBadge}
+      </div>
+      <div class="pt-1 border-t border-white/10 flex items-center justify-between text-xs">
+        <div>
+          <span class="text-white/50">Invitó a: </span>
+          <span class="font-bold text-cyan-300">${esc(r.referredName || r.referredWhatsapp)}</span>
+        </div>
+        <span class="text-white/40 text-[10px]">${fmtDate(r.createdAt)}</span>
+      </div>
+      <div class="text-xs text-pink-300 font-bold bg-pink-500/10 px-2.5 py-1 rounded-lg border border-pink-500/20">
+        ${r.referralProcessed ? '🎁 +1 Compra bonificada otorgada' : '⏳ Beneficio pendiente de activación'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function goPendingPage(p){
+  const totalPages = Math.max(1, Math.ceil(pendingTotal / LIST_PAGE_SIZE));
+  const next = Math.min(totalPages, Math.max(1, p));
+  if(next === pendingPage) return;
+  pendingPage = next;
+  loadPendingRegistrations();
+}
+
+function renderPendingPagination(){
+  const el = $('pending-pagination');
+  if(!el) return;
+  el.innerHTML = paginationHTML(pendingPage, pendingTotal, 'goPendingPage');
+}
+
+function renderPendingRequestsList(){
+  const container = $('pending-requests-list');
+  if(!container) return;
+
+  const activePending = adminPending.filter(p => !p.isExpired);
+  if(activePending.length === 0){
+    container.innerHTML = `
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 text-center text-xs text-white/50">
+        ✓ No hay clientes esperando alta en este momento.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = activePending.map(p => {
+    const sec = p.remainingSeconds || 0;
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    const timerStr = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+    return `
+      <div class="dyn-primary-card p-4 rounded-2xl transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="dyn-primary-soft px-2.5 py-1 rounded-lg font-mono font-black text-sm tracking-wider">
+              ${esc(p.activationCode || 'ACT-????')}
+            </span>
+            <span class="font-black text-white text-base">
+              ${esc(p.name || 'Sin nombre')}
+            </span>
+            <span class="text-xs dyn-text-secondary font-bold">
+              ⏱ ${timerStr}
+            </span>
+          </div>
+          <div class="text-xs text-white/60 flex items-center gap-2">
+            <span>WhatsApp: <strong class="text-white">${esc(p.whatsapp)}</strong></span>
+            <a href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener" class="dyn-text-accent hover:underline">💬 Chatear</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            onclick="adminActivateCustomer('${p._id}', '${p.whatsapp}', '${esc(p.activationCode)}')"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 font-black text-white text-sm shadow-[0_0_15px_rgba(16,185,129,0.4)] hover:scale-105 active:scale-95 transition flex items-center justify-center gap-1.5"
+          >
+            <span>✔</span> <span>Dar de Alta</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// 1-Click Activate: immediately activates user and pops up "Registrar Compra"
+async function adminActivateCustomer(id, wp, code){
+  try {
+    showToast('Activando cliente...');
+    const res = await getJSON('/api/compras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'admin-activate', customerId: id, whatsapp: wp, code })
+    });
+
+    if(res.ok){
+      showToast('✅ Cliente dado de alta. Abriendo registro de compra...', 'success');
+      // Reload lists
+      await refreshClubData();
+      // Automatically open "Registrar Compra" modal pre-filled for this customer
+      openNewPurchaseModal(res.customer);
+    } else {
+      showToast('⚠️ ' + (res.error || 'Error'));
+    }
+  } catch(e){
+    showToast('⚠️ ' + (e.message || 'Error al activar'));
+  }
+}
+
+function renderAccumCustomersList(){
+  const rows = adminCustomers;
+  const body = $('accum-cust-body');
+  const cards = $('accum-cust-cards');
+  if(!body && !cards) return;
+
+  if(!rows.length){
+    if(body) body.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-white/50">No se encontraron clientes</td></tr>';
+    if(cards) cards.innerHTML = '<div class="text-center text-white/50 p-6">No se encontraron clientes</div>';
+    return;
+  }
+
+  // Desktop table
+  if(body){
+    body.innerHTML = rows.map(c => {
+      const isActive = c.status === 'active';
+      const statusBadge = isActive
+        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-500/20 text-green-300 font-bold text-xs border border-green-500/40">● Activo</span>'
+        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 font-bold text-xs border border-yellow-500/40">⏳ Pendiente (${esc(c.activationCode || '')})</span>`;
+
+      return `
+        <tr class="border-t border-white/10 hover:bg-white/[0.03] transition">
+          <td class="p-3.5">
+            <p class="font-bold text-white">${esc(c.name || 'Sin nombre')}</p>
+            <p class="text-[11px] font-mono text-cyan-300">${esc(c.cardId || 'Sin tarjeta')}</p>
+          </td>
+          <td class="p-3.5 font-mono text-white/80">${esc(c.whatsapp || '')}</td>
+          <td class="p-3.5">${statusBadge}</td>
+          <td class="p-3.5 font-bold text-white">${c.purchasesCount || 0}</td>
+          <td class="p-3.5 font-black text-cyan-300">$${Number(c.totalSpent || 0).toLocaleString('es-AR')}</td>
+          <td class="p-3.5 text-right space-x-1.5 whitespace-nowrap">
+            ${!isActive ? `
+              <button
+                onclick="adminActivateCustomer('${c._id}','${c.whatsapp}','${esc(c.activationCode)}')"
+                class="px-3 py-1 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-300 font-bold text-xs border border-green-500/40 transition"
+              >
+                ✔ Dar de alta
+              </button>
+            ` : `
+              <button
+                data-customer-id="${esc(c._id)}"
+                onclick="openNewPurchaseModalById(this.dataset.customerId)"
+                class="dyn-primary-soft px-3 py-1 rounded-lg font-bold text-xs transition"
+              >
+                🛒 <span class="text-white">+</span> Compra
+              </button>
+              <button
+                data-customer-id="${esc(c._id)}"
+                onclick="openCustomerPurchasesModal(this.dataset.customerId)"
+                class="dyn-btn-neutral px-2.5 py-1 rounded-lg font-bold text-xs transition"
+              >
+                👁 Ver (${c.purchasesCount || 0})
+              </button>
+            `}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Mobile cards
+  if(cards){
+    cards.innerHTML = rows.map(c => {
+      const isActive = c.status === 'active';
+      return `
+        <div class="neon-border rounded-2xl p-4 bg-white/[0.03] space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-black text-base text-white">${esc(c.name || 'Sin nombre')}</p>
+              <p class="text-xs font-mono text-cyan-300">${esc(c.whatsapp)} · ${esc(c.cardId || '')}</p>
+            </div>
+            ${isActive 
+              ? '<span class="px-2 py-0.5 rounded-full bg-green-500/20 text-green-300 font-bold text-xs">Activo</span>'
+              : `<span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 font-bold text-xs">Pendiente ${esc(c.activationCode||'')}</span>`}
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-white/70 py-1 border-y border-white/10">
+            <span>Compras: <strong class="text-white">${c.purchasesCount || 0}</strong></span>
+            <span>Total: <strong class="text-cyan-300">$${Number(c.totalSpent||0).toLocaleString('es-AR')}</strong></span>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            ${!isActive ? `
+              <button
+                onclick="adminActivateCustomer('${c._id}','${c.whatsapp}','${esc(c.activationCode)}')"
+                class="w-full h-10 rounded-xl bg-green-500/20 text-green-300 font-bold text-xs border border-green-500/40"
+              >
+                ✔ Dar de alta
+              </button>
+            ` : `
+              <button
+                data-customer-id="${esc(c._id)}"
+                onclick="openNewPurchaseModalById(this.dataset.customerId)"
+                class="dyn-primary-soft flex-1 h-10 rounded-xl font-bold text-xs"
+              >
+                🛒 <span class="text-white">+</span> Registrar Compra
+              </button>
+              <button
+                data-customer-id="${esc(c._id)}"
+                onclick="openCustomerPurchasesModal(this.dataset.customerId)"
+                class="dyn-btn-neutral px-3 h-10 rounded-xl text-xs font-bold"
+              >
+                👁 Ver (${c.purchasesCount||0})
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+/* ======================================================== */
+/* MODAL: REGISTRAR COMPRA                                  */
+/* ======================================================== */
+function openNewPurchaseModalById(id){
+  const cust = adminCustomers.find(c => String(c._id) === String(id));
+  openNewPurchaseModal(cust);
+}
+
+function openNewPurchaseModal(customer = null){
+  selectedPurchaseCustomer = customer;
+  const modal = $('modal-register-purchase');
+  const infoBox = $('modal-pur-client-info');
+  const selectWrap = $('modal-pur-client-select-wrap');
+
+  // Format current local date YYYY-MM-DD HH:mm
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  $('modal-pur-date').value = `${y}-${m}-${d} ${hh}:${mm}`;
+  $('modal-pur-detail').value = '';
+  $('modal-pur-amount').value = '';
+
+  if(customer){
+    infoBox.classList.remove('hidden');
+    selectWrap.classList.add('hidden');
+    $('modal-pur-name').textContent = customer.name || 'Cliente';
+    $('modal-pur-wp').textContent = `WhatsApp: ${customer.whatsapp}`;
+    $('modal-pur-status').textContent = customer.status === 'active' ? 'Activo' : 'Pendiente';
+  } else {
+    infoBox.classList.add('hidden');
+    selectWrap.classList.remove('hidden');
+    $('modal-pur-wp-input').value = '';
+    $('modal-pur-name-input').value = '';
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeRegisterPurchaseModal(){
+  const modal = $('modal-register-purchase');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  selectedPurchaseCustomer = null;
+}
+
+async function submitAdminPurchase(e){
+  if(e) e.preventDefault();
+  const date = $('modal-pur-date').value.trim();
+  const detail = $('modal-pur-detail').value.trim();
+  const amount = $('modal-pur-amount').value.trim();
+
+  let wp = '';
+  let name = '';
+  let customerId = null;
+
+  if(selectedPurchaseCustomer){
+    wp = selectedPurchaseCustomer.whatsapp;
+    name = selectedPurchaseCustomer.name;
+    customerId = selectedPurchaseCustomer._id;
+  } else {
+    wp = $('modal-pur-wp-input').value.trim();
+    name = $('modal-pur-name-input').value.trim();
+    if(!wp){
+      showToast('Ingresá el WhatsApp del cliente');
+      return;
+    }
+  }
+
+  if(!date){
+    showToast('La fecha de compra es obligatoria');
+    return;
+  }
+
+  const btn = $('modal-pur-submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Guardando compra...';
+
+  try {
+    const res = await getJSON('/api/compras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'admin-register-purchase',
+        whatsapp: wp,
+        name,
+        customerId,
+        date,
+        detail,
+        amount
+      })
+    });
+
+    if(res.ok){
+      closeRegisterPurchaseModal();
+      const unlocked = Array.isArray(res.unlockedRewards) ? res.unlockedRewards : [];
+      if(unlocked.length){
+        const detail = unlocked.map(r => `${r.reward} (${r.count} compras)`).join(' · ');
+        showToast(`🏆 ¡${res.purchase.name || res.purchase.whatsapp} alcanzó un premio! ${detail}`, 'success', 8000);
+      } else {
+        showToast(`✅ Compra ${res.purchase.code} registrada para ${res.purchase.name || res.purchase.whatsapp}`, 'success');
+      }
+      await refreshClubData();
+    } else {
+      showToast('⚠️ ' + (res.error || 'Error al guardar'));
+    }
+  } catch(err){
+    showToast('⚠️ ' + (err.message || 'Error al registrar compra'));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 Guardar Compra';
+  }
+}
+
+/* ======================================================== */
+/* MODAL: VER COMPRAS DE UN CLIENTE                         */
+/* ======================================================== */
+function openCustomerPurchasesModal(id){
+  const cust = adminCustomers.find(c => String(c._id) === String(id));
+  if(!cust) return;
+
+  $('cust-pur-modal-title').textContent = `Compras de ${cust.name || cust.whatsapp}`;
+  $('cust-pur-modal-sub').textContent = `WhatsApp: ${cust.whatsapp} · Tarjeta: ${cust.cardId || '-'}`;
+
+  const listEl = $('cust-pur-modal-list');
+  const purchases = cust.purchases || [];
+
+  if(!purchases.length){
+    listEl.innerHTML = '<div class="p-6 text-center text-white/50 text-sm">Este cliente aún no tiene compras registradas.</div>';
+    $('cust-pur-modal-total').textContent = 'Total: $0 (0 compras)';
+  } else {
+    let sum = 0;
+    listEl.innerHTML = purchases.map(p => {
+      const amt = Number(p.amount) || 0;
+      sum += amt;
+      return `
+        <div class="dyn-surface p-3.5 rounded-xl flex items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-black dyn-text-primary">${esc(p.code || 'CP-????')}</span>
+              <span class="text-white/80 font-bold">📅 ${esc(p.date || '')}</span>
+            </div>
+            <p class="text-white/70 mt-1">${esc(p.detail || 'Sin detalle')}</p>
+          </div>
+          <div class="text-right">
+            ${amt > 0 ? `<p class="font-black text-sm text-green-300">$${amt.toLocaleString('es-AR')}</p>` : '<p class="text-white/40 italic">Sin monto</p>'}
+            <button onclick="deleteAdminPurchase('${p._id}', '${p.code}')" class="text-[11px] text-red-400 hover:text-red-300 transition mt-1">
+              🗑 Eliminar
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    $('cust-pur-modal-total').textContent = `Total: $${sum.toLocaleString('es-AR')} (${purchases.length} compras)`;
+  }
+
+  const modal = $('modal-customer-purchases');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeCustomerPurchasesModal(){
+  const modal = $('modal-customer-purchases');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+async function deleteAdminPurchase(id, code){
+  if(!confirm(`¿Eliminar la compra ${code}?`)) return;
+  try {
+    const res = await getJSON('/api/compras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'admin-delete-purchase', id, code })
+    });
+    if(res.ok){
+      showToast('✅ Compra eliminada', 'success');
+      closeCustomerPurchasesModal();
+      refreshClubData();
+    }
+  } catch(e){
+    showToast('⚠️ ' + e.message);
+  }
+}
+
+/* ======================================================== */
+/* HISTORIAL DE COMPRAS RECIENTES                           */
+/* ======================================================== */
+async function loadAdminPurchases(){
+  try {
+    const q = ($('accum-cust-q')?.value || '').trim();
+    const params = new URLSearchParams({ action: 'admin-list-purchases', page: String(purPage), pageSize: String(LIST_PAGE_SIZE) });
+    if(q) params.set('q', q);
+    if(currentFilter !== 'all') params.set('status', currentFilter);
+    const res = await getJSON('/api/compras?' + params.toString());
+    adminRecentPurchases = res.items || [];
+    purTotal = res.total || 0;
+    if(res.totalPages && purPage > res.totalPages){ purPage = Math.max(1, res.totalPages); return loadAdminPurchases(); }
+    renderAdminRecentPurchases();
+    renderPurPagination();
+  } catch(e){}
+}
+
+function goPurPage(p){
+  const totalPages = Math.max(1, Math.ceil(purTotal / LIST_PAGE_SIZE));
+  const next = Math.min(totalPages, Math.max(1, p));
+  if(next === purPage) return;
+  purPage = next;
+  loadAdminPurchases();
+}
+
+function renderPurPagination(){
+  const el = $('recent-purchases-pagination');
+  if(!el) return;
+  el.innerHTML = paginationHTML(purPage, purTotal, 'goPurPage');
+}
+
+function renderAdminRecentPurchases(){
+  const el = $('recent-purchases-list');
+  if(!el) return;
+
+  if(!adminRecentPurchases.length){
+    const q = ($('accum-cust-q')?.value || '').trim();
+    const filtered = q || currentFilter !== 'all';
+    el.innerHTML = `<div class="text-xs text-white/50 p-2">${filtered ? 'No se encontraron compras con ese filtro.' : 'Sin compras registradas aún.'}</div>`;
+    return;
+  }
+
+  el.innerHTML = adminRecentPurchases.map(p => {
+    const amtStr = p.amount ? `$${Number(p.amount).toLocaleString('es-AR')}` : 'Monto no esp.';
+    return `
+      <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3 text-xs">
+        <div>
+          <span class="font-mono font-bold text-pink-300">${esc(p.code || '')}</span> · 
+          <span class="font-bold text-white">${esc(p.name || p.whatsapp)}</span> · 
+          <span class="text-white/60">${esc(p.date || '')}</span>
+          <p class="text-white/70 text-[11px] truncate max-w-xs mt-0.5">${esc(p.detail || '')}</p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="font-black text-cyan-300">${esc(amtStr)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAll(){
+  // Order: Página, Negocio, Compras, Ruleta, Ofertas
+  renderSectionsAdmin();
+  applyBranding(config);
+  applyTheme(config);
+  document.title = 'Administración | ' + brandName(config);
+  const b = config.business;
+  $('tenant-name').value = b.name; $('tenant-slogan').value = b.slogan; $('tenant-phone').value = b.phone;
+  if(typeof validateBusinessPhone === 'function') validateBusinessPhone(b.phone);
+  $('tenant-address').value = b.address; $('tenant-address-note').value = b.addressNote || ''; $('tenant-logo').value = b.logo;
+  if($('tenant-card-prefix')) $('tenant-card-prefix').value = b.cardPrefix || 'GABY';
+  if($('tenant-favicon-text')) $('tenant-favicon-text').value = b.faviconText || '';
+  if($('tenant-favicon-url')) $('tenant-favicon-url').value = b.faviconUrl || '';
+  const lock = !editing;
+  ['tenant-name','tenant-slogan','tenant-phone','tenant-address','tenant-address-note','tenant-logo','tenant-card-prefix','tenant-favicon-text','tenant-favicon-url'].forEach(id => {
+    const el = $(id);
+    if(el){
+      el.disabled = lock;
+      el.classList.toggle('opacity-50', lock);
+    }
+  });
+  renderStyleAdmin();
+  renderAccumAdmin();
+  renderRoulette();
+  renderSegments();
+  renderActionBar();
+}
+
+init();
+</script>
+</body>
+</html>

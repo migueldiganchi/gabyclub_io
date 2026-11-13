@@ -1,0 +1,7 @@
+{
+  "name": "Gaby Club",
+  "description": "Gaby Club by Ga.Audaz - Club de beneficios con videos, soluciones para emprendedores, tarjeta virtual, registro de compras y ruleta de premios",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

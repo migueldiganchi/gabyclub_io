@@ -1,0 +1,16 @@
+{
+  "name": "gaby-club",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "echo 'No build step required for static assets'",
+    "lint": "node --check dev.js lib/*.js api/*.js scripts/*.js",
+    "dev": "node dev.js",
+    "start": "node dev.js",
+    "hash": "node scripts/hash.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.8.0"
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Acumular puntos | Club10</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#0A0118] via-[#1A0B2E] to-[#0A0118] text-white">
+<div id="loader" aria-hidden="true"><div class="lw"><div class="lw-wheel"></div></div></div>
+<main class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md space-y-4">
+    <div class="text-center">
+      <h1 class="text-3xl font-black text-glow">💎 Acumular puntos</h1>
+      <p class="text-sm text-cyan-300 mt-1">Club10</p>
+    </div>
+    <div id="qr-info" class="neon-border rounded-3xl p-6 space-y-4 hidden">
+      <div class="text-center">
+        <p class="text-xs text-white/60">Código QR</p>
+        <p id="qr-code" class="text-2xl font-black tracking-widest mt-1"></p>
+        <p id="qr-amount" class="text-lg text-cyan-300 mt-2 hidden"></p>
+      </div>
+      <div id="step-assoc" class="space-y-3">
+        <p class="text-sm text-center text-white/80">Completá tus datos para vincular esta compra a tu cuenta</p>
+        <input id="cust-name" type="text" placeholder="Nombre y apellido" class="segment-input w-full px-4 rounded-xl text-white"/>
+        <input id="cust-wp" type="tel" placeholder="WhatsApp (con código de área)" class="segment-input w-full px-4 rounded-xl text-white"/>
+        <button onclick="associateQR()" class="w-full h-12 rounded-full btn-spin font-black text-white">Vincular compra</button>
+      </div>
+      <div id="step-wait" class="hidden text-center space-y-3">
+        <div class="text-4xl">⏳</div>
+        <p class="font-bold">Esperando aprobación del local</p>
+        <p class="text-sm text-white/60">En cuanto el dueño apruebe la compra, se sumarán los puntos</p>
+        <button onclick="checkStatus()" class="px-4 py-2 rounded-full bg-white/10 text-sm">Actualizar estado</button>
+      </div>
+      <div id="step-done" class="hidden text-center space-y-3">
+        <div class="text-5xl">✅</div>
+        <p class="font-black text-xl">¡Puntos sumados!</p>
+        <p id="done-msg" class="text-white/80"></p>
+        <a href="/" class="inline-block px-6 py-2 rounded-full bg-white/10">Volver al inicio</a>
+      </div>
+    </div>
+    <div id="qr-error" class="neon-border rounded-3xl p-6 text-center hidden">
+      <p id="err-msg" class="text-pink-400"></p>
+      <a href="/" class="inline-block mt-4 px-6 py-2 rounded-full bg-white/10">Volver al inicio</a>
+    </div>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script>
+const $ = id=>document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const qrCode = (params.get('qr')||'').toUpperCase();
+let statusTimer=null;
+async function init(){
+  try{
+    if(!qrCode){ showErr('Código QR no válido'); hideLoader(); return; }
+    $('qr-code').textContent = qrCode;
+    const d = await getJSON('/api/accumulation/qr/status?code='+encodeURIComponent(qrCode));
+    $('qr-info').classList.remove('hidden');
+    if(d.qr?.amount && d.qr.amount>0){ $('qr-amount').textContent = '$'+d.qr.amount; $('qr-amount').classList.remove('hidden'); }
+    if(d.qr?.status==='completed'){ showDone(d.qr); }
+    else if(d.qr?.status==='awaiting_approval'){ showWait(); startPoll(); }
+    else if(d.qr?.status==='pending'){ $('step-assoc').classList.remove('hidden'); }
+    else { showErr(d.qr?.status==='expired'?'QR vencido':d.qr?.status==='cancelled'?'QR cancelado':'QR no disponible'); }
+  }catch(e){ showErr(e.message||'Error al cargar QR'); }
+  hideLoader();
+}
+async function associateQR(){
+  try{
+    const d = await getJSON('/api/accumulation/qr/associate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:qrCode,name:$('cust-name').value,whatsapp:$('cust-wp').value})});
+    $('step-assoc').classList.add('hidden');
+    if(d.status==='awaiting_approval'){ showWait(); startPoll(); } else { checkStatus(); }
+  }catch(e){ showToast?showToast('⚠️ '+e.message):alert(e.message); }
+}
+function showWait(){ $('step-wait').classList.remove('hidden'); }
+function startPoll(){ if(statusTimer)clearInterval(statusTimer); statusTimer=setInterval(checkStatus,4000); }
+async function checkStatus(){
+  try{
+    const d = await getJSON('/api/accumulation/qr/status?code='+encodeURIComponent(qrCode));
+    if(d.qr?.status==='completed'){ if(statusTimer)clearInterval(statusTimer); $('step-wait').classList.add('hidden'); showDone(d.qr); }
+    else if(d.qr?.status==='expired'){ if(statusTimer)clearInterval(statusTimer); showErr('QR vencido'); }
+    else if(d.qr?.status==='cancelled'){ if(statusTimer)clearInterval(statusTimer); showErr('QR cancelado'); }
+  }catch(e){}
+}
+function showDone(qr){
+  $('step-assoc').classList.add('hidden'); $('step-wait').classList.add('hidden');
+  $('step-done').classList.remove('hidden');
+  $('done-msg').textContent = qr.pointsEarned ? '+'+qr.pointsEarned+' puntos sumados' : 'Compra aprobada';
+}
+function showErr(m){ $('qr-error').classList.remove('hidden'); $('err-msg').textContent=m; }
+init();
+</script>
+</body>
+</html>
