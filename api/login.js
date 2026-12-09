@@ -11,10 +11,13 @@ module.exports = async (req, res) => {
   const t = tries.get(who) || { n: 0, until: 0 };
   if (t.until > Date.now()) return json(res, 429, { error: 'Demasiados intentos erróneos. Probá en unos minutos.' });
 
-  const pw = String(body(req).password || '').trim().slice(0, 200);
-  const plain = (process.env.ADMIN_PASSWORD || '').trim();
-  const ok = (process.env.ADMIN_PASSWORD_HASH && verifyPassword(pw, process.env.ADMIN_PASSWORD_HASH.trim())) ||
-             (plain && pw === plain);
+  const rawPw = body(req)?.password;
+  const pw = typeof rawPw === 'string' ? rawPw.trim().slice(0, 200) : '';
+  const hash = (process.env.ADMIN_PASSWORD_HASH || '').trim();
+  if (!hash) {
+    return json(res, 503, { error: 'Falta configurar ADMIN_PASSWORD_HASH en el servidor.' });
+  }
+  const ok = pw.length > 0 && verifyPassword(pw, hash);
 
   if (ok) {
     tries.delete(who);
