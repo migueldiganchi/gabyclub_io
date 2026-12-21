@@ -39,8 +39,8 @@ function applyTheme(c){
   const s = c.style;
   const r = document.documentElement.style;
   const primary = s.primary || '#171513';
-  const secondary = s.secondary || '#CB8A6B';
-  const accent = s.accent || '#A66C52';
+  const secondary = s.secondary || '#E13D82';
+  const accent = s.accent || '#8849C7';
   const bg = s.bg || '#F3EEE5';
   const bgAlt = s.bgAlt || '#EEE5D9';
 
@@ -119,9 +119,9 @@ function applyTheme(c){
 }
 
 function generateFaviconSvg(c){
-  const name = typeof brandName === 'function' ? brandName(c) : 'Gaby Club';
+  const name = typeof brandName === 'function' ? brandName(c) : 'Gaby Audaz Club';
   const rawText = (c?.business?.faviconText || '').trim().toUpperCase();
-  const initials = rawText || (typeof brandInitials === 'function' ? brandInitials(name) : 'FC');
+  const initials = rawText || (typeof brandInitials === 'function' ? brandInitials(name) : 'GA');
   const p = c?.style?.primary || '#FF006E';
   const sec = c?.style?.secondary || '#FF6B35';
   const a = c?.style?.accent || '#00D9FF';
@@ -217,7 +217,7 @@ function getMapEmbedSrc(contact){
   const q = (contact.query || '').trim();
   return q ? `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed` : '';
 }
-const BRAND_FALLBACK = 'Gaby Club';
+const BRAND_FALLBACK = 'Gaby Audaz Club';
 function brandName(c){
   const n = c && c.business ? c.business.name : '';
   return (typeof n === 'string' && n.trim()) ? n.trim() : BRAND_FALLBACK;
@@ -248,21 +248,21 @@ function vcardLogoHTML(c, extraClass = '', id = ''){
   const name = brandName(c);
   const idAttr = id ? ` id="${esc(id)}"` : '';
   if(src){
-    return `<div${idAttr} class="vcard-logo-badge w-7 h-7 sm:w-8 sm:h-8 overflow-hidden shadow-md flex items-center justify-center shrink-0 ${extraClass}" style="background: var(--logo-bg, var(--gradient-hero)); border-radius: var(--logo-radius, 0.75rem); border: 1px solid rgba(255,255,255,0.35);" title="${esc(name)}">
-      <img src="${esc(src)}" alt="${esc(name)}" class="w-full h-full object-cover"/>
+    return `<div${idAttr} class="vcard-logo-badge w-8 h-8 sm:w-9 sm:h-9 overflow-hidden shadow-md flex items-center justify-center shrink-0 ${extraClass}" title="${esc(name)}">
+      <img src="${esc(src)}" alt="${esc(name)}" class="w-full h-full object-contain p-1"/>
     </div>`;
   }
   return `<span${idAttr} class="inline-block w-2.5 h-2.5 rounded-full animate-pulse shrink-0 ${extraClass}" style="background: var(--primary, #FF006E); box-shadow: 0 0 8px var(--primary, #FF006E);" title="${esc(name)}"></span>`;
 }
 function brandHTML(name){
-  const w = (String(name || '').trim() || BRAND_FALLBACK).toUpperCase().split(/\s+/);
-  return esc(w[0]) + (w.length > 1 ? ` <span class="brand-word-2" style="color: var(--secondary, var(--orange, #FF6B35)); background: transparent; text-shadow: none;">${esc(w.slice(1).join(' '))}</span>` : '');
+  const w = (String(name || '').trim() || BRAND_FALLBACK).split(/\s+/);
+  return esc(w[0]) + (w.length > 1 ? ` <span class="brand-word-2" style="color: var(--secondary, var(--orange, #E13D82)); background: transparent; text-shadow: none;">${esc(w.slice(1).join(' '))}</span>` : '');
 }
 function logoInner(c, textClass){
   const src = brandLogoSrc(c);
   const name = brandName(c);
   return src
-    ? `<img src="${esc(src)}" alt="${esc(name)}" class="w-full h-full object-cover"/>`
+    ? `<img src="${esc(src)}" alt="${esc(name)}" class="w-full h-full object-contain"/>`
     : `<span class="font-black text-white ${textClass}" style="text-shadow: 0 2px 8px rgba(0,0,0,0.6);">${esc(brandInitials(name))}</span>`;
 }
 function brandText(text, c){
@@ -294,6 +294,8 @@ function normalizeWhatsAppNumber(raw) {
   clean = clean.replace(/\D/g, '');
   if (!clean) return '';
   if (clean.startsWith('00')) clean = clean.slice(2);
+  if (clean.startsWith('34') && clean.length === 11) return clean;
+  if (clean.length === 9 && /^[6789]/.test(clean)) return '34' + clean;
   if (clean.startsWith('549') && clean.length >= 12) return clean;
   if (clean.startsWith('54') && clean.length === 12) return '549' + clean.slice(2);
   if (clean.startsWith('0')) clean = clean.slice(1);
@@ -308,6 +310,10 @@ function normalizeWhatsAppNumber(raw) {
 function formatWhatsAppDisplay(raw) {
   const norm = normalizeWhatsAppNumber(raw);
   if (!norm) return raw || '';
+  if (norm.startsWith('34') && norm.length === 11) {
+    const rest = norm.slice(2);
+    return `+34 ${rest.slice(0, 3)} ${rest.slice(3, 6)} ${rest.slice(6)}`;
+  }
   if (norm.startsWith('549') && norm.length === 13) {
     const rest = norm.slice(3);
     if (rest.startsWith('11')) {

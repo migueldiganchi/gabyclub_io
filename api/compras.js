@@ -523,8 +523,8 @@ module.exports = async (req, res) => {
       // Date is mandatory
       if (!date) {
         // Default to current date/time in local format if blank
-        // Server runs in UTC on Vercel; store the local time of the shop (Argentina)
-        date = new Date().toLocaleString('sv-SE', { timeZone: 'America/Argentina/Cordoba' }).slice(0, 16);
+        // Server runs in UTC on Vercel; store the local time of the offices (Fuensalida, Toledo, España)
+        date = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).slice(0, 16);
       }
 
       // Find customer
@@ -593,6 +593,7 @@ module.exports = async (req, res) => {
             whatsapp: cust.whatsapp,
             name: cust.name,
             count: rule.count,
+            icon: rule.icon || '🎁',
             reward: rule.reward,
             purchaseCode,
             createdAt: new Date(),

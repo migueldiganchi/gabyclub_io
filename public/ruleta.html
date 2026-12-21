@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#F3EEE5"/>
-<title>Ruleta creativa | Gaby Club</title>
+<title>Ruleta de Premios | Gaby Audaz Club</title>
 <link rel="icon" type="image/png" href="/assets/logo-ga.png"/>
 <link rel="apple-touch-icon" href="/assets/logo-ga.png"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>
 try{
@@ -81,6 +81,11 @@ try{
       <div class="pointer-arrow"><div class="pointer-arrow-inner"></div></div>
     </div>
 
+    <div class="w-full max-w-xl text-center rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 border" style="background: rgba(255,255,255,0.68); border-color: rgba(225,61,130,0.32);">
+      <p class="text-[11px] font-extrabold uppercase tracking-[0.14em]" style="color: var(--ga-pink, #D6287C);">Cómo participar en la ruleta</p>
+      <p class="text-xs sm:text-sm font-semibold mt-0.5" style="color: var(--ga-text, #171513);">🤝 Invitá a un amigo a <strong>Gaby Audaz Club</strong> y <strong>Gaby te habilita 1 tiro</strong> para ganar uno de los 10 premios individuales.</p>
+    </div>
+
     <div class="relative flex items-center justify-center w-full max-w-2xl">
       <div class="relative wheel-shadow">
         <canvas id="wheel" width="500" height="500" class="max-w-full h-auto"></canvas>
@@ -139,14 +144,14 @@ try{
           </div>
           <div>
             <label for="claim-wa" class="block text-[11px] sm:text-xs text-cyan-300 font-bold mb-1">WhatsApp</label>
-            <input id="claim-wa" type="tel" maxlength="20" placeholder="Ej: 385 1234567 (con código de área)" autocomplete="tel" class="segment-input w-full px-3.5 sm:px-4 rounded-xl text-white font-bold text-sm sm:text-base box-border"/>
+            <input id="claim-wa" type="tel" maxlength="20" placeholder="Ej: +34 614 608 721" autocomplete="tel" class="segment-input w-full px-3.5 sm:px-4 rounded-xl text-white font-bold text-sm sm:text-base box-border"/>
           </div>
         </div>
         <p id="claim-error" class="text-xs sm:text-sm text-pink-400 mt-2.5 sm:mt-3 hidden font-semibold px-2 py-1.5 rounded-lg bg-pink-500/10 border border-pink-500/20"></p>
         
         <div class="pt-5 pb-1 flex flex-col items-center w-full">
-          <div class="w-full px-1 py-1">
-            <button id="claim-btn" onclick="submitClaim()" class="w-full h-12 sm:h-13 rounded-full btn-spin font-black text-white text-sm sm:text-base flex items-center justify-center gap-2"><span>🎁</span> Reclamar premio</button>
+          <div class="px-1 py-1 flex justify-center">
+            <button id="claim-btn" onclick="submitClaim()" class="px-8 h-12 sm:h-13 rounded-full btn-spin font-bold text-white text-sm sm:text-base inline-flex items-center justify-center gap-2"><span>🎁</span><span>Reclamar premio</span></button>
           </div>
           <button type="button" onclick="closeWinner()" class="mt-3 text-xs sm:text-sm text-white/50 hover:text-white transition py-1.5 block mx-auto font-medium">Reclamar más tarde</button>
         </div>
@@ -167,10 +172,10 @@ try{
         </div>
 
         <div class="pt-5 pb-1 flex flex-col items-center w-full gap-3">
-          <div class="w-full px-1 py-1">
-            <a id="wa-send" target="_blank" rel="noopener" class="hidden w-full h-12 sm:h-13 rounded-full btn-spin font-black text-white flex items-center justify-center text-sm sm:text-base px-4 text-center gap-2"><span>💬</span> Enviar por WhatsApp</a>
+          <div class="px-1 py-1 flex justify-center">
+            <a id="wa-send" target="_blank" rel="noopener" class="hidden px-8 h-12 sm:h-13 rounded-full btn-spin font-bold text-white inline-flex items-center justify-center text-sm sm:text-base text-center gap-2"><span>💬</span><span>Enviar por WhatsApp</span></a>
           </div>
-          <button type="button" onclick="closeWinner()" class="w-full h-11 sm:h-12 rounded-full bg-white/[0.08] hover:bg-white/[0.16] active:bg-white/[0.22] border border-white/20 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center">Listo, volver a la ruleta</button>
+          <button type="button" onclick="closeWinner()" class="ga-btn-secondary px-7 h-11 sm:h-12 rounded-full font-bold text-xs sm:text-sm transition inline-flex items-center justify-center">Listo, volver a la ruleta</button>
         </div>
       </div>
     </div>
@@ -343,18 +348,18 @@ function drawWheel(){
     ctx.shadowColor = 'rgba(0,0,0,0.8)';
     ctx.shadowBlur = 4;
 
-    const iconSize = n <= 6 ? 28 : n <= 8 ? 24 : 20;
+    const iconSize = n <= 6 ? 28 : n <= 8 ? 23 : 18;
     ctx.font = `${iconSize}px sans-serif`;
-    ctx.fillText(seg.icon, RADIUS - 20, 8);
+    ctx.fillText(seg.icon, RADIUS - 16, 7);
 
-    const fontSize = n <= 4 ? 22 : n <= 6 ? 18 : n <= 8 ? 15 : 12;
+    const fontSize = n <= 4 ? 22 : n <= 6 ? 18 : n <= 8 ? 14.5 : 11.5;
     ctx.font = `900 ${fontSize}px 'Inter', system-ui, sans-serif`;
-    ctx.fillText(seg.label, RADIUS - 50, 6);
+    ctx.fillText(seg.label, RADIUS - 44, 4, 138);
 
-    const subSize = n <= 4 ? 13 : n <= 6 ? 11 : 9;
+    const subSize = n <= 4 ? 13 : n <= 6 ? 11 : n <= 8 ? 9 : 8.2;
     ctx.font = `700 ${subSize}px 'Inter', system-ui, sans-serif`;
     ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.fillText(seg.sub, RADIUS - 50, 22);
+    ctx.fillText(seg.sub, RADIUS - 44, 18, 138);
 
     ctx.restore();
   });
@@ -405,9 +410,9 @@ function setCta(){
   el.classList.remove('hidden');
   if(!statusLoaded){ el.textContent = 'No pudimos conectar. Reintentando… 📡'; return; }
   if(PrizeStore.getPendingCount() > 0){ el.textContent = '¡Ganaste un premio! Reclamá tu código desde el aviso de abajo 🎁'; return; }
-  if(!isOpen()) el.textContent = 'La ruleta no está activa ahora. ¡Volvé pronto! ⏳';
-  else if(status.remaining > 0) el.textContent = `Tocá el botón y probá tu suerte 🎯 · Te ${status.remaining === 1 ? 'queda 1 tiro' : 'quedan ' + status.remaining + ' tiros'}`;
-  else el.textContent = 'Ya usaste tus tiros' + (status.nextAt ? '. Intentá de nuevo el ' + fmtWhen(status.nextAt) : '. Volvé más tarde');
+  if(!isOpen()) el.textContent = '🤝 Para girar: invitá a un amigo y Gaby te habilita 1 tiro de ruleta.';
+  else if(status.remaining > 0) el.textContent = `Tocá el botón y probá tu suerte 🎯 · Te ${status.remaining === 1 ? 'queda 1 tiro habilitado' : 'quedan ' + status.remaining + ' tiros habilitados'}`;
+  else el.textContent = 'Ya usaste tu tiro. Invitá a un amigo para que Gaby te habilite 1 nuevo tiro 🤝';
 }
 
 function updateSpinButtonState(){
@@ -449,12 +454,12 @@ function handleSpinClick(){
   playClickSound();
   if(!isOpen()){
     playWarningSound();
-    showToast('⚠️ La ruleta no está activa ahora. ¡Volvé pronto!');
+    showToast('🤝 Invitá a un amigo y Gaby te habilita 1 tiro de ruleta');
     return;
   }
   if(status.remaining <= 0){
     playWarningSound();
-    showToast('⚠️ Ya usaste tus tiros' + (status.nextAt ? '. Volvé el ' + fmtWhen(status.nextAt) : ''));
+    showToast('🤝 Invitá a un amigo para que Gaby te habilite 1 nuevo tiro');
     return;
   }
   spin();
@@ -627,7 +632,7 @@ async function submitClaim(){
   const btn = document.getElementById('claim-btn');
   const fail = m => { err.textContent = m; err.classList.remove('hidden'); };
   if(name.length < 2) return fail('Ingresá tu nombre');
-  if(wa.length < 8 || wa.length > 15) return fail('Ingresá un WhatsApp válido, con código de área');
+  if(wa.length < 8 || wa.length > 15) return fail('Ingresá un WhatsApp válido con código de país o área');
   err.classList.add('hidden');
   btn.disabled = true;
   try{

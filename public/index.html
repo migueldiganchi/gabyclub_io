@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#F3EEE5"/>
-<meta name="description" content="Gaby Club by Ga.Audaz: videos, soluciones para emprendedores y descuentos exclusivos. Sumate, acumulá beneficios y hacé brillar tu marca."/>
-<title>Gaby Club · Videos, emprendedores y descuentos exclusivos</title>
+<meta name="description" content="Gaby Audaz Club: el club creado para hacer crecer tu negocio todos los meses con planes mensuales, premios individuales en la ruleta y acompañamiento cercano."/>
+<title>Gaby Audaz Club · Hacé crecer tu negocio todos los meses</title>
 <link rel="icon" type="image/png" href="/assets/logo-ga.png"/>
 <link rel="apple-touch-icon" href="/assets/logo-ga.png"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>
 try{
@@ -53,7 +53,7 @@ try{
     </a>
     <nav id="h-nav" class="hidden lg:flex items-center gap-6 shrink-0"></nav>
     <div class="flex items-center gap-2 shrink-0">
-      <a href="/compras" class="header-btn btn-spin text-white font-black shrink-0 pulse-ring shadow-lg" title="Entrar a mi tarjeta" aria-label="Mi tarjeta Gaby Club">
+      <a href="/compras" class="header-btn btn-spin text-white font-black shrink-0 pulse-ring shadow-lg" title="Entrar a mi tarjeta" aria-label="Mi tarjeta Gaby Audaz Club">
         <span class="ico">💳</span>
         <span class="btn-text hidden sm:inline">Mi tarjeta</span>
       </a>
@@ -89,7 +89,7 @@ try{
     <div id="faq-content" class="faq-content">
       <p id="faq-count" class="eyebrow"></p>
       <h3 id="faq-q" class="faq-q"></h3>
-      <p id="faq-a" class="faq-a"></p>
+      <div id="faq-a" class="faq-a"></div>
     </div>
     <div class="faq-nav">
       <button class="faq-arrow" onclick="faqStep(-1)" aria-label="Pregunta anterior" title="Anterior">
@@ -135,7 +135,8 @@ function render(){
 
   const nav = [];
   nav.push(['#club','El club']);
-  if(s.slider.enabled) nav.push(['#promos','Beneficios']);
+  nav.push(['#planes','Planes']);
+  if(s.slider.enabled) nav.push(['#promos','Premios']);
   if(s.faq.enabled) nav.push(['#como-funciona','Preguntas']);
   if(s.contact.enabled) nav.push(['#ubicacion','Ubicación']);
   if(s.social.enabled) nav.push(['#redes','Redes']);
@@ -145,22 +146,31 @@ function render(){
 
   /* HERO */
   if(s.hero.enabled){
-    html += `<section class="pt-14 pb-8 md:pt-20">
-      <div class="club-hero-card px-6 py-12 md:py-16 text-center relative overflow-hidden">
+    html += `<section class="pt-10 pb-6 md:pt-14">
+      <div class="club-hero-card px-6 py-10 md:py-14 text-center relative overflow-hidden">
         <div class="club-hero-glow"></div>
         <div class="relative flex flex-col items-center">
-          <div id="hero-logo" class="w-24 h-24 md:w-32 md:h-32 ${LOGO_BOX} float">${logoInner(c, 'text-4xl md:text-6xl')}</div>
-          <p class="eyebrow mt-6">CLUB DE BENEFICIOS · GA.AUDAZ</p>
-          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-glow mt-3 max-w-3xl leading-[1.08]">${esc(brandText(s.hero.title, c))}</h1>
-          <p class="text-white/80 md:text-lg mt-4 max-w-2xl text-sm sm:text-base">${esc(brandText(s.hero.text, c))}</p>
-          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md mx-auto">
-            <a href="/compras" class="w-full sm:w-auto header-btn btn-spin text-white font-black !h-12 sm:!h-14 !px-6 sm:!px-10 !text-sm sm:!text-base flex items-center justify-center gap-2 shadow-xl hover:scale-105 transition text-center">
-              <span class="ico text-lg">💳</span> Sumarme al club
+          <div class="club-badge mb-5">
+            <span>✨</span> <span>${esc(b.slogan || 'Hacé crecer tu negocio todos los meses')}</span>
+          </div>
+          <div class="flex items-center justify-center gap-3 sm:gap-4 mb-3">
+            <span class="ga-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-none" style="color: var(--text-main, #171513);">Gaby Audaz Club</span>
+            <div id="hero-logo" class="w-11 h-12 sm:w-14 sm:h-16 md:w-16 md:h-[72px] ${LOGO_BOX} float cursor-pointer" title="Gaby Audaz Club">${logoInner(c, 'text-3xl md:text-5xl')}</div>
+          </div>
+          <p class="eyebrow mt-1">CRECIMIENTO MENSUAL · ${esc(brand.toUpperCase())}</p>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-glow mt-3 max-w-3xl leading-[1.08]">${esc(brandText(s.hero.title, c))}</h1>
+          <p class="text-white/80 md:text-lg mt-4 max-w-2xl text-sm sm:text-base leading-relaxed">${esc(brandText(s.hero.text, c))}</p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a href="/compras" class="header-btn btn-spin text-white font-bold !h-12 sm:!h-13 !px-7 sm:!px-8 !text-sm sm:!text-base inline-flex items-center justify-center gap-2 shadow-xl hover:scale-[1.03] transition text-center">
+              <span class="ico text-lg">💳</span> <span>Quiero hacer crecer mi negocio</span>
             </a>
-            <a href="/ruleta" class="w-full sm:w-auto header-btn bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold !h-12 sm:!h-14 !px-6 sm:!px-8 !text-sm sm:!text-base flex items-center justify-center gap-2 transition text-center">
-              <span class="ico text-lg">🎯</span> Quiero mi premio
+            <a href="/ruleta" class="header-btn ga-btn-secondary font-bold !h-12 sm:!h-13 !px-7 !text-sm sm:!text-base inline-flex items-center justify-center gap-2 transition text-center">
+              <span class="ico text-lg">🎯</span> <span>Ver los 10 premios</span>
             </a>
           </div>
+          <p class="mt-4 text-xs sm:text-sm font-semibold" style="color: var(--ga-pink, #D6287C);">
+            🤝 Para participar en la ruleta: invitá a un amigo y Gaby te habilita 1 tiro
+          </p>
         </div>
       </div>
     </section>`;
@@ -175,102 +185,114 @@ function render(){
         
         <!-- Tarjeta Virtual VIP destacada con elementos flotantes persuasivos en desktop -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2 w-full min-w-0 max-w-full">
-          <div class="relative w-full max-w-[380px] mx-auto flex flex-col items-center py-1 lg:py-6 min-w-0">
+          <div class="relative w-full max-w-[400px] mx-auto flex flex-col items-center py-2 lg:py-8 min-w-0">
             
-            <!-- Elemento Flotante 1: Arriba a la derecha (Ahorro en Caja) -->
-            <div class="floating-perk-badge gold hidden lg:flex -top-8 -right-2 xl:-right-6">
-              <span class="floating-perk-ico bg-yellow-500/20 text-yellow-300 border border-yellow-400/40">💸</span>
+            <!-- Elemento Flotante 1: Arriba a la derecha -->
+            <div class="floating-perk-badge gold hidden lg:flex -top-7 -right-2 xl:-right-7">
+              <span class="floating-perk-ico bg-amber-400/15 text-amber-200 border border-amber-300/40">🌐</span>
               <div class="text-left leading-tight">
-                <p class="text-[10px] font-black text-yellow-200 uppercase tracking-wider">Sesiones de video</p>
-                <p class="text-[9px] text-white/60">Contenido para tu marca</p>
+                <p class="fp-title text-[10px] font-black uppercase tracking-wider">Website propio</p>
+                <p class="fp-sub text-[9px]">Personalizado para tu marca</p>
               </div>
             </div>
 
-            <!-- Elemento Flotante 2: Arriba a la izquierda (Compras Respaldadas) -->
-            <div class="floating-perk-badge hidden lg:flex -top-8 -left-2 xl:-left-6">
-              <span class="floating-perk-ico" style="background: color-mix(in srgb, var(--secondary, #CB8A6B) 20%, transparent); color: var(--accent, #A66C52); border: 1px solid color-mix(in srgb, var(--secondary, #CB8A6B) 45%, transparent);">🛡️</span>
+            <!-- Elemento Flotante 2: Arriba a la izquierda -->
+            <div class="floating-perk-badge pink hidden lg:flex -top-7 -left-2 xl:-left-7">
+              <span class="floating-perk-ico bg-pink-500/20 text-pink-200 border border-pink-400/45">🎬</span>
               <div class="text-left leading-tight">
-                <p class="text-[10px] font-black uppercase tracking-wider" style="color: var(--accent, #A66C52);">Contenido con alma</p>
-                <p class="text-[9px] text-white/60">Storytelling que conecta</p>
+                <p class="fp-title text-[10px] font-black uppercase tracking-wider">Videos e imágenes</p>
+                <p class="fp-sub text-[9px]">Contenido mensual listo</p>
               </div>
             </div>
 
-            <!-- Elemento Flotante 3: Abajo a la derecha (Premios por Visitas) -->
-            <div class="floating-perk-badge green hidden lg:flex -bottom-10 -right-2 xl:-right-6">
-              <span class="floating-perk-ico bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">🎁</span>
+            <!-- Elemento Flotante 3: Abajo a la derecha -->
+            <div class="floating-perk-badge green hidden lg:flex -bottom-8 -right-2 xl:-right-7">
+              <span class="floating-perk-ico bg-blue-500/20 text-blue-200 border border-blue-400/45">🤖</span>
               <div class="text-left leading-tight">
-                <p class="text-[10px] font-black text-emerald-200 uppercase tracking-wider">Premios x Compras</p>
-                <p class="text-[9px] text-white/60">Beneficios que se acumulan</p>
+                <p class="fp-title text-[10px] font-black uppercase tracking-wider">Asistentes IA 24/7</p>
+                <p class="fp-sub text-[9px]">Web, WhatsApp y Club VIP</p>
               </div>
             </div>
 
-            <!-- Elemento Flotante 4: Abajo a la izquierda (Tiros de Ruleta) -->
-            <div class="floating-perk-badge alt hidden lg:flex -bottom-10 -left-2 xl:-left-6">
-              <span class="floating-perk-ico bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">🎯</span>
+            <!-- Elemento Flotante 4: Abajo a la izquierda -->
+            <div class="floating-perk-badge alt hidden lg:flex -bottom-8 -left-2 xl:-left-7">
+              <span class="floating-perk-ico bg-violet-500/20 text-violet-200 border border-violet-400/45">🤝</span>
               <div class="text-left leading-tight">
-                <p class="text-[10px] font-black text-cyan-200 uppercase tracking-wider">Ruleta creativa</p>
-                <p class="text-[9px] text-white/60">Premios creativos</p>
+                <p class="fp-title text-[10px] font-black uppercase tracking-wider">Asesorías 1 a 1</p>
+                <p class="fp-sub text-[9px]">Acompañamiento real</p>
               </div>
             </div>
 
-            <!-- Tarjeta Virtual VIP -->
+            <!-- Tarjeta Virtual VIP Obsidian × Ga.Audaz -->
             <div class="card-3d-wrap w-full max-w-full min-w-0">
-              <div class="virtual-card" title="Tarjeta VIP ${esc(brand)}">
-                <!-- Top row: Brand & EMV Chip + Contactless -->
-                <div class="flex justify-between items-start gap-2 min-w-0">
-                  <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="virtual-card" title="Membresía Privada ${esc(brand)}">
+                <!-- Precision engraved spiral guilloché filigree -->
+                <svg class="vcard-guilloche" viewBox="0 0 420 264" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gaCardStroke" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F7DBAD"/>
+                      <stop offset="50%" stop-color="#E13D82"/>
+                      <stop offset="100%" stop-color="#5B8EE6"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="345" cy="132" r="142" stroke="url(#gaCardStroke)" stroke-width="0.9"/>
+                  <circle cx="345" cy="132" r="112" stroke="url(#gaCardStroke)" stroke-width="0.7" stroke-dasharray="3 5"/>
+                  <circle cx="345" cy="132" r="82" stroke="url(#gaCardStroke)" stroke-width="0.85"/>
+                  <circle cx="345" cy="132" r="52" stroke="url(#gaCardStroke)" stroke-width="0.7"/>
+                  <path d="M345 104 C364 104 374 118 370 135 C365 153 342 162 325 151 C308 139 309 112 328 97 C350 81 384 91 394 120" stroke="url(#gaCardStroke)" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Top row: Spiral Medallion + Serif Foil Wordmark + Contactless + 24K EMV Chip -->
+                <div class="relative z-10 flex justify-between items-start gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
                     ${vcardLogoHTML(c)}
                     <div class="min-w-0 flex-1">
-                      <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="font-black text-xs sm:text-sm tracking-wider truncate block leading-tight" style="color: color-mix(in srgb, var(--secondary, #CB8A6B) 55%, #FFFFFF); text-shadow: 0 2px 10px rgba(0,0,0,0.7);">${esc(brand.toUpperCase())}</span>
-                      </div>
-                      <p class="text-[7.5px] sm:text-[9px] font-bold tracking-wider sm:tracking-widest uppercase mt-0.5 truncate leading-tight" style="color: var(--accent, #00D9FF);">TARJETA GABY · CREADOR</p>
+                      <span class="vcard-brand-foil text-base sm:text-xl leading-none truncate block">${esc(brand)}</span>
+                      <p class="vcard-kicker text-[7.5px] sm:text-[9px] font-bold uppercase mt-1 truncate leading-none">SOCIO FUNDADOR · CRECIMIENTO MENSUAL</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <!-- Contactless Waves -->
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-300/80 contactless-waves shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 contactless-waves shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                       <path d="M7 9a6 6 0 0 1 0 6" stroke-linecap="round"/>
                       <path d="M10.5 6.5a9.5 9.5 0 0 1 0 11" stroke-linecap="round"/>
                       <path d="M14 4a13 13 0 0 1 0 16" stroke-linecap="round"/>
                     </svg>
-                    <!-- Real Brushed Gold EMV Chip -->
                     <div class="emv-chip" title="Chip de Seguridad EMV"></div>
                   </div>
                 </div>
 
-                <!-- Middle row: Embossed Member Code & Holographic VIP Seal -->
-                <div class="my-auto py-1 flex items-center justify-between gap-1.5 min-w-0">
+                <!-- Middle row: Laser-Milled Member Number + Ga.Audaz Hologram Seal -->
+                <div class="relative z-10 my-auto py-1 flex items-center justify-between gap-2 min-w-0">
                   <div class="min-w-0 flex-1">
-                    <p class="text-[7.5px] sm:text-[8.5px] text-white/50 uppercase tracking-widest font-mono">N° DE SOCIO</p>
-                    <p class="embossed-code text-sm sm:text-lg md:text-xl text-cyan-200 mt-0.5 truncate tracking-widest">
+                    <p class="vcard-meta-label text-[7px] sm:text-[8.5px] uppercase tracking-[0.2em] font-mono">N° DE MIEMBRO</p>
+                    <p class="embossed-code text-base sm:text-xl md:text-[22px] mt-0.5 truncate">
                       ${esc((b.cardPrefix || 'GABY').trim().toUpperCase())} 0936
                     </p>
+                    <p class="vcard-edition text-[7px] sm:text-[8.5px] uppercase font-semibold mt-1 truncate">EDICIÓN CREADOR · CÍRCULO PRIVADO</p>
                   </div>
-                  <!-- Prismatic Holographic Seal -->
-                  <div class="card-holo-seal shrink-0" title="Sello de Seguridad Holográfico">
-                    <span>★</span>
+                  <div class="card-holo-seal shrink-0" title="Sello Holográfico Ga.Audaz">
+                    <span>✦</span>
                   </div>
                 </div>
 
-                <!-- Bottom row: Cardholder Name, Expiry & Status -->
-                <div class="pt-1.5 sm:pt-2 border-t border-white/20 flex justify-between items-end gap-2 text-xs min-w-0">
+                <!-- Bottom row: Engraved Hairline Divider, Holder & Access Status -->
+                <div class="relative z-10 pt-2 border-t border-amber-200/15 flex justify-between items-end gap-2 text-xs min-w-0">
                   <div class="min-w-0 flex-1">
-                    <p class="text-[7.5px] sm:text-[8.5px] text-white/40 uppercase tracking-wider font-mono">TITULAR</p>
-                    <p class="embossed-name text-[10px] sm:text-xs text-white truncate">MIEMBRO CREADOR</p>
+                    <p class="vcard-meta-label text-[7px] sm:text-[8px] uppercase tracking-[0.18em] font-mono">TITULAR</p>
+                    <p class="embossed-name text-[10px] sm:text-xs truncate">MIEMBRO FUNDADOR</p>
                   </div>
                   <div class="text-right shrink-0">
-                    <p class="text-[7.5px] sm:text-[8.5px] text-white/40 uppercase tracking-wider font-mono">BENEFICIOS</p>
-                    <span class="text-green-300 font-bold text-[9.5px] sm:text-xs flex items-center gap-1 justify-end">
-                      <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Activos
+                    <p class="vcard-meta-label text-[7px] sm:text-[8px] uppercase tracking-[0.18em] font-mono">ACCESO</p>
+                    <span class="vcard-status font-bold text-[9.5px] sm:text-[11px] inline-flex items-center gap-1 justify-end tracking-wider uppercase">
+                      <span>✦</span><span>Beneficios Activos</span>
                     </span>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="mt-3 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-cyan-300 text-center font-medium px-2 leading-tight">
-              <span>📱 100% digital en tu celular · Sin descargas pesadas</span>
-            </div>
+            <p class="mt-3.5 text-[11px] sm:text-xs text-center font-semibold px-2 leading-tight" style="color: var(--ga-pink, #D6287C);">
+              ✦ Pase personal intransferible · Activación instantánea con tu WhatsApp
+            </p>
           </div>
         </div>
 
@@ -278,57 +300,57 @@ function render(){
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left order-2 lg:order-1 min-w-0 max-w-full">
           <div>
             <div class="club-badge">
-              <span>✨</span> <span>${esc(brand)} · Beneficios para creadores</span>
+              <span>✦</span> <span>${esc(brand)} · Tu impulso de cada mes</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-glow leading-tight mt-1 break-words">Tu marca también puede verse increíble</h2>
-            <p class="text-white/80 text-sm sm:text-base mt-2">Sumate gratis al club: sumá beneficios con cada compra, accedé a videos y soluciones para emprendedores, y desbloqueá descuentos exclusivos en Ga.Audaz.</p>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-glow leading-tight mt-1 break-words">Imaginá tu negocio avanzando de verdad todos los meses</h2>
+            <p class="text-white/80 text-sm sm:text-base mt-2">En ${esc(brand)} no te vendemos algo suelto y nos olvidamos: caminamos a tu lado mes tras mes. Cada 30 días tu marca se renueva, tu contenido trabaja por vos, tus clientes se enamoran y tus ideas dejan de quedar en pausa.</p>
           </div>
 
-          <!-- 5 Beneficios Principales Claros y Destacados -->
+          <!-- 4 pilares del Plan Mensual -->
           <div class="grid sm:grid-cols-2 gap-3 text-left">
             <div class="benefit-card">
               <div class="flex items-center gap-2.5 mb-1.5">
-                <span class="benefit-icon-badge">🎬</span>
-                <h4 class="font-bold text-sm text-white">Videos que conectan</h4>
+                <span class="benefit-icon-badge">🌐</span>
+                <h4 class="font-bold text-sm text-white">Website & Identidad</h4>
               </div>
-              <p class="text-xs text-white/70">Piezas creadas para contar tu historia y vender sin sonar a venta.</p>
+              <p class="text-xs text-white/70">Cada socio cuenta con su propio website personalizado e identidad visual actualizada mensualmente para todas sus redes.</p>
             </div>
             <div class="benefit-card">
               <div class="flex items-center gap-2.5 mb-1.5">
-                <span class="benefit-icon-badge accent">🚀</span>
-                <h4 class="font-bold text-sm text-white">Soluciones para emprender</h4>
+                <span class="benefit-icon-badge secondary">🎬</span>
+                <h4 class="font-bold text-sm text-white">Contenido & Visibilidad</h4>
               </div>
-              <p class="text-xs text-white/70">Mentorías, plantillas y recursos para ordenar tu contenido y tu negocio.</p>
+              <p class="text-xs text-white/70">Calendario mensual organizado, hasta 12 imágenes personalizadas, 12 videos verticales, 1 Ebook, 1 Audiolibro y 1 entrevista para YouTube.</p>
             </div>
             <div class="benefit-card">
               <div class="flex items-center gap-2.5 mb-1.5">
-                <span class="benefit-icon-badge secondary">🎁</span>
-                <h4 class="font-bold text-sm text-white">Premios reales</h4>
+                <span class="benefit-icon-badge accent">🤖</span>
+                <h4 class="font-bold text-sm text-white">IA & Club de Clientes</h4>
               </div>
-              <p class="text-xs text-white/70">Sesiones de video, edición, kits de creador y descuentos exclusivos.</p>
+              <p class="text-xs text-white/70">Asistente Web IA de atención 24/7, Asistente de respuestas por WhatsApp y tu propio Club de Clientes en el nivel VIP.</p>
             </div>
             <div class="benefit-card">
               <div class="flex items-center gap-2.5 mb-1.5">
-                <span class="benefit-icon-badge">🎯</span>
-                <h4 class="font-bold text-sm text-white">Ruleta creativa</h4>
+                <span class="benefit-icon-badge">🤝</span>
+                <h4 class="font-bold text-sm text-white">Asesorías mano a mano</h4>
               </div>
-              <p class="text-xs text-white/70">Girás, ganás y aplicás el beneficio a tu próximo proyecto.</p>
+              <p class="text-xs text-white/70">Acompañamiento personalizado de 1 a 4 sesiones mensuales mano a mano según el plan que elijas.</p>
             </div>
             <div class="sm:col-span-2 benefit-highlight-card">
               <div class="flex items-center gap-2.5 mb-1">
                 <span class="benefit-icon-badge accent">💳</span>
-                <h4 class="font-bold text-sm text-white">100% digital, sin apps ni descargas</h4>
+                <h4 class="font-bold text-sm text-white">100% digital en tu celular, sin apps ni descargas</h4>
               </div>
-              <p class="text-xs text-white/70">Tu tarjeta, tus beneficios y tu historial viven en el celular. Solo necesitás tu WhatsApp.</p>
+              <p class="text-xs text-white/70">Tu tarjeta de socio, tus beneficios acumulados y la ruleta del club viven en el navegador.</p>
             </div>
           </div>
 
-          <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start items-center w-full min-w-0">
-            <a href="/compras" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 header-btn btn-spin text-white font-black !h-12 sm:!h-14 !px-4 sm:!px-8 text-xs sm:text-base shadow-xl hover:scale-105 transition text-center whitespace-normal">
-              <span class="ico text-base">💳</span> <span>QUIERO MI TARJETA</span>
+          <div class="pt-2 flex flex-wrap gap-3 justify-center lg:justify-start items-center w-full min-w-0">
+            <a href="/compras" class="inline-flex items-center justify-center gap-2 header-btn btn-spin text-white font-bold !h-12 sm:!h-13 !px-6 sm:!px-8 text-xs sm:text-base shadow-xl hover:scale-[1.03] transition text-center">
+              <span class="ico text-base">💳</span> <span>Quiero mi tarjeta ahora</span>
             </a>
-            <a href="/ruleta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 header-btn bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold !h-12 sm:!h-14 !px-5 text-xs sm:text-sm transition text-center">
-              <span class="ico text-base">🎯</span> <span>Probar la ruleta</span>
+            <a href="#planes" class="inline-flex items-center justify-center gap-2 header-btn ga-btn-secondary font-bold !h-12 sm:!h-13 !px-6 text-xs sm:text-sm transition text-center">
+              <span class="ico text-base">✨</span> <span>Ver los 3 planes</span>
             </a>
           </div>
         </div>
@@ -338,16 +360,112 @@ function render(){
       <!-- Barra de beneficio adicional: Ruleta creativa -->
       <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 club-subbar rounded-2xl p-4 sm:p-5 w-full min-w-0 box-border">
         <div class="flex items-center gap-3 text-center sm:text-left">
-          <span class="text-3xl shrink-0">🎁</span>
+          <span class="text-3xl shrink-0">🎯</span>
           <div>
-            <p class="font-black text-sm text-white">¿Listo para tu próximo golpe de suerte?</p>
-            <p class="text-xs text-cyan-300">Girá la ruleta y ganá sesiones de video, mentorías, kits de creador y descuentos exclusivos.</p>
+            <p class="font-black text-sm text-white">¿Querés ganar un premio individual en la ruleta?</p>
+            <p class="text-xs text-cyan-300"><strong>Invitá a un amigo</strong> a sumarse a ${esc(brand)} y <strong>Gaby te habilita 1 tiro de ruleta</strong> al instante.</p>
           </div>
         </div>
         <a href="/ruleta" class="shrink-0 w-full sm:w-auto justify-center px-5 py-2.5 rounded-full club-subbar-btn font-bold text-xs flex items-center gap-2 transition hover:scale-105">
-          <span>🎯 Girar la ruleta ahora</span> →
+          <span>🎯 Ir a la ruleta</span> →
         </a>
       </div>
+
+    </div>
+  </section>
+
+  <!-- PLANES MENSUALES (3 NIVELES EQUILIBRADOS) -->
+  <section id="planes" class="py-10">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        ${head('Plan Mensual · Socios', 'Elegí tu nivel en el club')}
+        <p class="text-white/70 text-sm mt-2 max-w-2xl">Distribuimos todo nuestro ecosistema en tres planes mensuales progresivos para que arranques liviano y escales a tu ritmo.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 items-stretch">
+
+      <!-- PLAN 1: ESENCIAL -->
+      <article class="plan-card flex flex-col justify-between p-6 rounded-3xl">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="plan-kicker text-[11px] font-extrabold uppercase tracking-[0.14em]">Nivel 01 · Base</span>
+            <span class="text-2xl">🌱</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black tracking-tight">Plan Esencial</h3>
+            <p class="plan-sub text-xs mt-1 leading-relaxed">Para ordenar tu presencia digital y publicar con constancia sin sobrecarga.</p>
+          </div>
+          <ul class="plan-list space-y-2.5 text-xs pt-2 border-t border-white/10">
+            <li><span class="plan-ico">🌐</span><span><strong>Website personalizado</strong> propio para tu negocio</span></li>
+            <li><span class="plan-ico">🗓️</span><span><strong>Calendario mensual</strong> organizado para redes sociales</span></li>
+            <li><span class="plan-ico">🎨</span><span><strong>Identidad visual</strong> base actualizada cada mes</span></li>
+            <li><span class="plan-ico">📘</span><span><strong>1 Ebook</strong> incluido</span></li>
+            <li><span class="plan-ico">🤝</span><span><strong>1 asesoría mano a mano</strong> al mes</span></li>
+          </ul>
+        </div>
+        <div class="pt-5 mt-5 border-t border-white/10">
+          <button type="button" onclick="inquirePlan('Plan Esencial')" class="w-full h-11 rounded-full ga-btn-secondary font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition">
+            <span>💬 Consultar Plan Esencial</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- PLAN 2: IMPULSO (DESTACADO) -->
+      <article class="plan-card plan-card-featured flex flex-col justify-between p-6 rounded-3xl relative">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="plan-kicker-pink text-[11px] font-extrabold uppercase tracking-[0.14em]">Nivel 02 · Recomendado</span>
+            <span class="text-2xl">🚀</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-black tracking-tight">Plan Impulso</h3>
+            <p class="plan-sub text-xs mt-1 leading-relaxed">Producción audiovisual mensual, audioformato y visibilidad en YouTube.</p>
+          </div>
+          <ul class="plan-list space-y-2.5 text-xs pt-2 border-t border-white/10">
+            <li><span class="plan-ico">✓</span><span><strong>Todo lo de Esencial</strong> (Website, Calendario y 1 Ebook)</span></li>
+            <li><span class="plan-ico">🎨</span><span><strong>Identidad visual mensual</strong> para todas tus redes</span></li>
+            <li><span class="plan-ico">🖼️</span><span><strong>6 imágenes personalizadas</strong> al mes para redes</span></li>
+            <li><span class="plan-ico">🎬</span><span><strong>6 videos verticales</strong> al mes</span></li>
+            <li><span class="plan-ico">🎧</span><span><strong>1 Audiolibro</strong> incluido</span></li>
+            <li><span class="plan-ico">🎙️</span><span><strong>1 entrevista virtual</strong> para YouTube</span></li>
+            <li><span class="plan-ico">🤝</span><span><strong>2 asesorías mano a mano</strong> al mes</span></li>
+          </ul>
+        </div>
+        <div class="pt-5 mt-5 border-t border-white/10">
+          <button type="button" onclick="inquirePlan('Plan Impulso')" class="w-full h-11 rounded-full btn-spin font-bold text-white text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg hover:scale-[1.02] transition">
+            <span>🚀 Elegir Plan Impulso</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- PLAN 3: AUDAZ VIP -->
+      <article class="plan-card plan-card-vip flex flex-col justify-between p-6 rounded-3xl relative overflow-hidden">
+        <div class="space-y-4 relative z-10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="plan-kicker-gold text-[11px] font-extrabold uppercase tracking-[0.14em]">Nivel 03 · Full VIP</span>
+            <span class="text-2xl">👑</span>
+          </div>
+          <div>
+            <h3 class="plan-title-vip text-2xl font-black tracking-tight">Plan Audaz VIP</h3>
+            <p class="plan-sub-vip text-xs mt-1 leading-relaxed">El ecosistema completo: producción total, IA 24/7, WhatsApp y tu propio Club.</p>
+          </div>
+          <ul class="plan-list-vip space-y-2.5 text-xs pt-2 border-t border-amber-200/15">
+            <li><span class="plan-ico">✓</span><span><strong>Todo lo de Impulso</strong> (Website, Calendario, Identidad, Ebook, Audiolibro y Entrevista YouTube)</span></li>
+            <li><span class="plan-ico">🖼️</span><span><strong>12 imágenes personalizadas</strong> para redes sociales</span></li>
+            <li><span class="plan-ico">🎬</span><span><strong>12 videos verticales</strong> mensuales</span></li>
+            <li><span class="plan-ico">🤖</span><span><strong>1 Asistente Web IA</strong> de atención 24/7</span></li>
+            <li><span class="plan-ico">💬</span><span><strong>1 Asistente de respuestas</strong> por WhatsApp</span></li>
+            <li><span class="plan-ico">💳</span><span><strong>1 Club de Clientes</strong> propio para tu negocio</span></li>
+            <li><span class="plan-ico">🤝</span><span><strong>4 asesorías mano a mano</strong> al mes (1 por semana)</span></li>
+          </ul>
+        </div>
+        <div class="pt-5 mt-5 border-t border-amber-200/15 relative z-10">
+          <button type="button" onclick="inquirePlan('Plan Audaz VIP')" class="w-full h-11 rounded-full btn-spin font-bold text-white text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-xl hover:scale-[1.02] transition">
+            <span>👑 Solicitar Audaz VIP</span>
+          </button>
+        </div>
+      </article>
 
     </div>
   </section>`;
@@ -408,7 +526,9 @@ function render(){
           <div class="space-y-3">
             <input id="c-name" type="text" maxlength="60" placeholder="Tu nombre" class="segment-input w-full px-4 rounded-xl text-white font-bold"/>
             <textarea id="c-msg" maxlength="500" placeholder="Tu mensaje" class="segment-input w-full px-4 py-3 rounded-xl text-white" style="height:110px"></textarea>
-            <button onclick="sendContact()" class="w-full h-12 rounded-full btn-spin font-black text-white">💬 Enviar por WhatsApp</button>
+            <div class="pt-1">
+              <button onclick="sendContact()" class="px-8 h-12 rounded-full btn-spin font-bold text-white inline-flex items-center justify-center gap-2"><span>💬</span><span>Enviar por WhatsApp</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -477,11 +597,74 @@ function initSlider(){
 let faqIdx = -1, faqBusy = false, touchX = null;
 const faqModal = () => document.getElementById('faq-modal');
 
+function formatFaqInlineHTML(str){
+  return esc(str).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function formatFaqAnswerHTML(raw){
+  let text = String(raw ?? '').replace(/\r\n/g, '\n').trim();
+  if(!text) return '';
+  // Si el administrador escribió puntos numerados en una misma línea (ej: "1) ... 2) ... 3) ..."),
+  // los separamos automáticamente en líneas ordenadas una debajo de la otra.
+  if(/\b1[.)]\s/.test(text) && /\b2[.)]\s/.test(text)){
+    text = text
+      .replace(/:\s*(?=1[.)]\s)/g, ':\n')
+      .replace(/[;.]?\s+(?=(?:[1-9]|1[0-2])[.)]\s)/g, '\n');
+  }
+  const lines = text.split('\n');
+  const blocks = [];
+  let listType = null;
+  let listItems = [];
+  const flushList = () => {
+    if(!listItems.length) return;
+    if(listType === 'ol'){
+      blocks.push(`<ol class="faq-olist">${listItems.join('')}</ol>`);
+    } else {
+      blocks.push(`<ul class="faq-ulist">${listItems.join('')}</ul>`);
+    }
+    listType = null;
+    listItems = [];
+  };
+  const autoBoldItem = (body) => {
+    let html = formatFaqInlineHTML(body);
+    if(!html.includes('<strong>')){
+      html = html.replace(/^([^:<]{2,48}:)(\s*)/, '<strong>$1</strong>$2');
+    }
+    return html;
+  };
+
+  for(const rawLine of lines){
+    const line = rawLine.trim();
+    if(!line){
+      flushList();
+      continue;
+    }
+    const olMatch = line.match(/^(\d+)[.)]\s+(.+)$/);
+    if(olMatch){
+      if(listType && listType !== 'ol') flushList();
+      listType = 'ol';
+      listItems.push(`<li><span class="faq-num">${esc(olMatch[1])}</span><span class="faq-item-text">${autoBoldItem(olMatch[2])}</span></li>`);
+      continue;
+    }
+    const ulMatch = line.match(/^(?:•|-|\*)\s+(.+)$/);
+    if(ulMatch){
+      if(listType && listType !== 'ul') flushList();
+      listType = 'ul';
+      listItems.push(`<li><span class="faq-bullet" aria-hidden="true"></span><span class="faq-item-text">${autoBoldItem(ulMatch[1])}</span></li>`);
+      continue;
+    }
+    flushList();
+    blocks.push(`<p class="faq-para">${formatFaqInlineHTML(line)}</p>`);
+  }
+  flushList();
+  return blocks.join('');
+}
+
 function faqFill(){
   const items = config.sections.faq.items, f = items[faqIdx];
   document.getElementById('faq-count').textContent = `Pregunta ${faqIdx + 1} de ${items.length}`;
   document.getElementById('faq-q').textContent = brandText(f.q, config);
-  document.getElementById('faq-a').textContent = brandText(f.a, config);
+  document.getElementById('faq-a').innerHTML = formatFaqAnswerHTML(brandText(f.a, config));
   document.getElementById('faq-dots').innerHTML = items.map((_, k) => `<span class="faq-dot ${k === faqIdx ? 'on' : ''}"></span>`).join('');
   document.querySelectorAll('.faq-card').forEach((el, k) => el.classList.toggle('is-open', k === faqIdx));
 }
@@ -548,16 +731,25 @@ async function openPromo(i){
     <p class="text-orange-400 font-black text-xl mt-1">${esc(g.sub)}</p>
     ${descHtml}
     <p id="pm-status" class="text-xs text-cyan-300 mt-4 min-h-[16px]"></p>
-    <a href="/ruleta" class="mt-5 w-full h-12 rounded-full btn-spin font-black text-white flex items-center justify-center">🎯 Jugar en la ruleta</a>
+    <div class="mt-5 flex justify-center">
+      <a href="/ruleta" class="px-8 h-12 rounded-full btn-spin font-bold text-white inline-flex items-center justify-center gap-2"><span>🎯</span><span>Ir a la ruleta</span></a>
+    </div>
     <p class="text-xs text-white/50 mt-5">📍 ${esc(config.business.address)}${config.business.addressNote ? ' · ' + esc(config.business.addressNote) : ''}</p>`;
   document.getElementById('promo-modal').classList.remove('hidden');
   try{
     const st = await getJSON('/api/spin');
-    document.getElementById('pm-status').textContent = !st.open ? '⏳ La ruleta no está activa en este momento'
-      : st.remaining > 0 ? `✅ Ruleta activa · ${st.remaining === 1 ? 'te queda 1 tiro' : 'te quedan ' + st.remaining + ' tiros'}` : '⏳ Ya usaste tus tiros por ahora';
+    document.getElementById('pm-status').textContent = !st.open ? '🤝 Invitá a un amigo y Gaby te habilita 1 tiro de ruleta'
+      : st.remaining > 0 ? `✅ Tenés ${st.remaining === 1 ? '1 tiro habilitado' : st.remaining + ' tiros habilitados'}` : '🤝 Invitá a un amigo y Gaby te habilita 1 tiro nuevo';
   }catch(e){}
 }
 function closePromo(){ document.getElementById('promo-modal').classList.add('hidden'); }
+
+function inquirePlan(planName){
+  const num = getBusinessWhatsApp(config);
+  if(!num){ showToast('⚠️ WhatsApp del negocio no configurado'); return; }
+  const msg = `Hola Gaby! Quiero hacer crecer mi negocio todos los meses con el ${planName} de ${brandName(config)}. ¿Me contás cómo sumarme?`;
+  window.open(waLink(num, msg), '_blank', 'noopener');
+}
 
 function sendContact(){
   const num = getBusinessWhatsApp(config);

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F3EEE5"/>
-<title>Administración | Gaby Club</title>
+<title>Administración | Gaby Audaz Club</title>
 <link rel="icon" type="image/png" href="/assets/logo-ga.png"/>
 <link rel="apple-touch-icon" href="/assets/logo-ga.png"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/futura-pt">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 <script>
 try{
@@ -52,7 +52,7 @@ try{
       <span>🔐</span> Acceso privado
     </div>
     <h1 class="text-2xl font-black text-glow">Acceso administrador</h1>
-    <p class="text-xs mb-6" data-brand style="color: var(--accent, #00D9FF)">Gaby Club</p>
+    <p class="text-xs mb-6" data-brand style="color: var(--accent, #00D9FF)">Gaby Audaz Club</p>
     <label class="text-xs block mb-2" style="color: var(--accent, #00D9FF)">Contraseña</label>
     <div class="relative">
       <input id="login-pass" type="password" autocomplete="current-password" class="segment-input w-full px-4 pr-10 rounded-xl text-white font-bold" onkeydown="if(event.key==='Enter')doLogin()"/>
@@ -558,7 +558,7 @@ try{
               <div id="preview-sample-favicon" class="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-black text-white shadow-sm shrink-0" style="background:var(--gradient-hero);">
                 FC
               </div>
-              <span id="preview-sample-tab-title" class="text-xs text-white/80 font-bold max-w-[90px] truncate">Gaby Club</span>
+              <span id="preview-sample-tab-title" class="text-xs text-white/80 font-bold max-w-[90px] truncate">Gaby Audaz Club</span>
             </div>
             <!-- Brand Name Preview (1st word + 2nd word matching secondary color) -->
             <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 shrink-0">
@@ -603,22 +603,22 @@ try{
               <span id="tenant-phone-badge" class="text-[10px] px-2 py-0.5 rounded font-bold transition"></span>
             </div>
             <div class="integrated-info-box flex items-center">
-              <button type="button" onclick="showFieldInfo('WhatsApp oficial del Negocio', 'Este es el número al que tus clientes enviarán los mensajes cuando reclamen premios ganados en la ruleta o envíen consultas desde el formulario de contacto.\\n\\nFormatos aceptados:\\n• Con código de área (ej: 11 3607-7622 o 385 689-2331)\\n• Con código de país (ej: 5491136077622 o +54 9 11 3607-7622)\\n• Con o sin guiones y espacios\\n\\nEl sistema lo valida y normaliza automáticamente al formato internacional oficial de WhatsApp para garantizar que los mensajes lleguen siempre directo a tu chat.')" class="integrated-info-btn w-11" title="Ver explicación y formatos" aria-label="Ver explicación">
+              <button type="button" onclick="showFieldInfo('WhatsApp oficial del Negocio', 'Este es el número al que tus clientes enviarán los mensajes cuando reclamen premios ganados en la ruleta o envíen consultas desde el formulario de contacto.\\n\\nFormatos aceptados:\\n• Con código de país (ej: +34 614 608 721 o 34614608721)\\n• Móvil español de 9 dígitos (ej: 614 608 721)\\n• Con o sin guiones y espacios\\n\\nEl sistema lo valida y normaliza automáticamente al formato internacional oficial de WhatsApp para garantizar que los mensajes lleguen siempre directo a tu chat.')" class="integrated-info-btn w-11" title="Ver explicación y formatos" aria-label="Ver explicación">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
-              <input id="tenant-phone" type="tel" placeholder="Ej: 11 3607-7622 o 385 689-2331 o +54 9..." class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" oninput="onTenantPhoneInput(this.value)" onchange="onTenantPhoneChange(this.value)"/>
+              <input id="tenant-phone" type="tel" placeholder="Ej: +34 614 608 721 o 614 608 721" class="flex-1 bg-transparent border-0 outline-none text-white font-bold px-3.5 h-full w-full text-sm" oninput="onTenantPhoneInput(this.value)" onchange="onTenantPhoneChange(this.value)"/>
             </div>
             <!-- Live Validator Feedback Box -->
             <div id="tenant-phone-feedback" class="mt-1.5 text-[11px] leading-tight"></div>
           </div>
           <div><label class="text-xs text-cyan-300 block mb-2">Dirección</label><input id="tenant-address" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig()"/></div>
-          <div><label class="text-xs text-cyan-300 block mb-2">Aclaración de dirección (ej: "A 2 cuadras de Av. Lugones")</label><input id="tenant-address-note" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig()"/></div>
+          <div><label class="text-xs text-cyan-300 block mb-2">Aclaración de dirección (ej: &quot;Atención online y presencial con cita previa&quot;)</label><input id="tenant-address-note" type="text" class="segment-input w-full px-4 rounded-xl text-white font-bold" onchange="updateConfig()"/></div>
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label class="text-xs text-cyan-300 font-bold block">Prefijo de Tarjeta Gaby (ej: GABY, CLUB, AUDAZ)</label>
+              <label class="text-xs text-cyan-300 font-bold block">Prefijo de Tarjeta Gaby Audaz Club (ej: GABY, CLUB, AUDAZ)</label>
             </div>
             <div class="integrated-info-box flex items-center">
-              <button type="button" onclick="showFieldInfo('Prefijo de Tarjeta Gaby', 'Es el prefijo identificador de 2 a 8 caracteres que aparece grabado en la Tarjeta de cada cliente (ej: GABY-0001, CLUB-0002, AUDAZ-0003).\\n\\nSi lo dejás vacío, el sistema usará por defecto «GABY».')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
+              <button type="button" onclick="showFieldInfo('Prefijo de Tarjeta Gaby Audaz Club', 'Es el prefijo identificador de 2 a 8 caracteres que aparece grabado en la Tarjeta de cada socio (ej: GABY-0001, CLUB-0002, AUDAZ-0003).\\n\\nSi lo dejás vacío, el sistema usará por defecto «GABY».')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </button>
               <input id="tenant-card-prefix" type="text" maxlength="8" placeholder="GABY" class="flex-1 bg-transparent border-0 outline-none text-white font-mono font-bold px-3.5 h-full w-full text-sm uppercase" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); updateConfig();"/>
@@ -1048,7 +1048,7 @@ try{
     <!-- Si no hay cliente seleccionado, selector o entrada manual -->
     <div id="modal-pur-client-select-wrap" class="hidden space-y-1.5">
       <label class="block text-xs font-bold dyn-text-accent uppercase">Seleccionar o ingresar cliente</label>
-      <input id="modal-pur-wp-input" type="tel" placeholder="WhatsApp del cliente (ej: 3856892331)" class="segment-input w-full px-4 rounded-xl text-white font-bold"/>
+      <input id="modal-pur-wp-input" type="tel" placeholder="WhatsApp del cliente (ej: 614608721)" class="segment-input w-full px-4 rounded-xl text-white font-bold"/>
       <input id="modal-pur-name-input" type="text" placeholder="Nombre (opcional si es nuevo)" class="segment-input w-full px-4 rounded-xl text-white font-bold mt-1.5"/>
     </div>
 
@@ -1156,7 +1156,7 @@ try{
     <div>
       <h3 class="font-black text-xl sm:text-2xl text-white text-glow">¿Cerrar sesión de administrador?</h3>
       <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: color-mix(in srgb, var(--accent, #00D9FF) 80%, transparent);">
-        <span data-brand-template="Estás a punto de salir del Panel de Control de {brand}. Para volver a ingresar deberás escribir nuevamente tu contraseña.">Estás a punto de salir del Panel de Control de Gaby Club. Para volver a ingresar deberás escribir nuevamente tu contraseña.</span>
+        <span data-brand-template="Estás a punto de salir del Panel de Control de {brand}. Para volver a ingresar deberás escribir nuevamente tu contraseña.">Estás a punto de salir del Panel de Control de Gaby Audaz Club. Para volver a ingresar deberás escribir nuevamente tu contraseña.</span>
       </p>
     </div>
 
@@ -1180,9 +1180,33 @@ try{
 
 <script src="/common.js"></script>
 <script>
-const SEGMENT_PALETTE = ['#FF006E','#FF6B35','#00D9FF','#9D4EDD','#06D6A0','#FFD166','#EF476F','#118AB2','#F72585'];
-const MAX_SEGMENTS = 9;
+const SEGMENT_PALETTE = ['#E13D82','#CB8A6B','#8E7CC3','#4A7C9B','#6E8B74','#9B5DE5','#F06C54','#463D31','#C9206D','#171513','#A66C52','#B07AC8'];
+const MAX_SEGMENTS = 12;
 const EMOJI_CATEGORIES = [
+  {
+    name: '🚀 Premios Gaby Audaz Club & Emprendedores',
+    items: [
+      { char: '🎵', label: 'Video para TikTok' },
+      { char: '🖼️', label: 'Póster para Instagram' },
+      { char: '🧭', label: 'Manual de marca / Estrategia' },
+      { char: '📘', label: 'eBook gratis / Guía' },
+      { char: '🎨', label: 'Diseño UI/UX / Creatividad' },
+      { char: '💻', label: 'Landing page / Sitio web' },
+      { char: '💳', label: 'Tu propio Club / Tarjeta' },
+      { char: '📱', label: 'App personalizada' },
+      { char: '▶️', label: 'Canal de YouTube' },
+      { char: '✍️', label: 'Creación de eBook' },
+      { char: '📚', label: 'Biblioteca digital / Tutoriales' },
+      { char: '🎙️', label: 'Entrevista virtual / Promoción' },
+      { char: '🤝', label: 'Asesoría / Encuentros' },
+      { char: '🌐', label: 'Presencia digital / Internet' },
+      { char: '🤖', label: 'Asistentes virtuales / IA' },
+      { char: '🗓️', label: 'Calendario de publicaciones' },
+      { char: '🎧', label: 'Audiolibro' },
+      { char: '📣', label: 'Vidriera / Difusión comercial' },
+      { char: '🧩', label: 'Soluciones tecnológicas' }
+    ]
+  },
   {
     name: '💰 Descuentos, Dinero & Compras',
     items: [
@@ -1839,7 +1863,7 @@ function openBenefitDescModal(type, index){
     const r = (a.simple || [])[index] || {};
     title = r.reward || 'Premio de Fidelización';
     subtitle = `Fidelización · ${r.count || 0} compras`;
-    icon = '🏆';
+    icon = r.icon || '🏆';
     currentDesc = r.desc || '';
   }
   
@@ -1997,8 +2021,13 @@ function renderSegments(){
 }
 function updateSegment(i, f, v){ config.segments[i][f] = v; }
 function addSegment(){
-  if(config.segments.length >= MAX_SEGMENTS){ alert('Máximo 9 ofertas'); return; }
-  config.segments.push({label:'NUEVO', sub:'Oferta', color: SEGMENT_PALETTE[config.segments.length % SEGMENT_PALETTE.length], icon:'🎯'});
+  if(config.segments.length >= MAX_SEGMENTS){ alert('Máximo 12 ofertas'); return; }
+  const usedIcons = new Set([
+    ...config.segments.map(s => s.icon),
+    ...((config.accumulation?.simple || []).map(r => r.icon))
+  ]);
+  const nextIcon = ['🌟','💎','🎟️','🎁','🚀','✨','🔥','🎯'].find(ch => !usedIcons.has(ch)) || '🌟';
+  config.segments.push({label:'NUEVO', sub:'Oferta', color: SEGMENT_PALETTE[config.segments.length % SEGMENT_PALETTE.length], icon: nextIcon});
   renderSegments();
 }
 function removeSegment(i){
@@ -2257,6 +2286,7 @@ function renderSectionsAdmin(){
               <div>
                 <label class="text-xs text-cyan-300 block mb-1 font-semibold">Respuesta</label>
                 <textarea class="faq-answer-input segment-input w-full px-4 py-3 rounded-xl text-white leading-relaxed whitespace-pre-wrap" style="min-height:110px"${dis} oninput="growFaq(this)" onchange="setPath('sections.faq.items.${i}.a', this.value)">${esc(it.a)}</textarea>
+                <p class="text-[10px] text-white/50 mt-1">Podés usar saltos de línea, listas (<span class="font-mono">1) ...</span> o <span class="font-mono">• ...</span>) y <span class="font-mono">**negrita**</span> para que se vea ordenado.</p>
               </div>
               <div class="flex justify-end pt-1">
                 <button type="button" onclick="toggleAdminFaq(${i})" class="text-xs text-white/50 hover:text-cyan-300 font-semibold transition flex items-center gap-1">▲ Contraer pregunta</button>
@@ -2268,7 +2298,7 @@ function renderSectionsAdmin(){
     }).join('');
   };
 
-  const curMapUrl = s.contact.mapUrl !== undefined ? s.contact.mapUrl : 'https://www.google.com/maps?q=Calle%20Posadas%2C%20B%C2%B0%20Smata%2C%20Santiago%20del%20Estero%2C%20Argentina&output=embed';
+  const curMapUrl = s.contact.mapUrl !== undefined ? s.contact.mapUrl : 'https://www.google.com/maps?q=Av.%20General%20Varela%204%2C%2045510%20Fuensalida%2C%20Toledo%2C%20Espa%C3%B1a&output=embed';
   const testHref = safeUrl(curMapUrl) !== '#' ? curMapUrl : ('https://www.google.com/maps?q=' + encodeURIComponent(s.contact.query || ''));
   const mapUrlField = `<div>
     <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
@@ -2279,7 +2309,7 @@ function renderSectionsAdmin(){
       </div>
     </div>
     <div class="integrated-info-box flex items-center">
-      <button type="button" onclick="showFieldInfo('URL o Enlace de Google Maps','Podés ingresar aquí el enlace o código embed de Google Maps para tu local.\\n\\n1. En Google Maps, buscá tu local y presioná «Compartir».\\n2. Podés pegar el enlace directo («Copiar enlace») o el código iframe de «Incorporar un mapa».\\n3. También podés pegar coordenadas (ej: -27.8012, -64.2614).\\n\\nViene configurado por defecto con el mapa de Ga.Audaz en Santiago del Estero. Si lo modificás, la web cargará el nuevo mapa de inmediato al guardar.')" class="integrated-info-btn w-12" title="Ver explicación y ejemplos" aria-label="Ver explicación">
+      <button type="button" onclick="showFieldInfo('URL o Enlace de Google Maps','Podés ingresar aquí el enlace o código embed de Google Maps para tu oficina o local.\\n\\n1. En Google Maps, buscá tu dirección y presioná «Compartir».\\n2. Podés pegar el enlace directo («Copiar enlace») o el código iframe de «Incorporar un mapa».\\n3. También podés pegar coordenadas (ej: 40.0558, -4.2059).\\n\\nViene configurado por defecto con las oficinas de Ga.Audaz en Av. General Varela 4, 1º A, Fuensalida (Toledo). Si lo modificás, la web cargará el nuevo mapa de inmediato al guardar.')" class="integrated-info-btn w-12" title="Ver explicación y ejemplos" aria-label="Ver explicación">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       </button>
       <input id="contact-map-url" type="text" value="${esc(curMapUrl)}" placeholder="https://www.google.com/maps?q=...&output=embed" class="flex-1 bg-transparent border-0 outline-none text-white font-medium px-3.5 h-full w-full text-xs sm:text-sm"${dis} onchange="onMapUrlChange(this.value)"/>
@@ -2292,7 +2322,7 @@ function renderSectionsAdmin(){
     card(headRow('slider', '⭐ Slider de promociones') + inp('Título de la sección', 'sections.slider.title', s.slider.title) + '<p class="text-xs text-white/60">Muestra automáticamente las ofertas de la ruleta.</p>'),
     card(headRow('faq', '❓ Preguntas frecuentes') + inp('Título de la sección', 'sections.faq.title', s.faq.title) + faqRows() + add('faq')),
     card(headRow('contact', '📍 Mapa y contacto') + inp('Título', 'sections.contact.title', s.contact.title) + inp('Texto', 'sections.contact.text', s.contact.text) +
-      inp('WhatsApp del negocio (con código de país, ej: 5493856892331)', 'sections.contact.number', s.contact.number) +
+      inp('WhatsApp del negocio (con código de país, ej: 34614608721)', 'sections.contact.number', s.contact.number) +
       inp('Dirección para el mapa', 'sections.contact.query', s.contact.query) +
       mapUrlField),
     card(headRow('social', '🔗 Redes sociales') + inp('Título de la sección', 'sections.social.title', s.social.title) + rows('social', 'name', 'url', 'Red (Instagram, Facebook, TikTok...)', 'Link (https://...)') + add('social'))
@@ -2311,7 +2341,7 @@ function resetDefaultMapUrl(){
     showToast('⚠️ Presioná «Editar» para cambiar el mapa');
     return;
   }
-  const def = 'https://www.google.com/maps?q=Santiago%20del%20Estero%2C%20Argentina&output=embed';
+  const def = 'https://www.google.com/maps?q=Av.%20General%20Varela%204%2C%2045510%20Fuensalida%2C%20Toledo%2C%20Espa%C3%B1a&output=embed';
   config.sections.contact.mapUrl = def;
   const inp = $('contact-map-url');
   if(inp) inp.value = def;
@@ -2848,7 +2878,7 @@ function validateBusinessPhone(raw){
       badge.textContent = '⚠️ Incompleto';
       badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
     }
-    fb.innerHTML = `<span class="text-amber-300 font-semibold">⚠️ Número incompleto. Ingresá código de área y número (ej: 385 6892331 o 11 3607-7622).</span>`;
+    fb.innerHTML = `<span class="text-amber-300 font-semibold">⚠️ Número incompleto. Ingresá código de país y número (ej: +34 614 608 721 o 614 608 721).</span>`;
     return null;
   }
 
@@ -2932,14 +2962,14 @@ function ensureAccum(){
     config.accumulation = {
       enabled: false,
       simple: [
-        { count: 5, reward: 'Premio por 5 compras' },
-        { count: 10, reward: 'Premio por 10 compras' }
+        { count: 5, icon: '🗓️', reward: 'Premio por 5 compras' },
+        { count: 10, icon: '💻', reward: 'Premio por 10 compras' }
       ]
     };
   } else if(!Array.isArray(config.accumulation.simple)){
     config.accumulation.simple = [
-      { count: 5, reward: 'Premio por 5 compras' },
-      { count: 10, reward: 'Premio por 10 compras' }
+      { count: 5, icon: '🗓️', reward: 'Premio por 5 compras' },
+      { count: 10, icon: '💻', reward: 'Premio por 10 compras' }
     ];
   }
   return config.accumulation;
@@ -2958,7 +2988,12 @@ function toggleAccum(){
 function addAccumSimpleRule(){
   const a = ensureAccum();
   const last = a.simple[a.simple.length-1]?.count || 0;
-  a.simple.push({ count: last + 5 || 5, reward: 'Nuevo premio' });
+  const usedIcons = new Set([
+    ...((config.segments || []).map(s => s.icon)),
+    ...(a.simple.map(r => r.icon))
+  ]);
+  const nextIcon = ['🏆','🥇','🌟','💎','🎟️','🚀','✨'].find(ch => !usedIcons.has(ch)) || '🏆';
+  a.simple.push({ count: last + 2 || 2, icon: nextIcon, reward: 'Nuevo premio' });
   renderAccumAdmin();
 }
 function removeAccumSimpleRule(i){
@@ -2989,9 +3024,23 @@ function renderAccumAdmin(){
   
   const list = $('accum-simple-rules');
   if(list){
-    list.innerHTML = (a.simple||[]).map((r,i)=>`
+    list.innerHTML = (a.simple||[]).map((r,i)=>{
+      const iconVal = r.icon || '🏆';
+      let emojiOptions = '';
+      if(iconVal && !AVAILABLE_EMOJIS.includes(iconVal)){
+        emojiOptions += `<option value="${esc(iconVal)}" selected>${esc(iconVal)} Icono actual</option>`;
+      }
+      EMOJI_CATEGORIES.forEach(cat => {
+        emojiOptions += `<optgroup label="${esc(cat.name)}">`;
+        cat.items.forEach(it => {
+          const isSel = it.char === iconVal ? ' selected' : '';
+          emojiOptions += `<option value="${esc(it.char)}"${isSel}>${it.char} ${esc(it.label)}</option>`;
+        });
+        emojiOptions += `</optgroup>`;
+      });
+      return `
       <div class="flex flex-wrap items-center gap-3 neon-border rounded-xl p-3 bg-white/[0.02]">
-        <div class="flex-1 min-w-[170px] sm:max-w-[220px]">
+        <div class="flex-1 min-w-[150px] sm:max-w-[190px]">
           <div class="integrated-info-box flex items-center">
             <button type="button" onclick="showFieldInfo('Cantidad de compras','Cuando el cliente llegue a esta cantidad exacta de compras registradas, le corresponde este premio.')" class="integrated-info-btn w-11" title="Ver explicación" aria-label="Ver explicación">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -3002,18 +3051,23 @@ function renderAccumAdmin(){
             </div>
           </div>
         </div>
+        <div class="w-full sm:w-[210px]">
+          <select class="emoji-select"${dis} onchange="updateAccumSimple(${i},'icon',this.value)" title="Icono del premio">
+            ${emojiOptions}
+          </select>
+        </div>
         <div class="flex-1 min-w-[240px] flex items-center gap-2">
           <div class="integrated-info-box flex items-center flex-1">
             <div class="flex items-center gap-1.5 flex-1 px-3 h-full">
               <span class="text-xs dyn-field-label-primary font-bold shrink-0">Premio:</span>
-              <input type="text" value="${esc(r.reward||'')}" placeholder="Ej: Café gratis, 10% OFF" class="flex-1 bg-transparent border-0 outline-none text-white h-full w-full text-sm font-medium" ${dis} onchange="updateAccumSimple(${i},'reward',this.value)"/>
+              <input type="text" value="${esc(r.reward||'')}" placeholder="Ej: Calendario de publicaciones" class="flex-1 bg-transparent border-0 outline-none text-white h-full w-full text-sm font-medium" ${dis} onchange="updateAccumSimple(${i},'reward',this.value)"/>
             </div>
           </div>
           ${renderDescBtnHTML('accum', i, r.desc)}
           <button onclick="removeAccumSimpleRule(${i})" class="w-12 h-12 rounded-xl btn-dyn-del font-bold flex items-center justify-center transition shrink-0 ${disCls}" ${dis} title="Eliminar regla">🗑</button>
         </div>
       </div>
-    `).join('');
+    `;}).join('');
   }
 }
 
